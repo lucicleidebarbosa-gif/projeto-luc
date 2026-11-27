@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações de Notificações - Hortifruti</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- Google Fonts Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-light: #e8f5e9;
+            --primary-dark: #1b5e20;
+            --accent: #ff9800;
+            --bg-color: #f6f8f6;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border-color: #f0f0f0;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+            --radius-sm: 12px;
+            --radius-md: 20px;
+            --radius-lg: 28px;
+        }
+
+        /* Modo Escuro */
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --primary-light: #1e3a29;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #cbd5e1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-main);
+            transition: background-color 0.3s ease;
+        }
+
+        /* Container do App */
+        .app {
+            width: 100%;
+            max-width: 430px;
+            height: 100vh;
+            max-height: 932px;
+            background-color: var(--bg-color);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border-radius: 0;
+            overflow: hidden;
+            transition: background-color 0.3s ease;
+        }
+
+        @media (min-width: 480px) {
+            .app {
+                border-radius: 36px;
+                height: 90vh;
+            }
+        }
+
+        /* Conteúdo Rolável */
+        .app-content {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 110px;
+        }
+
+        .app-content::-webkit-scrollbar {
+            width: 4px;
+        }
+        .app-content::-webkit-scrollbar-thumb {
+            background-color: #94a3b8;
+            border-radius: 4px;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px 12px;
+            background-color: var(--bg-color);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .btn-voltar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .btn-voltar:active {
+            transform: scale(0.92);
+            background-color: var(--primary-light);
+        }
+
+        .header h1 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .btn-icon-top {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        /* Seções */
+        .secao-menu {
+            margin: 16px 20px 0;
+        }
+
+        .titulo-secao-menu {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            margin-left: 6px;
+        }
+
+        .menu-grupo {
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        .toggle-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 18px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .toggle-item:last-child {
+            border-bottom: none;
+        }
+
+        .toggle-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding-right: 10px;
+        }
+
+        .toggle-icone {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background-color: var(--primary-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .toggle-texto h4 {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .toggle-texto p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* Switch Customizado */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 48px;
+            height: 26px;
+            flex-shrink: 0;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .3s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(22px);
+        }
+
+        /* BARRA DE NAVEGAÇÃO FLUTUANTE ARREDONDADA */
+        .menu {
+            position: absolute;
+            bottom: 12px;
+            left: 16px;
+            right: 16px;
+            height: 72px;
+            background-color: var(--card-bg);
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            border-radius: 28px;
+            border: 1px solid var(--border-color);
+            padding: 0 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+            z-index: 20;
+        }
+
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.72rem;
+            font-weight: 500;
+            gap: 4px;
+            cursor: pointer;
+            width: 20%;
+            position: relative;
+            transition: color 0.2s;
+        }
+
+        .menu-item i {
+            font-size: 1.25rem;
+        }
+
+        .menu-item.ativo {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .menu-item.ativo::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            width: 5px;
+            height: 5px;
+            background-color: var(--primary);
+            border-radius: 50%;
+        }
+
+        /* Toast Component */
+        .toast {
+            position: absolute;
+            bottom: 95px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #1e293b;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: var(--shadow-md);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 100;
+            pointer-events: none;
+            width: max-content;
+            max-width: 90%;
+        }
+
+        .toast.visible {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="app">
+        <!-- ÁREA DE CONTEÚDO ROLÁVEL -->
+        <div class="app-content">
+            <!-- HEADER -->
+            <header class="header">
+                <a href="perfil.html" class="btn-voltar" aria-label="Voltar para o perfil" onclick="irVoltar(event)">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+
+                <h1>Preferências de Alerta</h1>
+
+                <button class="btn-icon-top" aria-label="Modo escuro" onclick="alternarModoEscuro()">
+                    <i class="fa-solid fa-moon" id="icone-tema"></i>
+                </button>
+            </header>
+
+            <!-- CANAIS DE COMUNICAÇÃO -->
+            <section class="secao-menu">
+                <h3 class="titulo-secao-menu">Canais de Notificação</h3>
+                <div class="menu-grupo">
+                    
+                    <div class="toggle-item">
+                        <div class="toggle-info">
+                            <div class="toggle-icone">
+                                <i class="fa-regular fa-bell"></i>
+                            </div>
+                            <div class="toggle-texto">
+                                <h4>Notificações Push</h4>
+                                <p>Alertas diretos na tela do celular</p>
+                            </div>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="notif-push" checked onchange="salvarPreferencias('Push', this.checked)">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="toggle-item">
+                        <div class="toggle-info">
+                            <div class="toggle-icone">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <div class="toggle-texto">
+                                <h4>WhatsApp</h4>
+                                <p>Acompanhamento de entrega e códigos</p>
+                            </div>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="notif-wpp" checked onchange="salvarPreferencias('WhatsApp', this.checked)">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="toggle-item">
+                        <div class="toggle-info">
+                            <div class="toggle-icone">
+                                <i class="fa-regular fa-envelope"></i>
+                            </div>
+                            <div class="toggle-texto">
+                                <h4>E-mail</h4>
+                                <p>Notas fiscais e resumo de pedidos</p>
+                            </div>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="notif-email" checked onchange="salvarPreferencias('E-mail', this.checked)">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="toggle-item">
+                        <div class="toggle-info">
+                            <div class="toggle-icone">
+                                <i class="fa-solid fa-comment-sms"></i>
+                            </div>
+                            <div class="toggle-texto">
+                                <h4>SMS</h4>
+                                <p>Alertas urgentes de entrega</p>
+                            </div>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="notif-sms" onchange="salvarPreferencias('SMS', this.checked)">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- CATEGORIAS DE CONTEÚDO -->
+            <section class="secao-menu">
+                <h3 class="titulo-secao-menu">Tipos de Conteúdo</h3>
+                <div class="menu-grupo">
+                    
+                    <div class="toggle-item">
+                        <div class="toggle-info">
+                            <div class="toggle-icone">
+                                <i class="fa-solid fa-truck-ramp-box"></i>
+                            </div>
+                            <div class="toggle-texto">
+                                <h4>Status dos Pedidos</h4>
+                                <p>Avisos sobre envio e saída do entregador</p>
+                            </div>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="notif-pedidos" checked onchange="salvarPreferencias('Status de Pedidos', this.checked)">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="toggle-item">
+                        <div class="toggle-info">
+                            <div class="toggle-icone">
+                                <i class="fa-solid fa-tag"></i>
+                            </div>
+                            <div class="toggle-texto">
+                                <h4>Ofertas & Cupons</h4>
+                                <p>Promoções semanais e cupons novos</p>
+                            </div>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="notif-ofertas" checked onchange="salvarPreferencias('Ofertas', this.checked)">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="toggle-item">
+                        <div class="toggle-info">
+                            <div class="toggle-icone">
+                                <i class="fa-solid fa-apple-whole"></i>
+                            </div>
+                            <div class="toggle-texto">
+                                <h4>Hortifruti Fresco</h4>
+                                <p>Avisos sobre a chegada de produtos fresquinhos</p>
+                            </div>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="notif-frescos" checked onchange="salvarPreferencias('Avisos de Frescos', this.checked)">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+
+        <!-- BARRA DE NAVEGAÇÃO FLUTUANTE PADRONIZADA -->
+        <nav class="menu">
+            <a href="inicial.html" class="menu-item">
+                <i class="fa-solid fa-house"></i>
+                <span>Início</span>
+            </a>
+            <a href="categorias.html" class="menu-item">
+                <i class="fa-solid fa-list"></i>
+                <span>Categorias</span>
+            </a>
+            <a href="carrinho.html" class="menu-item">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Carrinho</span>
+            </a>
+            <a href="favoritos.html" class="menu-item">
+                <i class="fa-regular fa-heart"></i>
+                <span>Favoritos</span>
+            </a>
+            <a href="perfil.html" class="menu-item ativo">
+                <i class="fa-solid fa-user"></i>
+                <span>Perfil</span>
+            </a>
+        </nav>
+
+        <!-- TOAST DE NOTIFICAÇÃO -->
+        <div id="toast" class="toast">
+            <i class="fa-solid fa-circle-info"></i>
+            <span id="toast-msg">Mensagem rápida</span>
+        </div>
+
+    </main>
+
+    <script>
+        // Carrega tema e preferências salvas
+        document.addEventListener('DOMContentLoaded', () => {
+            const temaSalvo = localStorage.getItem('tema');
+            if (temaSalvo === 'dark') {
+                document.body.classList.add('dark-mode');
+                document.getElementById('icone-tema').className = 'fa-solid fa-sun';
+            }
+        });
+
+        // Função para voltar
+        function irVoltar(event) {
+            if (window.history.length > 1 && document.referrer.includes(window.location.host)) {
+                event.preventDefault();
+                window.history.back();
+            } else {
+                window.location.href = 'perfil.html';
+            }
+        }
+
+        // Mostrar Toast
+        function mostrarToast(mensagem) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            
+            toastMsg.textContent = mensagem;
+            toast.classList.add('visible');
+
+            setTimeout(() => {
+                toast.classList.remove('visible');
+            }, 2500);
+        }
+
+        // Alternar Modo Escuro
+        function alternarModoEscuro() {
+            document.body.classList.toggle('dark-mode');
+            const icone = document.getElementById('icone-tema');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                icone.className = 'fa-solid fa-sun';
+                localStorage.setItem('tema', 'dark');
+                mostrarToast('Modo escuro ativado 🌙');
+            } else {
+                icone.className = 'fa-solid fa-moon';
+                localStorage.setItem('tema', 'light');
+                mostrarToast('Modo claro ativado ☀️');
+            }
+        }
+
+        // Salvar preferências do usuário
+        function salvarPreferencias(nome, estado) {
+            const status = estado ? 'ativado' : 'desativado';
+            mostrarToast(`${nome} ${status}`);
+        }
+    </script>
+</body>
+</html>

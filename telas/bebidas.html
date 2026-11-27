@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bebidas e Sucos - Hortifruti</title>
+
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../Css/style.css">
+
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-dark: #1b5e20;
+            --primary-light: #e8f5e9;
+            --accent: #ff9800;
+            --danger: #e53935;
+            --bg: #f8f9fa;
+            --text: #2b2b2b;
+            --sub: #777;
+            --border: #eeeeee;
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg);
+            font-family: system-ui, -apple-system, sans-serif;
+            color: var(--text);
+        }
+
+        .app {
+            max-width: 480px;
+            min-height: 100vh;
+            margin: auto;
+            background: white;
+            padding-bottom: 100px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* CABEÇALHO FIXO */
+        header.cabecalho-fixo {
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 20px;
+            height: 70px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+
+        .cabecalho-fixo a.voltar-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background-color: #f5f5f5;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: background 0.2s;
+        }
+
+        .cabecalho-fixo a.voltar-btn:hover {
+            background-color: #e0e0e0;
+        }
+
+        .cabecalho-fixo h1 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        /* BANNER DE DESTAQUE */
+        .banner-bebida {
+            background: linear-gradient(135deg, #0288d1, #03a9f4);
+            color: white;
+            padding: 20px;
+            margin: 16px 20px;
+            border-radius: var(--radius);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            box-shadow: 0 4px 15px rgba(3, 169, 244, 0.2);
+        }
+
+        .banner-bebida h2 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .banner-bebida p {
+            font-size: 0.82rem;
+            opacity: 0.95;
+        }
+
+        /* FILTROS DE CATEGORIA */
+        .filtros-container {
+            display: flex;
+            gap: 8px;
+            padding: 0 20px 10px 20px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .filtros-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filtro-chip {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--sub);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .filtro-chip.ativo, .filtro-chip:hover {
+            background: #e1f5fe;
+            color: #0288d1;
+            border-color: #03a9f4;
+        }
+
+        /* GRID DE PRODUTOS */
+        .conteudo-principal {
+            padding: 10px 20px 20px 20px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .cartao-produto {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            display: flex;
+            flex-direction: row;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+        .cartao-produto:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+        }
+
+        .produto-imagem-box {
+            position: relative;
+            width: 130px;
+            height: 130px;
+            flex-shrink: 0;
+            background: #f1f3f5;
+        }
+
+        .produto-imagem-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .produto-info {
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+        }
+
+        .produto-info h3 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 2px;
+        }
+
+        .produto-medida {
+            font-size: 0.78rem;
+            color: var(--sub);
+            margin-bottom: 6px;
+        }
+
+        .precos-box {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .preco-atual {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .btn-adicionar {
+            background-color: var(--primary-light);
+            color: var(--primary-dark);
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+            align-self: flex-end;
+            z-index: 2;
+        }
+
+        .btn-adicionar:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* MODAL DE DETALHES */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 4000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            padding: 20px;
+        }
+
+        .modal-overlay.ativo {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-card {
+            background: white;
+            width: 100%;
+            max-width: 400px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            max-height: 90vh;
+        }
+
+        .modal-overlay.ativo .modal-card {
+            transform: translateY(0);
+        }
+
+        .modal-img-box {
+            width: 100%;
+            height: 200px;
+            background: #eee;
+            position: relative;
+        }
+
+        .modal-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            transition: background 0.2s;
+        }
+
+        .modal-close-btn:hover {
+            background: rgba(0,0,0,0.8);
+        }
+
+        .modal-body {
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .modal-body h2 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .modal-tag-calorias {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #e3f2fd;
+            color: #0288d1;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            align-self: flex-start;
+        }
+
+        .modal-secao-titulo {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--sub);
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        .modal-preparo {
+            font-size: 0.88rem;
+            color: var(--text);
+            line-height: 1.4;
+        }
+
+        /* TOAST DE FEEDBACK */
+        .toast {
+            position: fixed;
+            bottom: 90px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #2b2b2b;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 5000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .toast.ativo {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* MENU INFERIOR */
+        .menu {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            background: white;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            z-index: 1500;
+        }
+
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: var(--sub);
+            text-decoration: none;
+            font-size: 0.75rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: color 0.2s;
+            position: relative;
+        }
+
+        .menu-item i {
+            font-size: 1.2rem;
+        }
+
+        .menu-item:hover, .menu-item.ativo {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .badge-carrinho {
+            position: absolute;
+            top: -2px;
+            right: 12px;
+            background: var(--danger);
+            color: white;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 1px 5px;
+            border-radius: 10px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="app">
+
+        <!-- CABEÇALHO FIXO -->
+        <header class="cabecalho-fixo">
+            <a href="inicial.html" class="voltar-btn" aria-label="Voltar">
+                <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+            </a>
+            <h1>Bebidas e Sucos</h1>
+            <div style="width: 38px;" aria-hidden="true"></div>
+        </header>
+
+        <!-- BANNER -->
+        <div class="banner-bebida">
+            <h2><i class="fa-solid fa-glass-water" aria-hidden="true"></i> Sucos & Vitaminas</h2>
+            <p>100% naturais, sem conservantes e preparados na hora para si.</p>
+        </div>
+
+        <!-- FILTROS DE CATEGORIA -->
+        <div class="filtros-container" role="toolbar" aria-label="Filtros de bebidas">
+            <button class="filtro-chip ativo" onclick="filtrarBebidas('Todas', this)" aria-pressed="true">Todas</button>
+            <button class="filtro-chip" onclick="filtrarBebidas('Sucos', this)" aria-pressed="false">Sucos</button>
+            <button class="filtro-chip" onclick="filtrarBebidas('Vitaminas', this)" aria-pressed="false">Vitaminas</button>
+            <button class="filtro-chip" onclick="filtrarBebidas('Detox', this)" aria-pressed="false">Detox</button>
+        </div>
+
+        <!-- CONTEÚDO DE PRODUTOS -->
+        <section class="conteudo-principal" id="container-bebidas" aria-label="Lista de bebidas">
+            <!-- Injetado via JavaScript -->
+        </section>
+
+        <!-- MODAL DE DETALHES -->
+        <div class="modal-overlay" id="modal-detalhes" onclick="fecharModalFora(event)">
+            <div class="modal-card">
+                <div class="modal-img-box">
+                    <img id="modal-img" src="" alt="Produto">
+                    <button class="modal-close-btn" onclick="fecharModal()" aria-label="Fechar">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <h2 id="modal-titulo">Nome do Produto</h2>
+                    <div class="modal-tag-calorias" id="modal-calorias">
+                        <i class="fa-solid fa-fire"></i> <span>0 kcal</span>
+                    </div>
+                    <span class="modal-secao-titulo">Como é feito:</span>
+                    <p class="modal-preparo" id="modal-preparo">Modo de preparo...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TOAST DE NOTIFICAÇÃO -->
+        <div class="toast" id="toast-notificacao" role="alert" aria-live="polite">Produto adicionado ao carrinho!</div>
+
+        <!-- MENU INFERIOR -->
+        <nav class="menu" aria-label="Navegação principal">
+            <a href="inicial.html" class="menu-item" id="nav-inicio">
+                <i class="fa-solid fa-house" aria-hidden="true"></i>
+                <span>Início</span>
+            </a>
+
+            <a href="categorias.html" class="menu-item" id="nav-categorias">
+                <i class="fa-solid fa-list" aria-hidden="true"></i>
+                <span>Categorias</span>
+            </a>
+
+            <a href="carrinho.html" class="menu-item" id="nav-carrinho">
+                <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+                <span>Carrinho</span>
+                <span class="badge-carrinho" id="badge-carrinho">0</span>
+            </a>
+
+            <a href="favoritos.html" class="menu-item" id="nav-favoritos">
+                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                <span>Favoritos</span>
+            </a>
+
+            <a href="perfil.html" class="menu-item" id="nav-perfil">
+                <i class="fa-regular fa-user" aria-hidden="true"></i>
+                <span>Perfil</span>
+            </a>
+        </nav>
+
+    </main>
+
+    <script>
+        const dadosBebidas = [
+            {
+                id: 201,
+                nome: "Suco de Laranja Natural",
+                categoria: "Sucos",
+                medida: "Copo 400ml",
+                precoAtual: 7.50,
+                calorias: "180 kcal",
+                preparo: "Extraído puramente de laranjas frescas selecionadas da estação, espremidas na hora sem adição de água ou açúcar.",
+                imagem: "../assets/suco de laranja.jpg"
+            },
+            {
+                id: 202,
+                nome: "Suco de Maracujá Fresco",
+                categoria: "Sucos",
+                medida: "Copo 400ml",
+                precoAtual: 8.00,
+                calorias: "140 kcal",
+                preparo: "Polpa de maracujá fresco batida levemente e coada na hora, servida gelada com um toque de água filtrada.",
+                imagem: "../assets/suco de maracuja.jpg"
+            },
+            {
+                id: 203,
+                nome: "Suco de Maracujá com Gengibre",
+                categoria: "Sucos",
+                medida: "Copo 400ml",
+                precoAtual: 9.00,
+                calorias: "155 kcal",
+                preparo: "Maracujá batido e coado com raspas frescas de gengibre orgânico, proporcionando um toque refrescante e termogênico.",
+                imagem: "../assets/sucos de maracuja com gengibre.jpg"
+            },
+            {
+                id: 204,
+                nome: "Suco de Limão Natural",
+                categoria: "Sucos",
+                medida: "Copo 400ml",
+                precoAtual: 6.50,
+                calorias: "90 kcal",
+                preparo: "Sumo de limões frescos espremidos na hora, batidos com gelo e água filtrada, adoçado levemente.",
+                imagem: "../assets/suco de limão.jpg"
+            },
+            {
+                id: 205,
+                nome: "Suco de Beterraba",
+                categoria: "Sucos",
+                medida: "Copo 400ml",
+                precoAtual: 8.50,
+                calorias: "110 kcal",
+                preparo: "Beterrabas frescas e selecionadas espremidas e batidas para preservar todas as propriedades energéticas e antioxidantes.",
+                imagem: "../assets/suco-beterraba.webp"
+            },
+            {
+                id: 206,
+                nome: "Suco de Acerola",
+                categoria: "Sucos",
+                medida: "Copo 400ml",
+                precoAtual: 8.00,
+                calorias: "100 kcal",
+                preparo: "Rico em vitamina C, feito com polpa pura de acerolas frescas batidas e levemente adoçadas.",
+                imagem: "../assets/Suco-de-acerola.jpg"
+            },
+            {
+                id: 207,
+                nome: "Suco Detox de Abacaxi com Hortelã",
+                categoria: "Detox",
+                medida: "Copo 500ml",
+                precoAtual: 10.00,
+                calorias: "130 kcal",
+                preparo: "Abacaxi fresco batido com folhas orgânicas de hortelã fresca e água de coco, excelente para a digestão.",
+                imagem: "../assets/Suco-Detox-de-Abacaxi-com-Hortela-S.webp"
+            },
+            {
+                id: 208,
+                nome: "Vitamina de Abacate",
+                categoria: "Vitaminas",
+                medida: "Copo 500ml",
+                precoAtual: 10.50,
+                calorias: "320 kcal",
+                preparo: "Abacate Hass batido no liquidificador com leite integral fresco e adoçado na medida certa.",
+                imagem: "../assets/receita-vitamina-abacate.jpg"
+            },
+            {
+                id: 209,
+                nome: "Vitamina de Banana",
+                categoria: "Vitaminas",
+                medida: "Copo 500ml",
+                precoAtual: 9.50,
+                calorias: "280 kcal",
+                preparo: "Bananas nanicas maduras batidas com leite gelado e um toque sutil de essência de baunilha.",
+                imagem: "../assets/vitamina de banana.jpg"
+            },
+            {
+                id: 210,
+                nome: "Vitamina de Morango",
+                categoria: "Vitaminas",
+                medida: "Copo 500ml",
+                precoAtual: 11.00,
+                calorias: "240 kcal",
+                preparo: "Morangos frescos e higienizados batidos cremosamente com leite e iogurte natural.",
+                imagem: "../assets/vitamina de morango.jpg"
+            },
+            {
+                id: 211,
+                nome: "Vitamina de Maçã",
+                categoria: "Vitaminas",
+                medida: "Copo 500ml",
+                precoAtual: 9.50,
+                calorias: "210 kcal",
+                preparo: "Maçãs frescas picadas e batidas com leite, mantendo todas as fibras e nutrientes essenciais.",
+                imagem: "../assets/vitamina de maça.webp"
+            },
+            {
+                id: 212,
+                nome: "Vitamina de Kiwi",
+                categoria: "Vitaminas",
+                medida: "Copo 500ml",
+                precoAtual: 12.00,
+                calorias: "230 kcal",
+                preparo: "Kiwis frescos selecionados batidos com leite gelado, trazendo uma combinação perfeita entre o doce e o ácido.",
+                imagem: "../assets/vitamina de kiwi.jpg"
+            }
+        ];
+
+        function formatarPreco(valor) {
+            return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+        }
+
+        function carregarBebidas(lista = dadosBebidas) {
+            const container = document.getElementById("container-bebidas");
+            container.innerHTML = "";
+
+            if (lista.length === 0) {
+                container.innerHTML = `<p style="text-align:center; color:var(--sub); padding: 30px;">Nenhuma bebida encontrada nesta categoria.</p>`;
+                return;
+            }
+
+            lista.forEach(item => {
+                const card = document.createElement("article");
+                card.className = "cartao-produto";
+                
+                // Ao clicar no cartão abre o modal de detalhes
+                card.onclick = () => {
+                    abrirModal(item);
+                };
+
+                card.innerHTML = `
+                    <div class="produto-imagem-box">
+                        <img src="${item.imagem}" alt="${item.nome}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=300&auto=format&fit=crop&q=80'">
+                    </div>
+                    <div class="produto-info">
+                        <div>
+                            <h3>${item.nome}</h3>
+                            <span class="produto-medida">${item.medida}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+                            <div class="precos-box">
+                                <span class="preco-atual">${formatarPreco(item.precoAtual)}</span>
+                            </div>
+                            <button class="btn-adicionar" onclick="event.stopPropagation(); adicionarAoCarrinho(${item.id})" aria-label="Adicionar ${item.nome} ao carrinho">
+                                <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function abrirModal(item) {
+            document.getElementById("modal-img").src = item.imagem;
+            document.getElementById("modal-titulo").textContent = item.nome;
+            document.getElementById("modal-calorias").querySelector("span").textContent = item.calorias;
+            document.getElementById("modal-preparo").textContent = item.preparo;
+
+            document.getElementById("modal-detalhes").classList.add("ativo");
+        }
+
+        function fecharModal() {
+            document.getElementById("modal-detalhes").classList.remove("ativo");
+        }
+
+        function fecharModalFora(event) {
+            if (event.target.id === "modal-detalhes") {
+                fecharModal();
+            }
+        }
+
+        function filtrarBebidas(categoria, elemento) {
+            document.querySelectorAll('.filtro-chip').forEach(btn => {
+                btn.classList.remove('ativo');
+                btn.setAttribute('aria-pressed', 'false');
+            });
+            elemento.classList.add('ativo');
+            elemento.setAttribute('aria-pressed', 'true');
+
+            if (categoria === 'Todas') {
+                carregarBebidas(dadosBebidas);
+            } else {
+                const filtradas = dadosBebidas.filter(item => item.categoria === categoria);
+                carregarBebidas(filtradas);
+            }
+        }
+
+        function adicionarAoCarrinho(id) {
+            const produto = dadosBebidas.find(p => p.id === id);
+            if (!produto) return;
+
+            let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+            const indexExistente = carrinho.findIndex(item => Number(item.id) === Number(id));
+
+            if (indexExistente >= 0) {
+                carrinho[indexExistente].quantidade += 1;
+            } else {
+                carrinho.push({
+                    id: produto.id,
+                    nome: produto.nome,
+                    preco: produto.precoAtual,
+                    quantidade: 1,
+                    imagem: produto.imagem,
+                    medida: produto.medida
+                });
+            }
+
+            localStorage.setItem("carrinho", JSON.stringify(carrinho));
+            atualizarContadorCarrinho();
+
+            const toast = document.getElementById("toast-notificacao");
+            if (toast) {
+                toast.classList.add("ativo");
+                setTimeout(() => {
+                    toast.classList.remove("ativo");
+                }, 2000);
+            }
+        }
+
+        function atualizarContadorCarrinho() {
+            let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+            let totalItens = carrinho.reduce((acc, item) => acc + (item.quantidade || 1), 0);
+            
+            const badge = document.getElementById("badge-carrinho");
+            if (badge) {
+                if (totalItens > 0) {
+                    badge.textContent = totalItens;
+                    badge.style.display = "block";
+                } else {
+                    badge.style.display = "none";
+                }
+            }
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            carregarBebidas();
+            atualizarContadorCarrinho();
+        });
+    </script>
+
+</body>
+
+</html>

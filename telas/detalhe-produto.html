@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hortifrúti - Detalhes do Produto</title>
+    <link rel="stylesheet" href="../Css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        :root {
+            --primary: #27ae60;
+            --primary-dark: #219653;
+            --primary-light: #e8f8f0;
+            --text-main: #2d3748;
+            --text-muted: #718096;
+            --bg-body: #f7fafc;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .detalhe-wrapper {
+            max-width: 480px;
+            margin: 0 auto;
+            background: #ffffff;
+            min-height: 100vh;
+            position: relative;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            padding-bottom: 100px;
+        }
+
+        /* Topo */
+        .header-detalhe {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            z-index: 10;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .btn-acao-topo {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-main);
+            transition: all 0.2s;
+        }
+
+        .header-detalhe h2 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        /* Imagem */
+        .produto-imagem-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            background: #edf2f7;
+        }
+
+        .produto-imagem-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .badge-tag {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: var(--primary);
+            color: white;
+            padding: 6px 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        /* Conteúdo */
+        .conteudo-detalhe {
+            padding: 20px;
+        }
+
+        .nome-produto {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 0 4px 0;
+        }
+
+        .tipo-produto {
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .preco-box {
+            margin: 12px 0 20px 0;
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+        }
+
+        .preco-box strong {
+            font-size: 1.8rem;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .preco-box small {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* CARD DE INFORMAÇÃO NUTRICIONAL & CALORIAS */
+        .card-nutricional {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            padding: 14px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .item-nutricional {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .item-nutricional i {
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 2px;
+        }
+
+        .item-nutricional span {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .item-nutricional strong {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        /* Quantidade */
+        .controle-quantidade {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-body);
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .botoes-qtd {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: #fff;
+            padding: 4px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .botoes-qtd button {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary);
+            cursor: pointer;
+            width: 24px;
+            height: 24px;
+        }
+
+        #qtd-valor {
+            font-size: 0.95rem;
+            font-weight: 700;
+            min-width: 65px;
+            text-align: center;
+        }
+
+        /* Descrição */
+        .secao-bloco h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .descricao-texto {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* Rodapé Fixo */
+        .footer-acoes {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            background: #fff;
+            padding: 16px 20px;
+            box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+            display: flex;
+            gap: 12px;
+            box-sizing: border-box;
+            z-index: 100;
+        }
+
+        .btn-acao {
+            flex: 1;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-carrinho {
+            background-color: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .btn-comprar {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .favorito-ativo {
+            color: #e74c3c !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="detalhe-wrapper">
+
+        <!-- CABEÇALHO -->
+        <header class="header-detalhe">
+            <button class="btn-acao-topo" onclick="history.back()" aria-label="Voltar">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            </button>
+            <h2>Detalhes do Item</h2>
+            <button class="btn-acao-topo" onclick="toggleFavorito()" aria-label="Favoritar">
+                <i class="fa-regular fa-heart" id="icone-coracao" aria-hidden="true"></i>
+            </button>
+        </header>
+
+        <!-- IMAGEM -->
+        <div class="produto-imagem-container">
+            <span class="badge-tag" id="badge-tag">Fresco</span>
+            <img id="img-produto" src="../assets/abacate.jpg" alt="Foto do produto">
+        </div>
+
+        <!-- CONTEÚDO DA PÁGINA -->
+        <div class="conteudo-detalhe">
+            <span id="tipo-produto" class="tipo-produto">Carregando...</span>
+            <h1 id="nome-produto" class="nome-produto">Nome do Produto</h1>
+
+            <div class="preco-box">
+                <strong id="preco-produto">R$ 0,00</strong>
+                <small id="unidade-produto">/ unidade</small>
+            </div>
+
+            <!-- CARD DE CALORIAS E NUTRIÇÃO -->
+            <div class="card-nutricional">
+                <div class="item-nutricional">
+                    <i class="fa-solid fa-fire"></i>
+                    <span>Calorias</span>
+                    <strong id="calorias-produto">160 kcal</strong>
+                </div>
+                <div class="item-nutricional">
+                    <i class="fa-solid fa-weight-hanging"></i>
+                    <span>Porção</span>
+                    <strong id="porcao-produto">100g</strong>
+                </div>
+                <div class="item-nutricional">
+                    <i class="fa-solid fa-leaf"></i>
+                    <span>Origem</span>
+                    <strong id="origem-produto">Orgânico</strong>
+                </div>
+            </div>
+
+            <!-- CONTROLE DE QUANTIDADE -->
+            <div class="controle-quantidade">
+                <span style="font-weight: 600;">Quantidade</span>
+                <div class="botoes-qtd">
+                    <button onclick="alterarQtd(-1)">-</button>
+                    <span id="qtd-valor">1</span>
+                    <button onclick="alterarQtd(1)">+</button>
+                </div>
+            </div>
+
+            <!-- DESCRIÇÃO -->
+            <div class="secao-bloco">
+                <h3>Descrição do Produto</h3>
+                <p id="descricao-produto" class="descricao-texto">
+                    Produto fresco de alta qualidade, colhido no ponto certo para garantir o melhor sabor e nutrientes.
+                </p>
+            </div>
+        </div>
+
+        <!-- BOTOES FIXOS -->
+        <div class="footer-acoes">
+            <button class="btn-acao btn-carrinho" onclick="adicionarCarrinho()">
+                <i class="fa-solid fa-cart-shopping"></i> Adicionar
+            </button>
+            <button class="btn-acao btn-comprar" onclick="comprarAgora()">
+                Comprar Agora
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        // BANCO DE DADOS DOS PRODUTOS
+        const produtosDB = {
+            "hortalicas-selecionadas": { nome: "Hortaliças Selecionadas", tipo: "Hortaliça", precoUnitario: 2.50, unidade: "/ unidade", tipoMedida: "unidade", passo: 1, qtdInicial: 1, imagem: "../assets/coentro.jpg", calorias: "23 kcal", porcao: "100g", origem: "Orgânico", descricao: "Hortaliças frescas e cheirosas, selecionadas rigorosamente." },
+            "vegetais-frescos": { nome: "Vegetais Selecionados", tipo: "Vegetal fresco", precoUnitario: 6.50, unidade: "/ kg", tipoMedida: "peso", passo: 0.5, qtdInicial: 1, imagem: "../assets/images (7).jpg", calorias: "35 kcal", porcao: "100g", origem: "Local", descricao: "Mix variado de vegetais ricos em fibras." },
+            "abacate-selecionado": { nome: "Abacate Selecionado", tipo: "Fruta fresca", precoUnitario: 11.50, unidade: "/ unidade", tipoMedida: "unidade", passo: 1, qtdInicial: 1, imagem: "../assets/abacate.jpg", calorias: "160 kcal", porcao: "100g", origem: "Nacional", descricao: "Abacate cremoso, fonte de gorduras saudáveis e fibras." },
+            "mamao-selecionado": { nome: "Mamão Selecionado", tipo: "Fruta fresca", precoUnitario: 11.99, unidade: "/ unidade", tipoMedida: "unidade", passo: 1, qtdInicial: 1, imagem: "../assets/mamão.jpg", calorias: "43 kcal", porcao: "100g", origem: "Nacional", descricao: "Mamão macio e muito doce, rico em papaína." },
+            "frutas-selecionadas": { nome: "Frutas Selecionadas", tipo: "Fruta fresca", precoUnitario: 5.99, unidade: "/ unidade", tipoMedida: "unidade", passo: 1, qtdInicial: 1, imagem: "../assets/images (5).jpg", calorias: "52 kcal", porcao: "100g", origem: "Variada", descricao: "Combinação especial de frutas frescas." },
+            "uva-fresca": { nome: "Uva Fresca", tipo: "Fruta", precoUnitario: 9.99, unidade: "/ unidade", tipoMedida: "unidade", passo: 1, qtdInicial: 1, imagem: "../assets/uva.jpg", calorias: "67 kcal", porcao: "100g", origem: "Nacional", descricao: "Uvas doces, suculentas e ricas em antioxidantes." },
+            "produtos-naturais": { nome: "Produtos Naturais", tipo: "Hortaliças", precoUnitario: 7.99, unidade: "/ unidade", tipoMedida: "unidade", passo: 1, qtdInicial: 1, imagem: "../assets/257132.webp", calorias: "28 kcal", porcao: "100g", origem: "Orgânico", descricao: "Produtos sem defensivos agrícolas." },
+            "selecao-hortalicas": { nome: "Seleção de Hortaliças", tipo: "Hortaliças", precoUnitario: 9.99, unidade: "/ unidade", tipoMedida: "unidade", passo: 1, qtdInicial: 1, imagem: "../assets/images (8).jpg", calorias: "20 kcal", porcao: "100g", origem: "Orgânico", descricao: "Seleção balanceada de folhosas." },
+            "cereja-fresca": { nome: "Cereja Fresca", tipo: "Frutas", precoUnitario: 9.99, unidade: "/ 500g", tipoMedida: "peso", passo: 0.5, qtdInicial: 0.5, imagem: "../assets/cereja.jpg", calorias: "50 kcal", porcao: "100g", origem: "Importado", descricao: "Cerejas vermelhas, bem firmes e saborosas." },
+            "agua-de-coco": { nome: "Água de Coco", tipo: "Bebida", precoUnitario: 5.99, unidade: "/ 250ml", tipoMedida: "unidade", passo: 1, qtdInicial: 1, imagem: "../assets/agua de coco.jpg", calorias: "19 kcal", porcao: "100ml", origem: "Natural", descricao: "Isotônico natural perfeito para hidratação diária." },
+            "macas": { nome: "Maçãs Frescas", tipo: "Fruta", precoUnitario: 10.99, unidade: "/ kg", tipoMedida: "peso", passo: 0.5, qtdInicial: 1, imagem: "../assets/maçâ.jpg", calorias: "52 kcal", porcao: "100g", origem: "Nacional", descricao: "Maçãs crocantes e suculentas." },
+            "abacaxi-perola": { nome: "Abacaxi Pérola", tipo: "Frutas", precoUnitario: 13.99, unidade: "/ unidade", tipoMedida: "unidade", passo: 1, qtdInicial: 1, imagem: "../assets/abacaxi.jpg", calorias: "50 kcal", porcao: "100g", origem: "Nacional", descricao: "Abacaxi Pérola muito doce e com baixa acidez." },
+            "banana-prata": { nome: "Banana Prata", tipo: "Frutas", precoUnitario: 9.99, unidade: "/ kg", tipoMedida: "peso", passo: 0.5, qtdInicial: 1, imagem: "../assets/banana.jpg", calorias: "89 kcal", porcao: "100g", origem: "Nacional", descricao: "Banana prata macia e nutritiva." },
+            "melancia": { nome: "Melancia Fresca", tipo: "Frutas", precoUnitario: 9.99, unidade: "/ kg", tipoMedida: "peso", passo: 1, qtdInicial: 1, imagem: "../assets/melancia.jpg", calorias: "30 kcal", porcao: "100g", origem: "Nacional", descricao: "Melancia extremamente doce e hidratante." },
+            "polpa-de-fruta": { nome: "Polpa de Fruta", tipo: "Suco", precoUnitario: 5.99, unidade: "/ unidade", tipoMedida: "unidade", passo: 1, qtdInicial: 1, imagem: "../assets/polpa de fruta.jpg", calorias: "45 kcal", porcao: "100g", origem: "Natural", descricao: "Polpa de fruta concentrada e sem conservantes." },
+            "cenoura-fresca": { nome: "Cenoura Fresca", tipo: "Vegetal", precoUnitario: 7.99, unidade: "/ kg", tipoMedida: "peso", passo: 0.5, qtdInicial: 1, imagem: "../assets/cenoura.jpg", calorias: "41 kcal", porcao: "100g", origem: "Local", descricao: "Cenouras crocantes e ricas em betacaroteno." },
+            "cesta-saudavel": { nome: "Cesta Saudável", tipo: "Cestas", precoUnitario: 24.90, unidade: "/ cesta", tipoMedida: "unidade", passo: 1, qtdInicial: 1, imagem: "../assets/frutas01-5p0z1ekzsa.webp", calorias: "220 kcal", porcao: "Cesta", origem: "Mix Especial", descricao: "Combo com frutas e verduras variadas." }
+        };
+
+        let produtoAtual = null;
+        let quantidade = 1;
+
+        // CARREGAR DADOS DO PRODUTO DA URL
+        function carregarProduto() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const slug = urlParams.get('produto');
+
+            produtoAtual = produtosDB[slug] || produtosDB["abacate-selecionado"];
+            quantidade = produtoAtual.qtdInicial;
+
+            document.getElementById('nome-produto').textContent = produtoAtual.nome;
+            document.getElementById('tipo-produto').textContent = produtoAtual.tipo;
+            document.getElementById('img-produto').src = produtoAtual.imagem;
+            document.getElementById('calorias-produto').textContent = produtoAtual.calorias;
+            document.getElementById('porcao-produto').textContent = produtoAtual.porcao;
+            document.getElementById('origem-produto').textContent = produtoAtual.origem;
+            document.getElementById('descricao-produto').textContent = produtoAtual.descricao;
+            document.getElementById('unidade-produto').textContent = produtoAtual.unidade;
+
+            atualizarTelaQuantidade();
+        }
+
+        // FORMATAR QUANTIDADE EXATA (Ex: 500g, 1 kg, 1.5 kg, 2 unidades)
+        function atualizarTelaQuantidade() {
+            let textoQtd = "";
+
+            if (produtoAtual.tipoMedida === 'peso') {
+                if (quantidade < 1) {
+                    // Transforma decimal menor que 1 em gramas (ex: 0.5 vira 500g)
+                    let gramas = Math.round(quantidade * 1000);
+                    textoQtd = gramas + "g";
+                } else if (quantidade === 1) {
+                    textoQtd = "1 kg";
+                } else {
+                    // Substitui ponto por vírgula no padrão brasileiro (ex: 1.5 vira 1,5 kg)
+                    textoQtd = quantidade.toString().replace('.', ',') + " kg";
+                }
+            } else {
+                if (quantidade === 1) {
+                    textoQtd = "1 unidade";
+                } else {
+                    textoQtd = quantidade + " unidades";
+                }
+            }
+            
+            document.getElementById('qtd-valor').textContent = textoQtd;
+
+            // Calcula o preço proporcional
+            const precoTotal = produtoAtual.precoUnitario * quantidade;
+            document.getElementById('preco-produto').textContent = `R$ ${precoTotal.toFixed(2).replace('.', ',')}`;
+        }
+
+        // CONTROLAR MAIS E MENOS
+        function alterarQtd(multiplicador) {
+            quantidade += (produtoAtual.passo * multiplicador);
+            
+            // Limite mínimo
+            const minimo = produtoAtual.tipoMedida === 'peso' ? 0.25 : 1;
+            if (quantidade < minimo) quantidade = minimo;
+
+            atualizarTelaQuantidade();
+        }
+
+        // FAVORITAR
+        let favoritado = false;
+        function toggleFavorito() {
+            favoritado = !favoritado;
+            const icone = document.getElementById('icone-coracao');
+            if (favoritado) {
+                icone.classList.remove('fa-regular');
+                icone.classList.add('fa-solid', 'favorito-ativo');
+            } else {
+                icone.classList.remove('fa-solid', 'favorito-ativo');
+                icone.classList.add('fa-regular');
+            }
+        }
+
+        function adicionarCarrinho() {
+            const qtdTexto = document.getElementById('qtd-valor').textContent;
+            alert(`${qtdTexto} de ${produtoAtual.nome} adicionado(s) ao carrinho!`);
+        }
+
+        function comprarAgora() {
+            alert("Redirecionando para o checkout...");
+        }
+
+        window.onload = carregarProduto;
+    </script>
+</body>
+
+</html>

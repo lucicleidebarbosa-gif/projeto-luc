@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>HortiFrescor - Perfil do Criador</title>
+
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-accent: #0095f6;
+            --bg: #ffffff;
+            --text: #262626;
+            --sub: #8e8e8e;
+            --border: #dbdbdb;
+            --danger: #ed4956;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: #fafafa;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .app {
+            width: 100%;
+            max-width: 430px;
+            min-height: 100vh;
+            background: var(--bg);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            padding-bottom: 60px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .header-perfil {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 10;
+        }
+
+        .header-username {
+            font-size: 1.05rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--text);
+        }
+
+        .badge-verificado {
+            color: var(--primary-accent);
+            font-size: 0.85rem;
+        }
+
+        .btn-icone {
+            color: var(--text);
+            font-size: 1.2rem;
+            text-decoration: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .perfil-container {
+            padding: 16px;
+        }
+
+        .perfil-topo {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .avatar-principal {
+            width: 82px;
+            height: 82px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+            padding: 2px;
+            background: #fff;
+            cursor: pointer;
+        }
+
+        .estatisticas {
+            display: flex;
+            gap: 24px;
+            text-align: center;
+            flex: 1;
+            justify-content: space-around;
+        }
+
+        .estatistica-item strong {
+            display: block;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .estatistica-item span {
+            font-size: 0.78rem;
+            color: var(--sub);
+        }
+
+        .bio-container {
+            margin-bottom: 14px;
+        }
+
+        .bio-nome {
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 2px;
+            color: var(--text);
+        }
+
+        .bio-categoria {
+            color: var(--sub);
+            font-size: 0.8rem;
+            margin-bottom: 6px;
+        }
+
+        .bio-texto {
+            font-size: 0.85rem;
+            line-height: 1.4;
+            color: var(--text);
+        }
+
+        .acoes-perfil {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .btn-acao-perfil {
+            flex: 1;
+            padding: 7px 0;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            text-align: center;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-seguir-principal {
+            background: var(--primary-accent);
+            color: white;
+            border: none;
+        }
+
+        .btn-mensagem {
+            background: #efefef;
+            color: var(--text);
+        }
+
+        .destaques-container {
+            display: flex;
+            gap: 14px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            margin-bottom: 8px;
+        }
+
+        .destaques-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .destaque-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            min-width: 60px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .destaque-circulo {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 2px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: var(--primary);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            transition: transform 0.2s;
+        }
+
+        .destaque-circulo:hover {
+            transform: scale(1.05);
+        }
+
+        .destaque-titulo {
+            font-size: 0.7rem;
+            color: var(--text);
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .abas-perfil {
+            display: flex;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .aba-item {
+            flex: 1;
+            text-align: center;
+            padding: 11px 0;
+            color: var(--sub);
+            font-size: 1.1rem;
+            cursor: pointer;
+            border-bottom: 1.5px solid transparent;
+            margin-bottom: -1px;
+            transition: color 0.2s;
+        }
+
+        .aba-item.ativa {
+            color: var(--text);
+            border-bottom-color: var(--text);
+        }
+
+        .grelha-reels {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+            background: var(--border);
+        }
+
+        .thumb-reel {
+            position: relative;
+            width: 100%;
+            padding-top: 133%;
+            background: #efefef;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .thumb-reel video, .thumb-reel img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .views-overlay {
+            position: absolute;
+            bottom: 6px;
+            left: 6px;
+            color: white;
+            font-size: 0.72rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+            z-index: 2;
+        }
+
+        .menu-insta {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 430px;
+            height: 56px;
+            background: #ffffff;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .menu-item {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 1.25rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 20%;
+            height: 100%;
+        }
+
+        .menu-item.ativo {
+            color: var(--primary);
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="app">
+        <!-- CABEÇALHO -->
+        <header class="header-perfil">
+            <a href="reels.html" class="btn-icone" aria-label="Voltar aos Reels">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+            <div class="header-username">
+                <span id="perfilUsername">iana_nutri</span>
+                <i class="fa-solid fa-circle-check badge-verificado"></i>
+            </div>
+            <a id="linkOpcoesPerfil" href="opcoes-perfil.html" class="btn-icone">
+                <i class="fa-solid fa-ellipsis-vertical"></i>
+            </a>
+        </header>
+
+        <!-- DADOS DO PERFIL -->
+        <section class="perfil-container">
+            <div class="perfil-topo">
+                <div class="avatar-container">
+                    <a id="linkAvatarStory" href="stories.html">
+                        <img id="perfilAvatar" src="" class="avatar-principal" alt="Avatar">
+                    </a>
+                </div>
+                <div class="estatisticas">
+                    <div class="estatistica-item"><strong id="perfilPosts">3</strong><span>receitas</span></div>
+                    <div class="estatistica-item"><strong id="perfilSeguidores">125K</strong><span>seguidores</span></div>
+                    <div class="estatistica-item"><strong>340</strong><span>a seguir</span></div>
+                </div>
+            </div>
+
+            <!-- BIO -->
+            <div class="bio-container">
+                <h2 class="bio-nome" id="perfilNomeCompleto"></h2>
+                <p class="bio-categoria" id="perfilCategoria"></p>
+                <p class="bio-texto" id="perfilBio"></p>
+            </div>
+
+            <!-- BOTÕES DE AÇÃO -->
+            <div class="acoes-perfil">
+                <button class="btn-acao-perfil btn-seguir-principal" id="btnSeguirPerfil" onclick="alternarSeguir()">Seguir</button>
+                <a id="btnEnviarMensagem" href="chat.html" class="btn-acao-perfil btn-mensagem">Mensagem</a>
+            </div>
+
+            <!-- DESTAQUES (STORIES) -->
+            <div class="destaques-container">
+                <a id="destaqueFit" href="stories.html" class="destaque-item">
+                    <div class="destaque-circulo"><i class="fa-solid fa-fire"></i></div>
+                    <span class="destaque-titulo">Fit</span>
+                </a>
+                <a id="destaqueKits" href="stories.html" class="destaque-item">
+                    <div class="destaque-circulo"><i class="fa-solid fa-utensils"></i></div>
+                    <span class="destaque-titulo">Kits</span>
+                </a>
+                <a id="destaqueDicas" href="stories.html" class="destaque-item">
+                    <div class="destaque-circulo"><i class="fa-solid fa-seedling"></i></div>
+                    <span class="destaque-titulo">Dicas</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- ABAS -->
+        <div class="abas-perfil">
+            <div class="aba-item ativa" id="abaReels" onclick="mudarAba('reels')"><i class="fa-solid fa-clapperboard"></i></div>
+            <div class="aba-item" id="abaFotos" onclick="mudarAba('fotos')"><i class="fa-solid fa-table-cells"></i></div>
+            <div class="aba-item" id="abaEtiquetados" onclick="mudarAba('etiquetados')"><i class="fa-regular fa-id-badge"></i></div>
+        </div>
+
+        <!-- GRELHA DINÂMICA DE CONTEÚDO -->
+        <section class="grelha-reels" id="grelhaConteudoCriador"></section>
+
+        <!-- MENU INFERIOR -->
+        <nav class="menu-insta" aria-label="Navegação">
+            <a href="inicial.html" class="menu-item"><i class="fa-solid fa-house"></i></a>
+            <a href="categorias.html" class="menu-item"><i class="fa-solid fa-magnifying-glass"></i></a>
+            <a href="reels.html" class="menu-item"><i class="fa-solid fa-clapperboard"></i></a>
+            <a href="carrinho.html" class="menu-item"><i class="fa-solid fa-cart-shopping"></i></a>
+            <a href="perfil.html" class="menu-item"><i class="fa-regular fa-user"></i></a>
+        </nav>
+    </main>
+
+    <script>
+        // Banco de dados completo dos criadores
+        const dadosCriadores = {
+            "iana": {
+                username: "iana_nutri",
+                nomeCompleto: "Iana | Estagiária de Nutrição 🌱",
+                categoria: "Criadora de Conteúdo & Receitas Saudáveis",
+                bio: "👩‍⚕️ Dicas de nutrição descomplicada<br>🥗 7 dias de lanches práticos<br>👇 Compre meus kits abaixo!",
+                avatar: "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=200",
+                seguidores: "125K",
+                posts: "3",
+                videos: [
+                    { src: "../assets/WhatsApp Video 2026-10-27 at 09.59.39 (1).mp4", views: "25.4K" },
+                    { src: "../assets/WhatsApp Video 2026-10-27 at 09.59.39.mp4", views: "38.9K" },
+                    { src: "../assets/WhatsApp Video 2026-10-27 at 09.55.43.mp4", views: "18.2K" }
+                ],
+                fotos: [
+                    "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=300",
+                    "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=300",
+                    "https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=300"
+                ]
+            },
+            "carlos": {
+                username: "chef_carlos_horti",
+                nomeCompleto: "Chef Carlos Horti 👨‍🍳",
+                categoria: "Especialista em Panificação & Hortifrúti",
+                bio: "🍞 Pães artesanais e aproveitamento total<br>🌿 Produtos frescos todos os dias<br>✨ O verdadeiro sabor da horta em casa",
+                avatar: "https://images.unsplash.com/photo-1556157382-97eda2d62296?w=200",
+                seguidores: "94.2K",
+                posts: "3",
+                videos: [
+                    { src: "../assets/WhatsApp Video 2026-10-27 at 09.59.39.mp4", views: "38.9K" },
+                    { src: "../assets/WhatsApp Video 2026-10-27 at 09.59.39 (1).mp4", views: "12.4K" },
+                    { src: "../assets/WhatsApp Video 2026-10-27 at 09.55.43.mp4", views: "41.0K" }
+                ],
+                fotos: [
+                    "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=300",
+                    "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=300"
+                ]
+            },
+            "ana": {
+                username: "nutri_ana_fit",
+                nomeCompleto: "Ana Nutri Saudável 🍵",
+                categoria: "Nutricionista Clínica & Funcional",
+                bio: "🍋 Sucos detox e imunidade em dia<br>💪 Emagrecimento com saúde e sabor<br>🛒 Receitas rápidas com ingredientes frescos",
+                avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200",
+                seguidores: "210K",
+                posts: "3",
+                videos: [
+                    { src: "../assets/WhatsApp Video 2026-10-27 at 09.55.43.mp4", views: "18.2K" },
+                    { src: "../assets/WhatsApp Video 2026-10-27 at 09.59.39.mp4", views: "45.0K" },
+                    { src: "../assets/WhatsApp Video 2026-10-27 at 09.59.39 (1).mp4", views: "29.3K" }
+                ],
+                fotos: [
+                    "https://images.unsplash.com/photo-1610970881699-44a5587cabec?w=300",
+                    "https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?w=300"
+                ]
+            }
+        };
+
+        // Captura o parâmetro 'criador' da URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const criadorId = urlParams.get('criador') || 'iana';
+        const criador = dadosCriadores[criadorId] || dadosCriadores['iana'];
+
+        // Preenche os dados do perfil na página
+        document.getElementById("perfilUsername").textContent = criador.username;
+        document.getElementById("perfilNomeCompleto").textContent = criador.nomeCompleto;
+        document.getElementById("perfilCategoria").textContent = criador.categoria;
+        document.getElementById("perfilBio").innerHTML = criador.bio;
+        document.getElementById("perfilAvatar").src = criador.avatar;
+        document.getElementById("perfilSeguidores").textContent = criador.seguidores;
+        document.getElementById("perfilPosts").textContent = criador.posts;
+
+        // Configura links dinâmicos para outras páginas
+        document.getElementById("btnEnviarMensagem").href = `chat.html?criador=${criadorId}`;
+        document.getElementById("linkAvatarStory").href = `stories.html?criador=${criadorId}`;
+        document.getElementById("destaqueFit").href = `stories.html?criador=${criadorId}&destaque=fit`;
+        document.getElementById("destaqueKits").href = `stories.html?criador=${criadorId}&destaque=kits`;
+        document.getElementById("destaqueDicas").href = `stories.html?criador=${criadorId}&destaque=dicas`;
+        document.getElementById("linkOpcoesPerfil").href = `opcoes-perfil.html?criador=${criadorId}`;
+
+        // Renderiza os vídeos do criador
+        function carregarReels() {
+            const grelha = document.getElementById("grelhaConteudoCriador");
+            grelha.innerHTML = "";
+            criador.videos.forEach((vid, index) => {
+                grelha.innerHTML += `
+                    <div class="thumb-reel" onclick="window.location.href='reels.html?criador=${criadorId}&reel=${index}'">
+                        <video muted playsinline preload="metadata">
+                            <source src="${vid.src}#t=0.5" type="video/mp4">
+                        </video>
+                        <div class="views-overlay">
+                            <i class="fa-solid fa-play"></i> ${vid.views}
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // Renderiza as fotos do criador
+        function carregarFotos() {
+            const grelha = document.getElementById("grelhaConteudoCriador");
+            grelha.innerHTML = "";
+            criador.fotos.forEach((foto, index) => {
+                grelha.innerHTML += `
+                    <div class="thumb-reel" onclick="window.location.href='post.html?criador=${criadorId}&post=${index}'">
+                        <img src="${foto}" alt="Publicação">
+                    </div>
+                `;
+            });
+        }
+
+        // Alterna entre as abas
+        function mudarAba(tipo) {
+            document.querySelectorAll('.aba-item').forEach(item => item.classList.remove('ativa'));
+            
+            if (tipo === 'reels') {
+                document.getElementById('abaReels').classList.add('ativa');
+                carregarReels();
+            } else if (tipo === 'fotos') {
+                document.getElementById('abaFotos').classList.add('ativa');
+                carregarFotos();
+            } else if (tipo === 'etiquetados') {
+                document.getElementById('abaEtiquetados').classList.add('ativa');
+                carregarFotos();
+            }
+        }
+
+        // Função de seguir/a seguir
+        function alternarSeguir() {
+            const btn = document.getElementById("btnSeguirPerfil");
+            if (btn.classList.contains("btn-seguir-principal")) {
+                btn.textContent = "A seguir";
+                btn.classList.remove("btn-seguir-principal");
+                btn.style.background = "#efefef";
+                btn.style.color = "#262626";
+            } else {
+                btn.textContent = "Seguir";
+                btn.classList.add("btn-seguir-principal");
+                btn.style.background = "var(--primary-accent)";
+                btn.style.color = "#ffffff";
+            }
+        }
+
+        // Inicializa a grelha com os reels
+        carregarReels();
+    </script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>HortiFrescor - Chat</title>
+
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-accent: #0095f6;
+            --bg: #ffffff;
+            --text: #262626;
+            --sub: #8e8e8e;
+            --border: #dbdbdb;
+            --bubble-user: #0095f6;
+            --bubble-other: #efefef;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: #fafafa;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .app {
+            width: 100%;
+            max-width: 430px;
+            height: 100vh;
+            background: var(--bg);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.08);
+        }
+
+        /* CABEÇALHO DO CHAT */
+        .header-chat {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 10;
+        }
+
+        .chat-info-usuario {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            margin-left: 10px;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .avatar-chat {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .chat-detalhes h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .badge-verificado {
+            color: var(--primary-accent);
+            font-size: 0.75rem;
+        }
+
+        .chat-detalhes span {
+            font-size: 0.75rem;
+            color: var(--sub);
+        }
+
+        .btn-voltar {
+            color: var(--text);
+            font-size: 1.2rem;
+            text-decoration: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* CORPO DAS MENSAGENS */
+        .chat-mensagens {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: #ffffff;
+        }
+
+        .mensagem {
+            max-width: 75%;
+            padding: 10px 14px;
+            border-radius: 18px;
+            font-size: 0.88rem;
+            line-height: 1.4;
+            word-wrap: break-word;
+        }
+
+        .mensagem.recebida {
+            background: var(--bubble-other);
+            color: var(--text);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .mensagem.enviada {
+            background: var(--bubble-user);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        /* CAMPO DE INPUT (RODAPÉ) */
+        .chat-footer {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border);
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 10px 14px;
+            border-radius: 22px;
+            border: 1px solid var(--border);
+            outline: none;
+            font-size: 0.9rem;
+            background: #fafafa;
+        }
+
+        .chat-input:focus {
+            border-color: var(--sub);
+        }
+
+        .btn-enviar {
+            background: none;
+            border: none;
+            color: var(--primary-accent);
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .btn-enviar:disabled {
+            color: var(--sub);
+            cursor: default;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="app">
+
+        <!-- CABEÇALHO -->
+        <header class="header-chat">
+            <a id="linkVoltarPerfil" href="perfil-criador.html" class="btn-voltar">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+            
+            <a id="linkCabecalhoPerfil" href="#" class="chat-info-usuario">
+                <img id="chatAvatar" src="" class="avatar-chat" alt="Avatar">
+                <div class="chat-detalhes">
+                    <h3 id="chatUsername"><span><i class="fa-solid fa-circle-check badge-verificado"></i></span></h3>
+                    <span>Ativo há pouco</span>
+                </div>
+            </a>
+
+            <button class="btn-voltar" onclick="alert('Opções de chamada')">
+                <i class="fa-solid fa-phone"></i>
+            </button>
+        </header>
+
+        <!-- MENSAGENS -->
+        <div class="chat-mensagens" id="caixaMensagens">
+            <!-- As mensagens aparecem aqui dinamicamente -->
+        </div>
+
+        <!-- RODAPÉ DE ENVIO -->
+        <div class="chat-footer">
+            <input type="text" id="inputMensagem" class="chat-input" placeholder="Escreve uma mensagem..." autocomplete="off" onkeypress="verificarEnter(event)">
+            <button class="btn-enviar" id="btnEnviar" onclick="enviarMensagem()">
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </div>
+
+    </main>
+
+    <script>
+        // Base de dados simulada para preencher o chat consoante o criador
+        const dadosCriadoresChat = {
+            "iana": {
+                username: "iana_nutri",
+                avatar: "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=200",
+                respostaPadrao: "Olá! Adorei saber que gostaste dos croquetes de frango. Tens alguma dúvida sobre a receita? 🌱"
+            },
+            "carlos": {
+                username: "chef_carlos_horti",
+                avatar: "https://images.unsplash.com/photo-1556157382-97eda2d62296?w=200",
+                respostaPadrao: "Boas! Os produtos frescos da horta fazem toda a diferença nos biscoitos. Experimenta e diz o que achaste! 🍞"
+            },
+            "ana": {
+                username: "nutri_ana_fit",
+                avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200",
+                respostaPadrao: "Olá! O suco de cenoura com banana é excelente para a imunidade. Já compraste os ingredientes no HortiFrescor? 🥕"
+            }
+        };
+
+        // Captura o criador da URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const criadorId = urlParams.get('criador') || 'iana';
+        const criador = dadosCriadoresChat[criadorId] || dadosCriadoresChat['iana'];
+
+        // Configura os elementos do cabeçalho
+        document.getElementById("chatUsername").innerHTML = `${criador.username} <i class="fa-solid fa-circle-check badge-verificado"></i>`;
+        document.getElementById("chatAvatar").src = criador.avatar;
+        document.getElementById("linkVoltarPerfil").href = `perfil-criador.html?criador=${criadorId}`;
+        document.getElementById("linkCabecalhoPerfil").href = `perfil-criador.html?criador=${criadorId}`;
+
+        // Chave única para o localStorage baseada no criador
+        const storageKey = `chat_mensagens_${criadorId}`;
+
+        // Carrega mensagens salvas ou cria uma mensagem inicial padrão
+        let mensagens = JSON.parse(localStorage.getItem(storageKey)) || [
+            { texto: `Olá! Bem-vindo(a) ao meu chat do HortiFrescor. Como posso ajudar com as receitas?`, remetente: 'recebida' }
+        ];
+
+        function renderizarMensagens() {
+            const caixa = document.getElementById("caixaMensagens");
+            caixa.innerHTML = "";
+            mensagens.forEach(msg => {
+                caixa.innerHTML += `<div class="mensagem ${msg.remetente}">${msg.texto}</div>`;
+            });
+            caixa.scrollTop = caixa.scrollHeight;
+        }
+
+        function enviarMensagem() {
+            const input = document.getElementById("inputMensagem");
+            const texto = input.value.trim();
+            if (texto === "") return;
+
+            // Adiciona mensagem do utilizador
+            mensagens.push({ texto: texto, remetente: 'enviada' });
+            localStorage.setItem(storageKey, JSON.stringify(mensagens));
+            input.value = "";
+            renderizarMensagens();
+
+            // Simula resposta automática do criador após 1 segundo
+            setTimeout(() => {
+                mensagens.push({ texto: criador.respostaPadrao, remetente: 'recebida' });
+                localStorage.setItem(storageKey, JSON.stringify(mensagens));
+                renderizarMensagens();
+            }, 1000);
+        }
+
+        function verificarEnter(event) {
+            if (event.key === 'Enter') {
+                enviarMensagem();
+            }
+        }
+
+        // Renderiza ao carregar a página
+        window.addEventListener("DOMContentLoaded", renderizarMensagens);
+    </script>
+
+</body>
+
+</html>

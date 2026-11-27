@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Carteira - Hortifruti</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- Google Fonts Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-light: #e8f5e9;
+            --primary-dark: #1b5e20;
+            --accent: #ff9800;
+            --bg-color: #f6f8f6;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border-color: #f0f0f0;
+            --danger: #ef4444;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+            --radius-sm: 12px;
+            --radius-md: 20px;
+        }
+
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --primary-light: #1e3a29;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #cbd5e1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-main);
+            transition: background-color 0.3s ease;
+        }
+
+        .app {
+            width: 100%;
+            max-width: 430px;
+            height: 100vh;
+            max-height: 932px;
+            background-color: var(--bg-color);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        @media (min-width: 480px) {
+            .app {
+                border-radius: 36px;
+                height: 90vh;
+            }
+        }
+
+        .app-content {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 110px;
+        }
+
+        .app-content::-webkit-scrollbar {
+            width: 4px;
+        }
+        .app-content::-webkit-scrollbar-thumb {
+            background-color: #94a3b8;
+            border-radius: 4px;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px 12px;
+            background-color: var(--bg-color);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .btn-voltar, .btn-icon-top {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.1rem;
+            text-decoration: none;
+        }
+
+        .header h1 {
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        /* Saldo da Carteira */
+        .saldo-card {
+            margin: 12px 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .saldo-card span {
+            font-size: 0.8rem;
+            opacity: 0.85;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .saldo-card h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin: 6px 0 16px;
+        }
+
+        .saldo-acoes {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-saldo {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            backdrop-filter: blur(4px);
+            transition: background 0.2s;
+        }
+
+        .btn-saldo:active {
+            background: rgba(255, 255, 255, 0.35);
+        }
+
+        /* Secao de Cartões */
+        .secao {
+            padding: 0 20px;
+            margin-top: 20px;
+        }
+
+        .titulo-secao {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .btn-adicionar {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: none;
+        }
+
+        .cartao-item {
+            background: var(--card-bg);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .cartao-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .cartao-info i {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .cartao-detalhes h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 2px;
+        }
+
+        .cartao-detalhes p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .btn-remover-cartao {
+            background: none;
+            border: none;
+            color: var(--danger);
+            cursor: pointer;
+            font-size: 0.9rem;
+            padding: 6px;
+        }
+
+        /* Formulário oculto para adicionar cartão */
+        .form-cartao {
+            display: none;
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .form-grupo {
+            margin-bottom: 12px;
+        }
+
+        .form-grupo label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .form-grupo input {
+            width: 100%;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            color: var(--text-main);
+            outline: none;
+        }
+
+        .form-linha {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-salvar-cartao {
+            width: 100%;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+
+        /* Menu Flutuante */
+        .menu {
+            position: absolute;
+            bottom: 12px;
+            left: 16px;
+            right: 16px;
+            height: 72px;
+            background-color: var(--card-bg);
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            border-radius: 28px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+            z-index: 20;
+        }
+
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.72rem;
+            font-weight: 500;
+            gap: 4px;
+            position: relative;
+        }
+
+        .menu-item i { font-size: 1.25rem; }
+        .menu-item.ativo { color: var(--primary); font-weight: 700; }
+
+        .badge-carrinho {
+            position: absolute;
+            top: -2px;
+            right: 18%;
+            background-color: var(--danger);
+            color: white;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 1px 5px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        /* Toast */
+        .toast {
+            position: absolute;
+            bottom: 95px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #1e293b;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 100;
+        }
+
+        .toast.visible {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="app">
+        <div class="app-content">
+            <header class="header">
+                <a href="perfil.html" class="btn-voltar" aria-label="Voltar">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+                <h1>Minha Carteira 💳</h1>
+                <button class="btn-icon-top" onclick="alternarModoEscuro()" aria-label="Modo Escuro">
+                    <i class="fa-solid fa-moon" id="icone-tema"></i>
+                </button>
+            </header>
+
+            <!-- SALDO DA CARTEIRA -->
+            <div class="saldo-card">
+                <span>Saldo Disponível</span>
+                <h2>R$ 45,50</h2>
+                <div class="saldo-acoes">
+                    <button class="btn-saldo" onclick="mostrarToast('Recarga via Pix selecionada!')">
+                        <i class="fa-solid fa-plus-circle"></i> Adicionar Saldo
+                    </button>
+                    <button class="btn-saldo" onclick="mostrarToast('Histórico atualizado')">
+                        <i class="fa-solid fa-clock-rotate-left"></i> Extrato
+                    </button>
+                </div>
+            </div>
+
+            <!-- CARTÕES SALVOS -->
+            <section class="secao">
+                <div class="titulo-secao">
+                    <span>Cartões Salvos</span>
+                    <button class="btn-adicionar" onclick="alternarFormulario()">+ Novo Cartão</button>
+                </div>
+
+                <!-- Formulário para Adicionar Cartão (Oculto por padrão) -->
+                <div class="form-cartao" id="form-cartao">
+                    <div class="form-grupo">
+                        <label>Número do Cartão</label>
+                        <input type="text" id="num-cartao" placeholder="0000 0000 0000 0000" maxlength="19">
+                    </div>
+                    <div class="form-grupo">
+                        <label>Nome no Cartão</label>
+                        <input type="text" id="nome-cartao" placeholder="Nome como no cartão">
+                    </div>
+                    <div class="form-linha">
+                        <div class="form-grupo" style="flex: 1;">
+                            <label>Validade</label>
+                            <input type="text" id="val-cartao" placeholder="MM/AA" maxlength="5">
+                        </div>
+                        <div class="form-grupo" style="flex: 1;">
+                            <label>CVV</label>
+                            <input type="password" id="cvv-cartao" placeholder="123" maxlength="4">
+                        </div>
+                    </div>
+                    <button class="btn-salvar-cartao" onclick="salvarCartao()">Salvar Cartão</button>
+                </div>
+
+                <!-- Lista de Cartões -->
+                <div id="lista-cartoes">
+                    <!-- Os cartões salvos no localStorage aparecem aqui -->
+                </div>
+            </section>
+        </div>
+
+        <!-- BARRA INFERIOR -->
+        <nav class="menu">
+            <a href="index.html" class="menu-item">
+                <i class="fa-solid fa-house"></i>
+                <span>Início</span>
+            </a>
+            <a href="categorias.html" class="menu-item">
+                <i class="fa-solid fa-list"></i>
+                <span>Categorias</span>
+            </a>
+            <a href="carrinho.html" class="menu-item">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Carrinho</span>
+                <span class="badge-carrinho" id="badge-carrinho">0</span>
+            </a>
+            <a href="favoritos.html" class="menu-item">
+                <i class="fa-regular fa-heart"></i>
+                <span>Favoritos</span>
+            </a>
+            <a href="perfil.html" class="menu-item ativo">
+                <i class="fa-solid fa-user"></i>
+                <span>Perfil</span>
+            </a>
+        </nav>
+
+        <div id="toast" class="toast">
+            <i class="fa-solid fa-circle-info"></i>
+            <span id="toast-msg">Notificação</span>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const temaSalvo = localStorage.getItem('tema');
+            if (temaSalvo === 'dark') {
+                document.body.classList.add('dark-mode');
+                document.getElementById('icone-tema').className = 'fa-solid fa-sun';
+            }
+            carregarCartoes();
+            atualizarContadorCarrinho();
+        });
+
+        function carregarCartoes() {
+            let cartoes = JSON.parse(localStorage.getItem("cartoes_salvos")) || [
+                { numero: "•••• •••• •••• 4892", bandeira: "Mastercard" },
+                { numero: "•••• •••• •••• 1024", bandeira: "Visa" }
+            ];
+
+            const container = document.getElementById('lista-cartoes');
+            container.innerHTML = '';
+
+            if (cartoes.length === 0) {
+                container.innerHTML = `<p style="font-size: 0.8rem; color: var(--text-muted); text-align: center; padding: 10px;">Nenhum cartão salvo.</p>`;
+                return;
+            }
+
+            cartoes.forEach((cartao, index) => {
+                const cardDiv = document.createElement('div');
+                cardDiv.className = 'cartao-item';
+                cardDiv.innerHTML = `
+                    <div class="cartao-info">
+                        <i class="fa-solid fa-credit-card"></i>
+                        <div class="cartao-detalhes">
+                            <h4>${cartao.bandeira}</h4>
+                            <p>${cartao.numero}</p>
+                        </div>
+                    </div>
+                    <button class="btn-remover-cartao" onclick="removerCartao(${index})" title="Remover Cartão">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                `;
+                container.appendChild(cardDiv);
+            });
+        }
+
+        function alternarFormulario() {
+            const form = document.getElementById('form-cartao');
+            form.style.display = form.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function salvarCartao() {
+            const numInput = document.getElementById('num-cartao').value;
+            if (!numInput || numInput.length < 12) {
+                mostrarToast('Insira um número de cartão válido.');
+                return;
+            }
+
+            let cartoes = JSON.parse(localStorage.getItem("cartoes_salvos")) || [
+                { numero: "•••• •••• •••• 4892", bandeira: "Mastercard" },
+                { numero: "•••• •••• •••• 1024", bandeira: "Visa" }
+            ];
+
+            const ultimosDigitos = numInput.slice(-4);
+            cartoes.push({
+                numero: `•••• •••• •••• ${ultimosDigitos}`,
+                bandeira: numInput.startsWith('4') ? 'Visa' : 'Mastercard'
+            });
+
+            localStorage.setItem("cartoes_salvos", JSON.stringify(cartoes));
+            carregarCartoes();
+            alternarFormulario();
+            
+            // Limpa campos
+            document.getElementById('num-cartao').value = '';
+            document.getElementById('nome-cartao').value = '';
+            document.getElementById('val-cartao').value = '';
+            document.getElementById('cvv-cartao').value = '';
+
+            mostrarToast('Cartão adicionado com sucesso! 💳');
+        }
+
+        function removerCartao(index) {
+            let cartoes = JSON.parse(localStorage.getItem("cartoes_salvos")) || [];
+            cartoes.splice(index, 1);
+            localStorage.setItem("cartoes_salvos", JSON.stringify(cartoes));
+            carregarCartoes();
+            mostrarToast('Cartão removido.');
+        }
+
+        function atualizarContadorCarrinho() {
+            let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+            let totalItens = carrinho.reduce((acc, item) => acc + (item.quantidade || 1), 0);
+            
+            const badge = document.getElementById("badge-carrinho");
+            if (badge) {
+                badge.textContent = totalItens;
+                badge.style.display = totalItens > 0 ? "block" : "none";
+            }
+        }
+
+        function alternarModoEscuro() {
+            document.body.classList.toggle('dark-mode');
+            const icone = document.getElementById('icone-tema');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                icone.className = 'fa-solid fa-sun';
+                localStorage.setItem('tema', 'dark');
+            } else {
+                icone.className = 'fa-solid fa-moon';
+                localStorage.setItem('tema', 'light');
+            }
+        }
+
+        function mostrarToast(mensagem) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = mensagem;
+            toast.classList.add('visible');
+
+            setTimeout(() => {
+                toast.classList.remove('visible');
+            }, 2500);
+        }
+    </script>
+</body>
+
+</html>

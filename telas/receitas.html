@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Receitas Práticas - Hortifruti</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --verde-950: #0d2b10;
+            --verde-900: #143d18;
+            --verde-800: #1b5e20;
+            --verde-700: #2e7d32;
+            --verde-600: #388e3c;
+            --verde-100: #e8f5e9;
+            --verde-50: #f3faf3;
+            --accent: #f59e0b;
+            --danger: #e53935;
+            --texto-titulo: #162017;
+            --texto-corpo: #3c483d;
+            --texto-suave: #6c757d;
+            --borda-sutil: #e6ece6;
+            --fundo-card: #ffffff;
+            --fundo-app: #f7faf7;
+            --fundo-pagina: #e4ebe4;
+            --sombra-card: 0 6px 18px rgba(20, 40, 22, 0.045);
+            --largura-app: 480px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #edf4ed 0%, var(--fundo-pagina) 100%);
+            color: var(--texto-titulo);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .app {
+            width: 100%;
+            max-width: var(--largura-app);
+            min-height: 100vh;
+            background: var(--fundo-app);
+            padding-bottom: calc(105px + env(safe-area-inset-bottom));
+            box-shadow: 0 0 45px rgba(20, 61, 24, 0.08);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* CABEÇALHO FIXO */
+        header.cabecalho-fixo {
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            background: rgba(247, 250, 247, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--borda-sutil);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 18px;
+            width: 100%;
+        }
+
+        .cabecalho-fixo a.voltar-btn,
+        .header-icon-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 13px;
+            background-color: var(--fundo-card);
+            border: 1px solid var(--borda-sutil);
+            color: var(--texto-titulo);
+            text-decoration: none;
+            font-size: 0.95rem;
+            box-shadow: var(--sombra-card);
+            cursor: pointer;
+            transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .cabecalho-fixo a.voltar-btn:active,
+        .header-icon-btn:active {
+            transform: scale(0.94);
+        }
+
+        .header-icon-btn.ativo {
+            background: #ffebee;
+            border-color: #ffcdd2;
+            color: var(--danger);
+        }
+
+        .cabecalho-fixo h1 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--texto-titulo);
+            text-align: center;
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding: 0 10px;
+            letter-spacing: -0.02em;
+        }
+
+        /* BARRA DE PESQUISA */
+        .busca-container {
+            padding: 14px 18px 6px;
+            width: 100%;
+        }
+
+        .busca-box {
+            display: flex;
+            align-items: center;
+            background: var(--fundo-card);
+            border: 1.5px solid var(--borda-sutil);
+            border-radius: 15px;
+            padding: 11px 14px;
+            gap: 10px;
+            width: 100%;
+            transition: border-color 0.2s ease;
+            box-shadow: var(--sombra-card);
+        }
+
+        .busca-box:focus-within {
+            border-color: var(--verde-700);
+        }
+
+        .busca-box i {
+            color: var(--verde-700);
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+
+        .busca-box input {
+            border: none;
+            background: none;
+            outline: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            width: 100%;
+            color: var(--texto-titulo);
+        }
+
+        .busca-box input::placeholder {
+            color: var(--texto-suave);
+            font-weight: 500;
+        }
+
+        .clear-search {
+            background: none;
+            border: none;
+            color: var(--texto-suave);
+            cursor: pointer;
+            display: none;
+            font-size: 0.95rem;
+        }
+
+        /* BANNER DE DESTAQUE */
+        .banner-receita {
+            background: linear-gradient(135deg, var(--verde-900) 0%, var(--verde-700) 100%);
+            color: #ffffff;
+            padding: 18px 20px;
+            margin: 10px 18px 14px;
+            border-radius: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+            box-shadow: 0 10px 24px rgba(20, 61, 24, 0.22);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner-receita::after {
+            content: '';
+            position: absolute;
+            right: -30px;
+            bottom: -30px;
+            width: 140px;
+            height: 140px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .banner-conteudo h2 {
+            font-size: 1.12rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+            letter-spacing: -0.02em;
+        }
+
+        .banner-conteudo p {
+            font-size: 0.84rem;
+            opacity: 0.92;
+            line-height: 1.4;
+        }
+
+        .btn-ver-videos {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #ffffff;
+            color: var(--verde-800);
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            text-decoration: none;
+            width: fit-content;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            transition: transform 0.15s ease;
+        }
+
+        .btn-ver-videos:active {
+            transform: scale(0.96);
+        }
+
+        /* COUNTER DA BUSCA */
+        .resultados-info {
+            padding: 0 18px 8px;
+            font-size: 0.78rem;
+            color: var(--texto-suave);
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* FILTROS DE CATEGORIA */
+        .filtros-container {
+            display: flex;
+            gap: 8px;
+            padding: 0 18px 14px;
+            overflow-x: auto;
+            flex-wrap: nowrap;
+            scrollbar-width: none;
+            width: 100%;
+        }
+
+        .filtros-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filtro-chip {
+            background: var(--fundo-card);
+            border: 1px solid var(--borda-sutil);
+            padding: 8px 15px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--texto-suave);
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        .filtro-chip.ativo {
+            background: var(--verde-700);
+            color: #ffffff;
+            border-color: var(--verde-700);
+            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.2);
+        }
+
+        /* GRID DE RECEITAS */
+        .conteudo-principal {
+            padding: 2px 18px 20px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .cartao-receita {
+            background: var(--fundo-card);
+            border: 1px solid var(--borda-sutil);
+            border-radius: 18px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: row;
+            box-shadow: var(--sombra-card);
+            transition: transform 0.18s ease, border-color 0.2s ease;
+            cursor: pointer;
+            width: 100%;
+            position: relative;
+        }
+
+        .cartao-receita:hover {
+            border-color: var(--verde-700);
+        }
+
+        .cartao-receita:active {
+            transform: scale(0.985);
+        }
+
+        .receita-imagem-box {
+            position: relative;
+            width: 122px;
+            min-height: 132px;
+            flex-shrink: 0;
+            background: #eef3ee;
+        }
+
+        .receita-imagem-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card-fav-btn {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: rgba(22, 32, 23, 0.45);
+            backdrop-filter: blur(4px);
+            border: none;
+            color: #ffffff;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.78rem;
+            cursor: pointer;
+            transition: transform 0.15s ease, background 0.2s ease;
+        }
+
+        .card-fav-btn.favoritado {
+            background: #ffffff;
+            color: var(--danger);
+        }
+
+        .receita-info {
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .receita-info h3 {
+            font-size: 0.94rem;
+            font-weight: 800;
+            color: var(--texto-titulo);
+            margin-bottom: 4px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            line-height: 1.3;
+        }
+
+        .receita-meta {
+            display: flex;
+            gap: 10px;
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--texto-suave);
+            margin-bottom: 4px;
+        }
+
+        .receita-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .receita-avaliacao {
+            font-size: 0.74rem;
+            color: var(--accent);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 8px;
+        }
+
+        .receita-avaliacao span {
+            color: var(--texto-suave);
+            font-weight: 500;
+        }
+
+        .btn-ver-receita {
+            background-color: var(--verde-100);
+            color: var(--verde-800);
+            border: none;
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            cursor: pointer;
+            align-self: flex-start;
+        }
+
+        mark.highlight {
+            background-color: #fef08a;
+            color: #854d0e;
+            border-radius: 3px;
+            padding: 0 2px;
+        }
+
+        .estado-vazio {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--fundo-card);
+            border: 1px dashed var(--borda-sutil);
+            border-radius: 18px;
+            color: var(--texto-suave);
+            font-size: 0.88rem;
+        }
+
+        /* MODAL INTERATIVO */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(13, 43, 16, 0.55);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            z-index: 4000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.28s ease;
+        }
+
+        .modal-overlay.ativo {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: var(--largura-app);
+            border-top-left-radius: 28px;
+            border-top-right-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 -10px 35px rgba(0, 0, 0, 0.2);
+            transform: translateY(100%);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            max-height: 90vh;
+        }
+
+        .modal-overlay.ativo .modal-card {
+            transform: translateY(0);
+        }
+
+        .modal-img-box {
+            width: 100%;
+            height: 205px;
+            background: #eef3ee;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .modal-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-drag-handle {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.75);
+            border-radius: 999px;
+            z-index: 2;
+        }
+
+        .modal-top-buttons {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            display: flex;
+            gap: 8px;
+            z-index: 3;
+        }
+
+        .modal-btn-action {
+            background: rgba(22, 32, 23, 0.55);
+            backdrop-filter: blur(4px);
+            color: #ffffff;
+            border: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .modal-btn-action.favoritado {
+            color: var(--danger);
+            background: #ffffff;
+        }
+
+        .modal-body {
+            padding: 18px 20px calc(24px + env(safe-area-inset-bottom));
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .modal-body h2 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .modal-submeta {
+            display: flex;
+            gap: 14px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--texto-suave);
+            margin-top: -8px;
+        }
+
+        .porcoes-selector {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--fundo-app);
+            padding: 10px 14px;
+            border-radius: 14px;
+            border: 1px solid var(--borda-sutil);
+        }
+
+        .porcoes-selector span {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--texto-corpo);
+        }
+
+        .porcoes-btn-group {
+            display: flex;
+            gap: 6px;
+        }
+
+        .btn-porcao {
+            background: #ffffff;
+            border: 1px solid var(--borda-sutil);
+            color: var(--texto-titulo);
+            padding: 0 10px;
+            height: 30px;
+            border-radius: 9px;
+            font-weight: 800;
+            font-size: 0.78rem;
+            cursor: pointer;
+        }
+
+        .btn-porcao.ativo {
+            background: var(--verde-700);
+            color: #ffffff;
+            border-color: var(--verde-700);
+        }
+
+        /* PROGRESS BAR PARA PASSO A PASSO */
+        .progresso-preparo {
+            background: var(--fundo-app);
+            border-radius: 14px;
+            padding: 11px 14px;
+            border: 1px solid var(--borda-sutil);
+        }
+
+        .progresso-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+            color: var(--texto-titulo);
+        }
+
+        .progresso-bar-bg {
+            height: 7px;
+            background: var(--verde-100);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progresso-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--verde-800), var(--verde-600));
+            width: 0%;
+            transition: width 0.25s ease;
+        }
+
+        .modal-secao-titulo {
+            font-size: 0.76rem;
+            font-weight: 800;
+            color: var(--texto-suave);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .modal-lista-ingredientes {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .modal-lista-ingredientes li label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: var(--fundo-app);
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1px solid var(--borda-sutil);
+            cursor: pointer;
+        }
+
+        .ing-esq {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modal-lista-ingredientes input[type="checkbox"] {
+            accent-color: var(--verde-700);
+            width: 17px;
+            height: 17px;
+        }
+
+        .ing-preco {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--verde-800);
+        }
+
+        .modal-lista-preparo {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .modal-lista-preparo li {
+            font-size: 0.85rem;
+            color: var(--texto-titulo);
+            background: var(--fundo-app);
+            padding: 12px 14px;
+            border-radius: 14px;
+            border: 1px solid var(--borda-sutil);
+            cursor: pointer;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            transition: all 0.2s ease;
+            line-height: 1.45;
+        }
+
+        .modal-lista-preparo li.concluido {
+            background: var(--verde-50);
+            border-color: #c8e6c9;
+            opacity: 0.72;
+        }
+
+        .modal-lista-preparo li.concluido span.passo-texto {
+            text-decoration: line-through;
+        }
+
+        .modal-lista-preparo li span.passo-num {
+            font-weight: 800;
+            color: var(--verde-800);
+            flex-shrink: 0;
+            background: #ffffff;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            border: 1px solid var(--borda-sutil);
+        }
+
+        .btn-adicionar-carrinho {
+            background: linear-gradient(135deg, var(--verde-900), var(--verde-700));
+            color: #ffffff;
+            border: none;
+            padding: 15px;
+            border-radius: 16px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 4px;
+            width: 100%;
+            box-shadow: 0 8px 20px rgba(20, 61, 24, 0.24);
+        }
+
+        /* TOAST */
+        .toast-container {
+            position: fixed;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5000;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            pointer-events: none;
+            width: 90%;
+            max-width: 400px;
+        }
+
+        .toast {
+            background: var(--texto-titulo);
+            color: #ffffff;
+            padding: 11px 16px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+            animation: slideDown 0.25s ease, fadeOut 0.25s ease 2.2s forwards;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-16px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes fadeOut {
+            to { opacity: 0; transform: translateY(-10px); }
+        }
+
+        /* MENU INFERIOR FLUTUANTE PADRONIZADO */
+        .menu {
+            position: fixed;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 24px);
+            max-width: calc(var(--largura-app) - 24px);
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 10px 8px 14px;
+            border-radius: 26px;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+            border: 1px solid #f0f2f0;
+            z-index: 1500;
+        }
+
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            color: var(--texto-suave);
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 500;
+            position: relative;
+            padding: 4px 10px;
+        }
+
+        .menu-item i {
+            font-size: 1.25rem;
+        }
+
+        .menu-item.ativo {
+            color: var(--verde-700);
+            font-weight: 700;
+        }
+
+        .badge-carrinho {
+            position: absolute;
+            top: 0;
+            right: 6px;
+            background: var(--danger);
+            color: #ffffff;
+            font-size: 0.65rem;
+            font-weight: 800;
+            min-width: 17px;
+            height: 17px;
+            padding: 0 4px;
+            border-radius: 999px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <main class="app">
+
+        <!-- CABEÇALHO FIXO -->
+        <header class="cabecalho-fixo">
+            <a href="categorias.html" class="voltar-btn" aria-label="Voltar para Categorias">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            </a>
+            <h1>Receitas Práticas</h1>
+            <button type="button" class="header-icon-btn" onclick="toggleApenasFavoritos()" id="btn-filtro-fav" title="Ver apenas favoritos">
+                <i class="fa-regular fa-heart"></i>
+            </button>
+        </header>
+
+        <!-- BARRA DE PESQUISA -->
+        <div class="busca-container">
+            <div class="busca-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="input-busca" placeholder="Buscar receitas ou ingredientes...">
+                <button type="button" class="clear-search" id="clear-search" onclick="limparBusca()">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- BANNER DE DESTAQUE -->
+        <div class="banner-receita">
+            <div class="banner-conteudo">
+                <h2><i class="fa-solid fa-leaf" aria-hidden="true"></i> Cozinha Saudável</h2>
+                <p>Receitas deliciosas com hortifrutis selecionados diretamente para o seu dia a dia.</p>
+            </div>
+            <a href="reels.html" class="btn-ver-videos">
+                <i class="fa-solid fa-play"></i> Ver Reels e Vídeos
+            </a>
+        </div>
+
+        <!-- COUNTER DE RESULTADOS -->
+        <div class="resultados-info">
+            <span id="contador-resultados">Mostrando todas as receitas</span>
+        </div>
+
+        <!-- FILTROS DE CATEGORIA -->
+        <div class="filtros-container" role="toolbar" aria-label="Filtros de receitas">
+            <button type="button" class="filtro-chip ativo" onclick="filtrarReceitas('Todas', this)">Todas</button>
+            <button type="button" class="filtro-chip" onclick="filtrarReceitas('Rapidas', this)">⚡ Rápidas (≤ 15m)</button>
+            <button type="button" class="filtro-chip" onclick="filtrarReceitas('Saladas', this)">🥗 Saladas</button>
+            <button type="button" class="filtro-chip" onclick="filtrarReceitas('Pratos', this)">🍲 Pratos</button>
+            <button type="button" class="filtro-chip" onclick="filtrarReceitas('Sucos & Drinks', this)">🍹 Sucos &amp; Drinks</button>
+            <button type="button" class="filtro-chip" onclick="filtrarReceitas('Sobremesas', this)">🍰 Sobremesas</button>
+        </div>
+
+        <!-- CONTEÚDO DE RECEITAS -->
+        <section class="conteudo-principal" id="container-receitas" aria-label="Lista de receitas"></section>
+
+        <!-- MODAL INTERATIVO DE DETALHES DA RECEITA -->
+        <div class="modal-overlay" id="modal-receita" onclick="fecharModalFora(event)">
+            <div class="modal-card">
+                <div class="modal-img-box">
+                    <div class="modal-drag-handle"></div>
+                    <img id="modal-img" src="" alt="Receita" onerror="this.src='../assets/frutas01-5p0z1ekzsa.webp'">
+                    <div class="modal-top-buttons">
+                        <button type="button" class="modal-btn-action" id="modal-btn-favorito" onclick="alternarFavoritoAtual()" aria-label="Favoritar">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+                        <button type="button" class="modal-btn-action" onclick="fecharModal()" aria-label="Fechar">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <h2 id="modal-titulo">Título da Receita</h2>
+                    <div class="modal-submeta" id="modal-submeta"></div>
+
+                    <div class="porcoes-selector">
+                        <span>Ajustar porções:</span>
+                        <div class="porcoes-btn-group">
+                            <button type="button" class="btn-porcao" onclick="alterarMultiplicadorPorcao(0.5, this)">0.5x</button>
+                            <button type="button" class="btn-porcao ativo" onclick="alterarMultiplicadorPorcao(1, this)">1x</button>
+                            <button type="button" class="btn-porcao" onclick="alterarMultiplicadorPorcao(2, this)">2x</button>
+                        </div>
+                    </div>
+
+                    <span class="modal-secao-titulo">Ingredientes (marque o que precisa comprar):</span>
+                    <ul class="modal-lista-ingredientes" id="modal-ingredientes"></ul>
+
+                    <div class="progresso-preparo">
+                        <div class="progresso-header">
+                            <span>Progresso do Preparo</span>
+                            <span id="progresso-texto">0%</span>
+                        </div>
+                        <div class="progresso-bar-bg">
+                            <div class="progresso-bar-fill" id="progresso-bar-fill"></div>
+                        </div>
+                    </div>
+
+                    <span class="modal-secao-titulo">Modo de Preparo (toque para marcar):</span>
+                    <ul class="modal-lista-preparo" id="modal-preparo-lista"></ul>
+
+                    <button type="button" class="btn-adicionar-carrinho" onclick="adicionarIngredientesSelecionadosAoCarrinho()">
+                        <i class="fa-solid fa-cart-plus"></i> Adicionar Ingredientes ao Carrinho
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MENU INFERIOR -->
+        <nav class="menu" aria-label="Navegação principal">
+            <a href="inicial.html" class="menu-item">
+                <i class="fa-solid fa-house"></i>
+                <span>Início</span>
+            </a>
+            <a href="categorias.html" class="menu-item ativo">
+                <i class="fa-solid fa-list"></i>
+                <span>Categorias</span>
+            </a>
+            <a href="carrinho.html" class="menu-item">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Carrinho</span>
+                <span class="badge-carrinho" id="badge-carrinho">0</span>
+            </a>
+            <a href="favoritos.html" class="menu-item">
+                <i class="fa-regular fa-heart"></i>
+                <span>Favoritos</span>
+            </a>
+            <a href="perfil.html" class="menu-item">
+                <i class="fa-regular fa-user"></i>
+                <span>Perfil</span>
+            </a>
+        </nav>
+
+    </main>
+
+    <script>
+        const dadosReceitas = [
+            {
+                id: 301,
+                nome: "Salada Colorida com Abacate Hass",
+                categoria: "Saladas",
+                tempo: "15 min",
+                tempoMin: 15,
+                porcoesBase: 2,
+                nota: 4.9,
+                reviews: 58,
+                imagem: "../assets/abacate.jpg",
+                ingredientes: [
+                    { nome: "Abacate Hass", preco: 6.50, imagem: "../assets/abacate.jpg" },
+                    { nome: "Alface Crespa Orgânica", preco: 4.20, imagem: "../assets/images (5).jpg" },
+                    { nome: "Tomate Cereja (250g)", preco: 7.90, imagem: "../assets/cenoura.jpg" },
+                    { nome: "Limão Tahiti (500g)", preco: 3.90, imagem: "../assets/abacate.jpg" }
+                ],
+                passos: [
+                    "Lave bem as folhas de alface e os tomates cereja em água corrente.",
+                    "Em uma tigela grande, monte a base com as folhas rasgadas grosseiramente.",
+                    "Distribua os tomates cortados ao meio e os cubos de abacate Hass.",
+                    "Tempere na hora com suco de limão, azeite extravirgem e uma pitada de sal."
+                ]
+            },
+            {
+                id: 302,
+                nome: "Suco Verde Detox Energizante",
+                categoria: "Sucos & Drinks",
+                tempo: "8 min",
+                tempoMin: 8,
+                porcoesBase: 2,
+                nota: 4.8,
+                reviews: 94,
+                imagem: "../assets/images (5).jpg",
+                ingredientes: [
+                    { nome: "Couve Manteiga (Maço)", preco: 3.50, imagem: "../assets/brocolis.jpg" },
+                    { nome: "Maçã Gala (500g)", preco: 6.90, imagem: "../assets/frutas01-5p0z1ekzsa.webp" },
+                    { nome: "Gengibre Fresco (200g)", preco: 4.80, imagem: "../assets/cenoura.jpg" },
+                    { nome: "Limão Tahiti (500g)", preco: 3.90, imagem: "../assets/abacate.jpg" }
+                ],
+                passos: [
+                    "Higienize as folhas de couve e retire os talos mais grossos.",
+                    "Pique a maçã com casca (sem sementes) e rale um pedaço pequeno de gengibre.",
+                    "Bata tudo no liquidificador com 300 ml de água gelada e o suco de 1 limão.",
+                    "Sirva imediatamente com pedras de gelo sem precisar coar."
+                ]
+            },
+            {
+                id: 303,
+                nome: "Brócolis Ninja Salteado no Alho",
+                categoria: "Pratos",
+                tempo: "18 min",
+                tempoMin: 18,
+                porcoesBase: 3,
+                nota: 4.9,
+                reviews: 72,
+                imagem: "../assets/brocolis.jpg",
+                ingredientes: [
+                    { nome: "Brócolis Ninja", preco: 7.40, imagem: "../assets/brocolis.jpg" },
+                    { nome: "Alho Roxo Nobre (200g)", preco: 5.90, imagem: "../assets/beterraba.jpg" },
+                    { nome: "Cenoura Selecionada (500g)", preco: 4.50, imagem: "../assets/cenoura.jpg" }
+                ],
+                passos: [
+                    "Separe o brócolis em buquês médios e corte a cenoura em rodelas finas.",
+                    "Cozinhe no vapor por 5 minutos até ficarem al dente e bem verdinhos.",
+                    "Aqueça uma frigideira com azeite e doure o alho laminado rapidamente.",
+                    "Salteie os legumes por 2 minutos, ajuste o sal e finalize com pimenta-do-reino."
+                ]
+            },
+            {
+                id: 304,
+                nome: "Carpaccio de Beterraba com Ervas",
+                categoria: "Saladas",
+                tempo: "12 min",
+                tempoMin: 12,
+                porcoesBase: 2,
+                nota: 4.7,
+                reviews: 41,
+                imagem: "../assets/beterraba.jpg",
+                ingredientes: [
+                    { nome: "Beterraba Fresca (500g)", preco: 4.90, imagem: "../assets/beterraba.jpg" },
+                    { nome: "Rúcula Hidropônica", preco: 4.50, imagem: "../assets/images (5).jpg" },
+                    { nome: "Limão Tahiti (500g)", preco: 3.90, imagem: "../assets/abacate.jpg" }
+                ],
+                passos: [
+                    "Descasque a beterraba crua e fatie em lâminas bem finas.",
+                    "Disponha as fatias sobrepostas em um prato raso grande.",
+                    "Cubra o centro com folhas frescas de rúcula.",
+                    "Regue com molho de limão, azeite, mel e flor de sal."
+                ]
+            },
+            {
+                id: 305,
+                nome: "Chips Crocantes de Cenoura Assada",
+                categoria: "Pratos",
+                tempo: "25 min",
+                tempoMin: 25,
+                porcoesBase: 2,
+                nota: 4.8,
+                reviews: 63,
+                imagem: "../assets/cenoura.jpg",
+                ingredientes: [
+                    { nome: "Cenoura Selecionada (500g)", preco: 4.50, imagem: "../assets/cenoura.jpg" },
+                    { nome: "Alecrim Fresco", preco: 3.20, imagem: "../assets/brocolis.jpg" }
+                ],
+                passos: [
+                    "Preaqueça o forno ou airfryer a 190 °C.",
+                    "Corte as cenouras em palitos ou rodelas diagonais uniformes.",
+                    "Misture com azeite, páprica doce, sal e folhas de alecrim.",
+                    "Asse por 18 a 20 minutos virando na metade do tempo até dourar."
+                ]
+            },
+            {
+                id: 306,
+                nome: "Sorbet Natural de Uva Verde",
+                categoria: "Sobremesas",
+                tempo: "10 min",
+                tempoMin: 10,
+                porcoesBase: 2,
+                nota: 5.0,
+                reviews: 84,
+                imagem: "../assets/frutas01-5p0z1ekzsa.webp",
+                ingredientes: [
+                    { nome: "Uva Verde Sem Semente (500g)", preco: 9.90, imagem: "../assets/frutas01-5p0z1ekzsa.webp" },
+                    { nome: "Limão Tahiti (500g)", preco: 3.90, imagem: "../assets/abacate.jpg" }
+                ],
+                passos: [
+                    "Lave as uvas verdes e leve ao congelador por pelo menos 3 horas.",
+                    "Coloque as uvas congeladas no processador com suco de meio limão.",
+                    "Bata pulsando até atingir textura cremosa de sorvete natural.",
+                    "Sirva imediatamente decorado com folhinhas de hortelã."
+                ]
+            }
+        ];
+
+        let categoriaFiltro = "Todas";
+        let apenasFavoritos = false;
+        let favoritosReceitas = JSON.parse(localStorage.getItem("receitas_favoritas")) || [301];
+        let receitaAtual = null;
+        let multiplicadorAtual = 1;
+        let passosConcluidos = new Set();
+
+        function formatarPreco(valor) {
+            return Number(valor).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+        }
+
+        function mostrarToast(mensagem) {
+            const container = document.getElementById("toast-container");
+            const toast = document.createElement("div");
+            toast.className = "toast";
+            toast.innerHTML = `<i class="fa-solid fa-check-circle" style="color: #4caf50;"></i><span>${mensagem}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 2500);
+        }
+
+        function atualizarContadorCarrinho() {
+            const carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+            const totalItens = carrinho.reduce((acc, item) => acc + (Number(item.quantidade) || 1), 0);
+            const badge = document.getElementById("badge-carrinho");
+            if (badge) {
+                if (totalItens > 0) {
+                    badge.textContent = totalItens;
+                    badge.style.display = "flex";
+                } else {
+                    badge.style.display = "none";
+                }
+            }
+        }
+
+        function destacarTexto(texto, termo) {
+            if (!termo) return texto;
+            const escapado = termo.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            return texto.replace(new RegExp(`(${escapado})`, "gi"), '<mark class="highlight">$1</mark>');
+        }
+
+        function renderizarReceitas() {
+            const container = document.getElementById("container-receitas");
+            const termo = document.getElementById("input-busca").value.trim().toLowerCase();
+
+            document.getElementById("clear-search").style.display = termo ? "block" : "none";
+
+            const filtradas = dadosReceitas.filter((rec) => {
+                const bateFav = !apenasFavoritos || favoritosReceitas.includes(rec.id);
+                const bateCat =
+                    categoriaFiltro === "Todas" ||
+                    (categoriaFiltro === "Rapidas" && rec.tempoMin <= 15) ||
+                    rec.categoria === categoriaFiltro;
+
+                const textoBusca = (
+                    rec.nome + " " + rec.categoria + " " + rec.ingredientes.map((i) => i.nome).join(" ")
+                ).toLowerCase();
+                const bateBusca = !termo || textoBusca.includes(termo);
+
+                return bateFav && bateCat && bateBusca;
+            });
+
+            document.getElementById("contador-resultados").textContent =
+                filtradas.length === dadosReceitas.length
+                    ? `Mostrando todas as ${filtradas.length} receitas`
+                    : `${filtradas.length} receita(s) encontrada(s)`;
+
+            container.innerHTML = "";
+
+            if (filtradas.length === 0) {
+                container.innerHTML = `<div class="estado-vazio">Nenhuma receita encontrada com esses filtros.</div>`;
+                return;
+            }
+
+            filtradas.forEach((rec) => {
+                const isFav = favoritosReceitas.includes(rec.id);
+                const card = document.createElement("article");
+                card.className = "cartao-receita";
+                card.onclick = () => abrirModalReceita(rec.id);
+
+                card.innerHTML = `
+                    <div class="receita-imagem-box">
+                        <img src="${rec.imagem}" alt="${rec.nome}" onerror="this.src='../assets/frutas01-5p0z1ekzsa.webp'">
+                        <button type="button" class="card-fav-btn ${isFav ? "favoritado" : ""}"
+                            onclick="event.stopPropagation(); alternarFavorito(${rec.id})"
+                            aria-label="Favoritar receita">
+                            <i class="${isFav ? "fa-solid" : "fa-regular"} fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="receita-info">
+                        <div>
+                            <h3>${destacarTexto(rec.nome, termo)}</h3>
+                            <div class="receita-meta">
+                                <span><i class="fa-regular fa-clock"></i> ${rec.tempo}</span>
+                                <span><i class="fa-solid fa-utensils"></i> ${rec.porcoesBase} porções</span>
+                            </div>
+                            <div class="receita-avaliacao">
+                                <i class="fa-solid fa-star"></i> ${rec.nota.toFixed(1)} <span>(${rec.reviews} avaliações)</span>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-ver-receita">Ver preparo</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function filtrarReceitas(categoria, btn) {
+            categoriaFiltro = categoria;
+            document.querySelectorAll(".filtro-chip").forEach((c) => c.classList.remove("ativo"));
+            btn.classList.add("ativo");
+            renderizarReceitas();
+        }
+
+        function toggleApenasFavoritos() {
+            apenasFavoritos = !apenasFavoritos;
+            const btn = document.getElementById("btn-filtro-fav");
+            btn.classList.toggle("ativo", apenasFavoritos);
+            btn.innerHTML = apenasFavoritos
+                ? '<i class="fa-solid fa-heart"></i>'
+                : '<i class="fa-regular fa-heart"></i>';
+            renderizarReceitas();
+        }
+
+        function limparBusca() {
+            document.getElementById("input-busca").value = "";
+            renderizarReceitas();
+        }
+
+        function alternarFavorito(id) {
+            if (favoritosReceitas.includes(id)) {
+                favoritosReceitas = favoritosReceitas.filter((fid) => fid !== id);
+                mostrarToast("Removida das receitas favoritas");
+            } else {
+                favoritosReceitas.push(id);
+                mostrarToast("Receita salva nos favoritos!");
+            }
+            localStorage.setItem("receitas_favoritas", JSON.stringify(favoritosReceitas));
+            renderizarReceitas();
+            atualizarBotaoFavoritoModal();
+        }
+
+        function alternarFavoritoAtual() {
+            if (receitaAtual) {
+                alternarFavorito(receitaAtual.id);
+            }
+        }
+
+        function atualizarBotaoFavoritoModal() {
+            if (!receitaAtual) return;
+            const btn = document.getElementById("modal-btn-favorito");
+            const isFav = favoritosReceitas.includes(receitaAtual.id);
+            btn.classList.toggle("favoritado", isFav);
+            btn.innerHTML = `<i class="${isFav ? "fa-solid" : "fa-regular"} fa-heart"></i>`;
+        }
+
+        function abrirModalReceita(id) {
+            receitaAtual = dadosReceitas.find((r) => r.id === id);
+            if (!receitaAtual) return;
+
+            multiplicadorAtual = 1;
+            passosConcluidos = new Set();
+
+            document.querySelectorAll(".btn-porcao").forEach((b) => b.classList.remove("ativo"));
+            document.querySelectorAll(".btn-porcao")[1].classList.add("ativo");
+
+            document.getElementById("modal-img").src = receitaAtual.imagem;
+            document.getElementById("modal-titulo").textContent = receitaAtual.nome;
+            atualizarSubmetaModal();
+            atualizarBotaoFavoritoModal();
+            renderizarIngredientesModal();
+            renderizarPassosModal();
+
+            document.getElementById("modal-receita").classList.add("ativo");
+        }
+
+        function atualizarSubmetaModal() {
+            if (!receitaAtual) return;
+            const porcoes = Math.max(1, Math.round(receitaAtual.porcoesBase * multiplicadorAtual));
+            document.getElementById("modal-submeta").innerHTML = `
+                <span><i class="fa-regular fa-clock"></i> ${receitaAtual.tempo}</span>
+                <span><i class="fa-solid fa-utensils"></i> ${porcoes} porção(ões)</span>
+                <span><i class="fa-solid fa-tag"></i> ${receitaAtual.categoria}</span>
+            `;
+        }
+
+        function alterarMultiplicadorPorcao(mult, btn) {
+            multiplicadorAtual = mult;
+            document.querySelectorAll(".btn-porcao").forEach((b) => b.classList.remove("ativo"));
+            btn.classList.add("ativo");
+            atualizarSubmetaModal();
+            renderizarIngredientesModal();
+        }
+
+        function renderizarIngredientesModal() {
+            const ul = document.getElementById("modal-ingredientes");
+            ul.innerHTML = "";
+            const qtdMultiplicada = multiplicadorAtual === 2 ? 2 : 1;
+
+            receitaAtual.ingredientes.forEach((ing, idx) => {
+                const li = document.createElement("li");
+                li.innerHTML = `
+                    <label>
+                        <div class="ing-esq">
+                            <input type="checkbox" checked data-index="${idx}">
+                            <span>${qtdMultiplicada > 1 ? `${qtdMultiplicada}x ` : ""}${ing.nome}</span>
+                        </div>
+                        <span class="ing-preco">${formatarPreco(ing.preco * qtdMultiplicada)}</span>
+                    </label>
+                `;
+                ul.appendChild(li);
+            });
+        }
+
+        function renderizarPassosModal() {
+            const ul = document.getElementById("modal-preparo-lista");
+            ul.innerHTML = "";
+
+            receitaAtual.passos.forEach((passo, idx) => {
+                const concluido = passosConcluidos.has(idx);
+                const li = document.createElement("li");
+                if (concluido) li.classList.add("concluido");
+                li.onclick = () => {
+                    if (passosConcluidos.has(idx)) {
+                        passosConcluidos.delete(idx);
+                    } else {
+                        passosConcluidos.add(idx);
+                    }
+                    renderizarPassosModal();
+                };
+                li.innerHTML = `
+                    <span class="passo-num">${concluido ? '<i class="fa-solid fa-check"></i>' : idx + 1}</span>
+                    <span class="passo-texto">${passo}</span>
+                `;
+                ul.appendChild(li);
+            });
+
+            const pct = Math.round((passosConcluidos.size / receitaAtual.passos.length) * 100);
+            document.getElementById("progresso-texto").textContent = `${pct}%`;
+            document.getElementById("progresso-bar-fill").style.width = `${pct}%`;
+        }
+
+        function fecharModal() {
+            document.getElementById("modal-receita").classList.remove("ativo");
+        }
+
+        function fecharModalFora(event) {
+            if (event.target.id === "modal-receita") {
+                fecharModal();
+            }
+        }
+
+        function adicionarIngredientesSelecionadosAoCarrinho() {
+            if (!receitaAtual) return;
+            const checkboxes = document.querySelectorAll('#modal-ingredientes input[type="checkbox"]:checked');
+
+            if (checkboxes.length === 0) {
+                mostrarToast("Marque pelo menos 1 ingrediente.");
+                return;
+            }
+
+            const carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+            const qtdMultiplicada = multiplicadorAtual === 2 ? 2 : 1;
+
+            checkboxes.forEach((cb) => {
+                const idx = Number(cb.dataset.index);
+                const ing = receitaAtual.ingredientes[idx];
+                const existente = carrinho.find((item) => item.nome === ing.nome);
+
+                if (existente) {
+                    existente.quantidade = (Number(existente.quantidade) || 1) + qtdMultiplicada;
+                } else {
+                    carrinho.push({
+                        id: 8000 + receitaAtual.id + idx,
+                        nome: ing.nome,
+                        preco: ing.preco,
+                        quantidade: qtdMultiplicada,
+                        unidade: "un",
+                        imagem: ing.imagem
+                    });
+                }
+            });
+
+            localStorage.setItem("carrinho", JSON.stringify(carrinho));
+            atualizarContadorCarrinho();
+            fecharModal();
+            mostrarToast(`${checkboxes.length} ingrediente(s) enviados ao carrinho!`);
+        }
+
+        document.getElementById("input-busca").addEventListener("input", renderizarReceitas);
+
+        window.addEventListener("DOMContentLoaded", () => {
+            renderizarReceitas();
+            atualizarContadorCarrinho();
+        });
+
+        window.addEventListener("pageshow", atualizarContadorCarrinho);
+    </script>

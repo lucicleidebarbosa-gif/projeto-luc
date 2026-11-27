@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>HortiFrescor - Reels de Cozinha</title>
+
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-accent: #0095f6;
+            --bg: #000000;
+            --text: #ffffff;
+            --sub: #a8a8a8;
+            --border: rgba(255, 255, 255, 0.15);
+            --danger: #ff3040;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: #121212;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .app {
+            width: 100%;
+            max-width: 430px;
+            height: 100vh;
+            background: var(--bg);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.9);
+        }
+
+        .header-insta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 20;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, transparent 100%);
+        }
+
+        .header-titulo {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: white;
+            letter-spacing: -0.5px;
+        }
+
+        .btn-icone-header {
+            color: white;
+            font-size: 1.4rem;
+            text-decoration: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .feed-reels {
+            flex: 1;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+
+        .feed-reels::-webkit-scrollbar {
+            display: none;
+        }
+
+        .card-reel {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .card-reel video.video-insta {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #000;
+        }
+
+        .overlay-gradiente {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 45%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.4) 60%, transparent 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .acoes-laterais {
+            position: absolute;
+            right: 14px;
+            bottom: 95px;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .botao-acao {
+            background: none;
+            border: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        .botao-acao i {
+            font-size: 1.75rem;
+            filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.5));
+        }
+
+        .botao-acao span {
+            font-size: 0.75rem;
+            margin-top: 5px;
+            font-weight: 600;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+        }
+
+        .botao-acao.ativo i {
+            color: var(--danger);
+        }
+
+        .reel-info {
+            position: absolute;
+            left: 16px;
+            right: 75px;
+            bottom: 95px;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .link-criador {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: white;
+            width: fit-content;
+        }
+
+        .link-criador:hover .autor-nome {
+            text-decoration: underline;
+        }
+
+        .avatar-chef {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1.5px solid var(--primary);
+            object-fit: cover;
+        }
+
+        .autor-nome {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: white;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .badge-verificado {
+            color: var(--primary-accent);
+            font-size: 0.8rem;
+        }
+
+        .btn-seguir {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            color: white;
+            padding: 3px 12px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-left: 6px;
+        }
+
+        .reel-descricao {
+            font-size: 0.85rem;
+            color: #ffffff;
+            line-height: 1.35;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.9);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .btn-comprar-kit {
+            background: rgba(46, 125, 50, 0.92);
+            backdrop-filter: blur(8px);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 10px;
+            padding: 9px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            text-decoration: none;
+            width: fit-content;
+            max-width: 100%;
+            gap: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        .menu-insta {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: #000000;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .menu-item {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 1.35rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 20%;
+            height: 100%;
+        }
+
+        .menu-item.ativo {
+            color: #ffffff;
+        }
+
+        .badge-carrinho {
+            position: absolute;
+            top: 10px;
+            right: 22px;
+            background: var(--danger);
+            color: white;
+            font-size: 0.6rem;
+            font-weight: 700;
+            padding: 1px 5px;
+            border-radius: 10px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="app">
+        <header class="header-insta">
+            <a href="receitas.html" class="btn-icone-header" aria-label="Voltar">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+            <span class="header-titulo">Reels HortiFrescor</span>
+            <button class="btn-icone-header" aria-label="Câmera">
+                <i class="fa-regular fa-camera"></i>
+            </button>
+        </header>
+
+        <div class="feed-reels">
+            <!-- REEL 1: Iana (Croquetes de Frango) -->
+            <div class="card-reel">
+                <video class="video-insta" loop playsinline controls>
+                    <source src="../assets/WhatsApp Video 2026-10-27 at 09.59.39 (1).mp4" type="video/mp4">
+                    O seu navegador não suporta vídeos.
+                </video>
+                <div class="overlay-gradiente"></div>
+                <div class="acoes-laterais">
+                    <button class="botao-acao" onclick="toggleGosto(this)"><i class="fa-regular fa-heart"></i><span>25.4K</span></button>
+                    <button class="botao-acao"><i class="fa-regular fa-comment"></i><span>412</span></button>
+                    <button class="botao-acao"><i class="fa-regular fa-paper-plane"></i></button>
+                </div>
+                <div class="reel-info">
+                    <div style="display: flex; align-items: center;">
+                        <a href="perfil-criador.html?criador=iana" class="link-criador">
+                            <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=100" class="avatar-chef" alt="Iana">
+                            <span class="autor-nome">iana_nutri <i class="fa-solid fa-circle-check badge-verificado"></i></span>
+                        </a>
+                        <button class="btn-seguir" onclick="this.textContent = (this.textContent === 'Seguir') ? 'A seguir' : 'Seguir';">Seguir</button>
+                    </div>
+                    <p class="reel-descricao">Croquetes de Frango Saudáveis! Apenas 5 ingredientes com uma crocância surreal. 🍗✨[cite: 1]</p>
+                    <button class="btn-comprar-kit" onclick="adicionarKitAoCarrinho('Kit Croquete de Frango', 14.80, [
+                        {nome: 'Batata Inglesa (200g)', preco: 2.50},
+                        {nome: 'Peito de Frango Desfiado (100g)', preco: 4.90},
+                        {nome: 'Creme de Ricota', preco: 4.50},
+                        {nome: 'Torradinhas / Magic Toast', preco: 2.90}
+                    ])">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span>Comprar Kit Ingredientes • R$ 14,80</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- REEL 2: Carlos (Biscoito de Banana e Aveia) -->
+            <div class="card-reel">
+                <video class="video-insta" loop playsinline controls>
+                    <source src="../assets/WhatsApp Video 2026-10-27 at 09.59.39.mp4" type="video/mp4">
+                    O seu navegador não suporta vídeos.
+                </video>
+                <div class="overlay-gradiente"></div>
+                <div class="acoes-laterais">
+                    <button class="botao-acao" onclick="toggleGosto(this)"><i class="fa-regular fa-heart"></i><span>38.9K</span></button>
+                    <button class="botao-acao"><i class="fa-regular fa-comment"></i><span>890</span></button>
+                    <button class="botao-acao"><i class="fa-regular fa-paper-plane"></i></button>
+                </div>
+                <div class="reel-info">
+                    <div style="display: flex; align-items: center;">
+                        <a href="perfil-criador.html?criador=carlos" class="link-criador">
+                            <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?w=100" class="avatar-chef" alt="Carlos">
+                            <span class="autor-nome">chef_carlos_horti <i class="fa-solid fa-circle-check badge-verificado"></i></span>
+                        </a>
+                        <button class="btn-seguir" onclick="this.textContent = (this.textContent === 'Seguir') ? 'A seguir' : 'Seguir';">Seguir</button>
+                    </div>
+                    <p class="reel-descricao">Biscoito de Banana e Aveia super fácil com apenas 3 ingredientes! Ideal para o café. 🍌🌾[cite: 2]</p>
+                    <button class="btn-comprar-kit" onclick="adicionarKitAoCarrinho('Kit Biscoito Banana & Aveia', 11.50, [
+                        {nome: 'Bananas Maduras (4 un)', preco: 3.50},
+                        {nome: 'Aveia Integral em Flocos', preco: 5.50},
+                        {nome: 'Canela em Pó', preco: 2.50}
+                    ])">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span>Comprar Kit Ingredientes • R$ 11,50</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- REEL 3: Ana (Suco Energizante) -->
+            <div class="card-reel">
+                <video class="video-insta" loop playsinline controls>
+                    <source src="../assets/WhatsApp Video 2026-10-27 at 09.55.43.mp4" type="video/mp4">
+                    O seu navegador não suporta vídeos.
+                </video>
+                <div class="overlay-gradiente"></div>
+                <div class="acoes-laterais">
+                    <button class="botao-acao" onclick="toggleGosto(this)"><i class="fa-regular fa-heart"></i><span>18.2K</span></button>
+                    <button class="botao-acao"><i class="fa-regular fa-comment"></i><span>245</span></button>
+                    <button class="botao-acao"><i class="fa-regular fa-paper-plane"></i></button>
+                </div>
+                <div class="reel-info">
+                    <div style="display: flex; align-items: center;">
+                        <a href="perfil-criador.html?criador=ana" class="link-criador">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100" class="avatar-chef" alt="Ana">
+                            <span class="autor-nome">nutri_ana_fit <i class="fa-solid fa-circle-check badge-verificado"></i></span>
+                        </a>
+                        <button class="btn-seguir" onclick="this.textContent = (this.textContent === 'Seguir') ? 'A seguir' : 'Seguir';">Seguir</button>
+                    </div>
+                    <p class="reel-descricao">Suco natural energizante de Cenoura com Banana. Sem açúcar, rico em fibras e nutrientes! 🥕🍌[cite: 3]</p>
+                    <button class="btn-comprar-kit" onclick="adicionarKitAoCarrinho('Kit Suco Energizante', 8.90, [
+                        {nome: 'Cenoura Fresca (2 un)', preco: 2.90},
+                        {nome: 'Banana Prata (2 un)', preco: 2.00},
+                        {nome: 'Leite Integral/Vegetal (1L)', preco: 4.00}
+                    ])">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span>Comprar Kit Ingredientes • R$ 8,90</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- REEL 4: Chips de Banana da Terra (Vídeo Novo) -->
+            <div class="card-reel">
+                <video class="video-insta" loop playsinline controls>
+                    <source src="../assets/WhatsApp Video 2026-10-27 at 13.24.58 (1).mp4" type="video/mp4">
+                    O seu navegador não suporta vídeos.
+                </video>
+                <div class="overlay-gradiente"></div>
+                <div class="acoes-laterais">
+                    <button class="botao-acao" onclick="toggleGosto(this)"><i class="fa-regular fa-heart"></i><span>29.1K</span></button>
+                    <button class="botao-acao"><i class="fa-regular fa-comment"></i><span>510</span></button>
+                    <button class="botao-acao"><i class="fa-regular fa-paper-plane"></i></button>
+                </div>
+                <div class="reel-info">
+                    <div style="display: flex; align-items: center;">
+                        <a href="perfil-criador.html?criador=iana" class="link-criador">
+                            <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=100" class="avatar-chef" alt="Iana">
+                            <span class="autor-nome">iana_nutri <i class="fa-solid fa-circle-check badge-verificado"></i></span>
+                        </a>
+                        <button class="btn-seguir" onclick="this.textContent = (this.textContent === 'Seguir') ? 'A seguir' : 'Seguir';">Seguir</button>
+                    </div>
+                    <p class="reel-descricao">Chips de Banana da Terra saudável, sem azeite e super crocante! 🍌✨</p>
+                    <button class="btn-comprar-kit" onclick="adicionarKitAoCarrinho('Kit Chips de Banana', 6.50, [
+                        {nome: 'Banana da Terra (1 un)', preco: 4.50},
+                        {nome: 'Sal Fino', preco: 2.00}
+                    ])">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span>Comprar Kit Ingredientes • R$ 6,50</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- REEL 5: Wrap Saudável de Macaxeira (Vídeo Novo) -->
+            <div class="card-reel">
+                <video class="video-insta" loop playsinline controls>
+                    <source src="../assets/WhatsApp Video 2026-10-27 at 13.24.17.mp4" type="video/mp4">
+                    O seu navegador não suporta vídeos.
+                </video>
+                <div class="overlay-gradiente"></div>
+                <div class="acoes-laterais">
+                    <button class="botao-acao" onclick="toggleGosto(this)"><i class="fa-regular fa-heart"></i><span>44.2K</span></button>
+                    <button class="botao-acao"><i class="fa-regular fa-comment"></i><span>920</span></button>
+                    <button class="botao-acao"><i class="fa-regular fa-paper-plane"></i></button>
+                </div>
+                <div class="reel-info">
+                    <div style="display: flex; align-items: center;">
+                        <a href="perfil-criador.html?criador=carlos" class="link-criador">
+                            <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?w=100" class="avatar-chef" alt="Carlos">
+                            <span class="autor-nome">chef_carlos_horti <i class="fa-solid fa-circle-check badge-verificado"></i></span>
+                        </a>
+                        <button class="btn-seguir" onclick="this.textContent = (this.textContent === 'Seguir') ? 'A seguir' : 'Seguir';">Seguir</button>
+                    </div>
+                    <p class="reel-descricao">Wrap saudável de apenas 2 ingredientes! Sem farinha, glúten ou lactose. 🥙✨</p>
+                    <button class="btn-comprar-kit" onclick="adicionarKitAoCarrinho('Kit Wrap de Macaxeira', 12.90, [
+                        {nome: 'Macaxeira Cozida (500g)', preco: 6.90},
+                        {nome: 'Azeite de Oliva Extra Virgem', preco: 6.00}
+                    ])">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span>Comprar Kit Ingredientes • R$ 12,90</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- REEL 6: Milhovo Assado na Frigideira (Vídeo Novo) -->
+            <div class="card-reel">
+                <video class="video-insta" loop playsinline controls>
+                    <source src="../assets/WhatsApp Video 2026-10-27 at 13.01.13 (2).mp4" type="video/mp4">
+                    O seu navegador não suporta vídeos.
+                </video>
+                <div class="overlay-gradiente"></div>
+                <div class="acoes-laterais">
+                    <button class="botao-acao" onclick="toggleGosto(this)"><i class="fa-regular fa-heart"></i><span>21.5K</span></button>
+                    <button class="botao-acao"><i class="fa-regular fa-comment"></i><span>310</span></button>
+                    <button class="botao-acao"><i class="fa-regular fa-paper-plane"></i></button>
+                </div>
+                <div class="reel-info">
+                    <div style="display: flex; align-items: center;">
+                        <a href="perfil-criador.html?criador=ana" class="link-criador">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100" class="avatar-chef" alt="Ana">
+                            <span class="autor-nome">nutri_ana_fit <i class="fa-solid fa-circle-check badge-verificado"></i></span>
+                        </a>
+                        <button class="btn-seguir" onclick="this.textContent = (this.textContent === 'Seguir') ? 'A seguir' : 'Seguir';">Seguir</button>
+                    </div>
+                    <p class="reel-descricao">Milhovo super prático e saudável para o lanche! 🌽🧀</p>
+                    <button class="btn-comprar-kit" onclick="adicionarKitAoCarrinho('Kit Milhovo', 9.80, [
+                        {nome: 'Milho Verde em Conserva', preco: 3.50},
+                        {nome: 'Ovo Caipira (1 un)', preco: 1.00},
+                        {nome: 'Queijo Muçarela Fatiado', preco: 5.30}
+                    ])">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span>Comprar Kit Ingredientes • R$ 9.80</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- REEL 7: Bolinhas de Batata Fit (Vídeo Novo) -->
+            <div class="card-reel">
+                <video class="video-insta" loop playsinline controls>
+                    <source src="../assets/WhatsApp Video 2026-10-27 at 13.25.19.mp4" type="video/mp4">
+                    O seu navegador não suporta vídeos.
+                </video>
+                <div class="overlay-gradiente"></div>
+                <div class="acoes-laterais">
+                    <button class="botao-acao" onclick="toggleGosto(this)"><i class="fa-regular fa-heart"></i><span>42.1K</span></button>
+                    <button class="botao-acao"><i class="fa-regular fa-comment"></i><span>530</span></button>
+                    <button class="botao-acao"><i class="fa-regular fa-paper-plane"></i></button>
+                </div>
+                <div class="reel-info">
+                    <div style="display: flex; align-items: center;">
+                        <a href="perfil-criador.html?criador=lucas" class="link-criador">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100" class="avatar-chef" alt="Lucas">
+                            <span class="autor-nome">receitas_do_lucas <i class="fa-solid fa-circle-check badge-verificado"></i></span>
+                        </a>
+                        <button class="btn-seguir" onclick="this.textContent = (this.textContent === 'Seguir') ? 'A seguir' : 'Seguir';">Seguir</button>
+                    </div>
+                    <p class="reel-descricao">Bolinhas crocantes de batata fit pra encaixar na dieta! 🥔✨</p>
+                    <button class="btn-comprar-kit" onclick="adicionarKitAoCarrinho('Kit Bolinhas de Batata Fit', 10.50, [
+                        {nome: 'Batatas Inglezas (5 un)', preco: 4.50},
+                        {nome: 'Amido de Milho', preco: 3.50},
+                        {nome: 'Azeite de Oliva', preco: 2.50}
+                    ])">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span>Comprar Kit Ingredientes • R$ 10,50</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- REEL 8: Big Mac Versão Fit (Vídeo Novo) -->
+            <div class="card-reel">
+                <video class="video-insta" loop playsinline controls>
+                    <source src="../assets/WhatsApp Video 2026-10-27 at 13.01.13.mp4" type="video/mp4">
+                    O seu navegador não suporta vídeos.
+                </video>
+                <div class="overlay-gradiente"></div>
+                <div class="acoes-laterais">
+                    <button class="botao-acao" onclick="toggleGosto(this)"><i class="fa-regular fa-heart"></i><span>51.8K</span></button>
+                    <button class="botao-acao"><i class="fa-regular fa-comment"></i><span>970</span></button>
+                    <button class="botao-acao"><i class="fa-regular fa-paper-plane"></i></button>
+                </div>
+                <div class="reel-info">
+                    <div style="display: flex; align-items: center;">
+                        <a href="perfil-criador.html?criador=bruno" class="link-criador">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100" class="avatar-chef" alt="Bruno">
+                            <span class="autor-nome">chef_bruno_fit <i class="fa-solid fa-circle-check badge-verificado"></i></span>
+                        </a>
+                        <button class="btn-seguir" onclick="this.textContent = (this.textContent === 'Seguir') ? 'A seguir' : 'Seguir';">Seguir</button>
+                    </div>
+                    <p class="reel-descricao">Big Mac versão Fit na frigideira! Proteico e delicioso. 🍔🌮</p>
+                    <button class="btn-comprar-kit" onclick="adicionarKitAoCarrinho('Kit Big Mac Fit', 18.90, [
+                        {nome: 'Carne Moída Magra (150g)', preco: 7.90},
+                        {nome: 'Disco de Rap10 / Rap', preco: 3.00},
+                        {nome: 'Queijo Cheddar/Prato', preco: 4.00},
+                        {nome: 'Alface e Cebola Roxa', preco: 4.00}
+                    ])">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span>Comprar Kit Ingredientes • R$ 18,90</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- REEL 9: Salada Fit com Frango (Vídeo Novo) -->
+            <div class="card-reel">
+                <video class="video-insta" loop playsinline controls>
+                    <source src="../assets/WhatsApp Video 2026-10-27 at 13.03.19 (1).mp4" type="video/mp4">
+                    O seu navegador não suporta vídeos.
+                </video>
+                <div class="overlay-gradiente"></div>
+                <div class="acoes-laterais">
+                    <button class="botao-acao" onclick="toggleGosto(this)"><i class="fa-regular fa-heart"></i><span>31.0K</span></button>
+                    <button class="botao-acao"><i class="fa-regular fa-comment"></i><span>380</span></button>
+                    <button class="botao-acao"><i class="fa-regular fa-paper-plane"></i></button>
+                </div>
+                <div class="reel-info">
+                    <div style="display: flex; align-items: center;">
+                        <a href="perfil-criador.html?criador=mariana" class="link-criador">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100" class="avatar-chef" alt="Mariana">
+                            <span class="autor-nome">mari_saladas <i class="fa-solid fa-circle-check badge-verificado"></i></span>
+                        </a>
+                        <button class="btn-seguir" onclick="this.textContent = (this.textContent === 'Seguir') ? 'A seguir' : 'Seguir';">Seguir</button>
+                    </div>
+                    <p class="reel-descricao">Salada Fit reforçada com frango, legumes crocantes e requeijão cremoso! 🥗🥒</p>
+                    <button class="btn-comprar-kit" onclick="adicionarKitAoCarrinho('Kit Salada Fit Reforçada', 16.50, [
+                        {nome: 'Peito de Frango Grelhado em Cubos', preco: 6.50},
+                        {nome: 'Mix de Alface, Pepino e Tomate Cereja', preco: 5.00},
+                        {nome: 'Milho e Cenoura Ralada', preco: 2.50},
+                        {nome: 'Requeijão Cremoso', preco: 2.50}
+                    ])">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span>Comprar Kit Ingredientes • R$ 16,50</span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <nav class="menu-insta" aria-label="Navegação">
+            <a href="inicial.html" class="menu-item"><i class="fa-solid fa-house"></i></a>
+            <a href="categorias.html" class="menu-item"><i class="fa-solid fa-magnifying-glass"></i></a>
+            <a href="reels.html" class="menu-item ativo"><i class="fa-solid fa-clapperboard"></i></a>
+            <a href="carrinho.html" class="menu-item"><i class="fa-solid fa-cart-shopping"></i><span class="badge-carrinho" id="badge-carrinho">0</span></a>
+            <a href="perfil.html" class="menu-item"><i class="fa-regular fa-user"></i></a>
+        </nav>
+    </main>
+
+    <script>
+        function toggleGosto(botao) {
+            botao.classList.toggle('ativo');
+            const icone = botao.querySelector('i');
+            if (botao.classList.contains('ativo')) {
+                icone.classList.remove('fa-regular'); icone.classList.add('fa-solid');
+            } else {
+                icone.classList.remove('fa-solid'); icone.classList.add('fa-regular');
+            }
+        }
+        function adicionarKitAoCarrinho(nomeKit, precoTotal, ingredientes) {
+            let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+            ingredientes.forEach(ingrediente => {
+                let itemExistente = carrinho.find(item => item.nome === ingrediente.nome);
+                if (itemExistente) { itemExistente.quantidade = (itemExistente.quantidade || 1) + 1; }
+                else { carrinho.push({ nome: ingrediente.nome, preco: ingrediente.preco, quantidade: 1 }); }
+            });
+            localStorage.setItem("carrinho", JSON.stringify(carrinho));
+            atualizarContadorCarrinho();
+            alert(`Ingredientes do "${nomeKit}" adicionados ao carrinho! 🛒🌿`);
+        }
+        function atualizarContadorCarrinho() {
+            let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+            let totalItens = carrinho.reduce((acc, item) => acc + (item.quantidade || 1), 0);
+            const badge = document.getElementById("badge-carrinho");
+            if (badge) {
+                if (totalItens > 0) { badge.textContent = totalItens; badge.style.display = "block"; }
+                else { badge.style.display = "none"; }
+            }
+        }
+        window.addEventListener("DOMContentLoaded", atualizarContadorCarrinho);
+    </script>
+</body>
+</html>

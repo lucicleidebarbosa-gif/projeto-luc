@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>HortiFrescor - Destaques Stories</title>
+
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-accent: #0095f6;
+            --bg: #000000;
+            --text: #ffffff;
+            --sub: #a8a8a8;
+            --danger: #ff3040;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: #121212;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .app {
+            width: 100%;
+            max-width: 430px;
+            height: 100vh;
+            background: var(--bg);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.9);
+            overflow: hidden;
+        }
+
+        /* BARRA DE PROGRESSO SUPERIOR */
+        .progresso-barras {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            right: 12px;
+            display: flex;
+            gap: 4px;
+            z-index: 25;
+        }
+
+        .barra-item {
+            flex: 1;
+            height: 2.5px;
+            background: rgba(255, 255, 255, 0.35);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .barra-preenchimento {
+            width: 0%;
+            height: 100%;
+            background: #ffffff;
+            transition: width 0.1s linear;
+        }
+
+        /* CABEÇALHO DO STORY */
+        .header-story {
+            position: absolute;
+            top: 22px;
+            left: 0;
+            right: 0;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 20;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6) 0%, transparent 100%);
+        }
+
+        .info-criador-story {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .avatar-story {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1.5px solid var(--primary);
+        }
+
+        .detalhes-story h3 {
+            font-size: 0.88rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .badge-verificado {
+            color: var(--primary-accent);
+            font-size: 0.75rem;
+        }
+
+        .tempo-story {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 400;
+            margin-left: 4px;
+        }
+
+        .btn-fechar {
+            color: white;
+            font-size: 1.3rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+            text-decoration: none;
+        }
+
+        /* CONTAINER DE MÍDIA DO STORY */
+        .midia-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: #000;
+        }
+
+        .midia-container video, .midia-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ÁREAS DE TOQUE LATERAL PARA MUDAR DE STORY */
+        .toque-esquerda, .toque-direita {
+            position: absolute;
+            top: 70px;
+            bottom: 80px;
+            width: 30%;
+            z-index: 15;
+            cursor: pointer;
+        }
+
+        .toque-esquerda { left: 0; }
+        .toque-direita { right: 0; }
+
+        /* RODAPÉ DO STORY (RESPOSTA & LIKE) */
+        .footer-story {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 20;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 100%);
+        }
+
+        .input-resposta {
+            flex: 1;
+            padding: 12px 18px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(8px);
+            color: white;
+            font-size: 0.88rem;
+            outline: none;
+        }
+
+        .input-resposta::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .btn-acao-story {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        .btn-acao-story.ativo {
+            color: var(--danger);
+        }
+
+        .btn-acao-story:active {
+            transform: scale(0.85);
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="app">
+
+        <!-- BARRA DE PROGRESSO -->
+        <div class="progresso-barras" id="barrasContainer">
+            <div class="barra-item"><div class="barra-preenchimento" id="barraProgresso"></div></div>
+        </div>
+
+        <!-- CABEÇALHO -->
+        <header class="header-story">
+            <a id="linkPerfilCriador" href="perfil-criador.html" class="info-criador-story">
+                <img id="storyAvatar" src="" class="avatar-story" alt="Avatar">
+                <div class="detalhes-story">
+                    <h3 id="storyUsername"><span><i class="fa-solid fa-circle-check badge-verificado"></i></span> <span class="tempo-story" id="storyTempo">2h</span></h3>
+                </div>
+            </a>
+            <a id="btnFecharStory" href="perfil-criador.html" class="btn-fechar" aria-label="Fechar">
+                <i class="fa-solid fa-xmark"></i>
+            </a>
+        </header>
+
+        <!-- ÁREAS DE TOQUE PARA NAVEGAÇÃO -->
+        <div class="toque-esquerda" onclick="voltarStory()"></div>
+        <div class="toque-direita" onclick="avancarStory()"></div>
+
+        <!-- MÍDIA CENTRAL -->
+        <div class="midia-container" id="midiaContainer">
+            <!-- Renderizado via JavaScript -->
+        </div>
+
+        <!-- RODAPÉ -->
+        <footer class="footer-story">
+            <input type="text" id="inputRespostaStory" class="input-resposta" placeholder="Enviar mensagem..." autocomplete="off" onkeypress="verificarEnterResposta(event)">
+            <button class="btn-acao-story" id="btnLikeStory" onclick="toggleGostoStory(this)" aria-label="Curtir">
+                <i class="fa-regular fa-heart"></i>
+            </button>
+            <button class="btn-acao-story" onclick="enviarRespostaStory()" aria-label="Enviar">
+                <i class="fa-regular fa-paper-plane"></i>
+            </button>
+        </footer>
+
+    </main>
+
+    <script>
+        // Banco de dados de Destaques/Stories para cada Criador
+        const dadosDestaques = {
+            "iana": {
+                username: "iana_nutri",
+                avatar: "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=200",
+                stories: [
+                    { tipo: "video", src: "../assets/WhatsApp Video 2026-10-27 at 09.59.39 (1).mp4", tempo: "2h" },
+                    { tipo: "imagem", src: "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600", tempo: "5h" }
+                ]
+            },
+            "carlos": {
+                username: "chef_carlos_horti",
+                avatar: "https://images.unsplash.com/photo-1556157382-97eda2d62296?w=200",
+                stories: [
+                    { tipo: "video", src: "../assets/WhatsApp Video 2026-10-27 at 09.59.39.mp4", tempo: "1h" },
+                    { tipo: "imagem", src: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600", tempo: "3h" }
+                ]
+            },
+            "ana": {
+                username: "nutri_ana_fit",
+                avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200",
+                stories: [
+                    { tipo: "video", src: "../assets/WhatsApp Video 2026-10-27 at 09.55.43.mp4", tempo: "30min" },
+                    { tipo: "imagem", src: "https://images.unsplash.com/photo-1610970881699-44a5587cabec?w=600", tempo: "4h" }
+                ]
+            }
+        };
+
+        // Captura Parâmetros da URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const criadorId = urlParams.get('criador') || 'iana';
+        const criador = dadosDestaques[criadorId] || dadosDestaques['iana'];
+
+        let storyIndexAtual = 0;
+        let progressoInterval;
+
+        // Configuração dos Elementos Iniciais
+        document.getElementById("storyUsername").innerHTML = `${criador.username} <i class="fa-solid fa-circle-check badge-verificado"></i>`;
+        document.getElementById("storyAvatar").src = criador.avatar;
+        document.getElementById("linkPerfilCriador").href = `perfil-criador.html?criador=${criadorId}`;
+        document.getElementById("btnFecharStory").href = `perfil-criador.html?criador=${criadorId}`;
+
+        // Carrega o Story Selecionado
+        function carregarStory(index) {
+            if (index < 0) {
+                index = 0;
+            } else if (index >= criador.stories.length) {
+                // Ao terminar os stories, volta para o perfil do criador
+                window.location.href = `perfil-criador.html?criador=${criadorId}`;
+                return;
+            }
+
+            storyIndexAtual = index;
+            const item = criador.stories[storyIndexAtual];
+            const container = document.getElementById("midiaContainer");
+            
+            document.getElementById("storyTempo").textContent = item.tempo;
+            container.innerHTML = "";
+
+            // Reinicia Barra de Progresso
+            const barra = document.getElementById("barraProgresso");
+            barra.style.width = "0%";
+            clearInterval(progressoInterval);
+
+            if (item.tipo === "video") {
+                container.innerHTML = `
+                    <video id="videoStory" autoplay playsinline muted loop style="width:100%; height:100%; object-fit:cover;">
+                        <source src="${item.src}" type="video/mp4">
+                    </video>
+                `;
+                iniciarTimerProgresso(8000); // 8 segundos para vídeo
+            } else {
+                container.innerHTML = `<img src="${item.src}" alt="Story" style="width:100%; height:100%; object-fit:cover;">`;
+                iniciarTimerProgresso(5000); // 5 segundos para imagem
+            }
+        }
+
+        // Animação da Barra de Progresso
+        function iniciarTimerProgresso(duracaoMs) {
+            let inicio = Date.now();
+            const barra = document.getElementById("barraProgresso");
+
+            progressoInterval = setInterval(() => {
+                let decorrido = Date.now() - inicio;
+                let porcentagem = (decorrido / duracaoMs) * 100;
+
+                if (porcentagem >= 100) {
+                    clearInterval(progressoInterval);
+                    avancarStory();
+                } else {
+                    barra.style.width = `${porcentagem}%`;
+                }
+            }, 50);
+        }
+
+        function avancarStory() {
+            carregarStory(storyIndexAtual + 1);
+        }
+
+        function voltarStory() {
+            carregarStory(storyIndexAtual - 1);
+        }
+
+        // Like no Story
+        function toggleGostoStory(botao) {
+            botao.classList.toggle('ativo');
+            const icone = botao.querySelector('i');
+            if (botao.classList.contains('ativo')) {
+                icone.classList.remove('fa-regular');
+                icone.classList.add('fa-solid');
+            } else {
+                icone.classList.remove('fa-solid');
+                icone.classList.add('fa-regular');
+            }
+        }
+
+        // Enviar Resposta para o Chat
+        function enviarRespostaStory() {
+            const input = document.getElementById("inputRespostaStory");
+            const texto = input.value.trim();
+            if (texto === "") return;
+
+            // Salva no localStorage do Chat do criador
+            const storageKey = `chat_mensagens_${criadorId}`;
+            let mensagens = JSON.parse(localStorage.getItem(storageKey)) || [];
+            mensagens.push({ texto: `Respondeu ao story: "${texto}"`, remetente: 'enviada' });
+            localStorage.setItem(storageKey, JSON.stringify(mensagens));
+
+            input.value = "";
+            alert("Resposta enviada com sucesso! 💬");
+        }
+
+        function verificarEnterResposta(event) {
+            if (event.key === 'Enter') {
+                enviarRespostaStory();
+            }
+        }
+
+        // Inicializa ao carregar
+        window.addEventListener("DOMContentLoaded", () => carregarStory(0));
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,2164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Hortifruti - Início</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        :root {
+            --verde-950: #0d2b10;
+            --verde-900: #143d18;
+            --verde-800: #1b5e20;
+            --verde-700: #2e7d32;
+            --verde-600: #388e3c;
+            --verde-500: #43a047;
+            --verde-100: #e8f5e9;
+            --verde-50: #f3faf3;
+            --laranja-destaque: #ff7043;
+            --vermelho-fav: #ff3b30;
+            --texto-titulo: #162017;
+            --texto-corpo: #3c483d;
+            --texto-suave: #6c757d;
+            --borda-sutil: #e6ece6;
+            --fundo-card: #ffffff;
+            --fundo-app: #f7faf7;
+            --fundo-pagina: #e4ebe4;
+            --sombra-card: 0 6px 18px rgba(20, 40, 22, 0.045);
+            --sombra-flutuante: 0 14px 32px rgba(20, 40, 22, 0.16);
+            --largura-app: 480px;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at top, #edf4ed 0%, var(--fundo-pagina) 100%);
+            display: flex;
+            justify-content: center;
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            color: var(--texto-titulo);
+        }
+
+        .app {
+            position: relative;
+            width: 100%;
+            max-width: var(--largura-app);
+            min-height: 100vh;
+            background-color: var(--fundo-app);
+            padding: 18px 18px calc(155px + env(safe-area-inset-bottom));
+            box-shadow: 0 0 45px rgba(20, 61, 24, 0.08);
+        }
+
+        /* CABEÇALHO */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .saudacao {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--verde-800);
+            background: var(--verde-100);
+            padding: 4px 11px;
+            border-radius: 999px;
+            margin-bottom: 4px;
+        }
+
+        .nome-usuario {
+            margin: 0;
+            font-size: 1.55rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--texto-titulo);
+        }
+
+        .header-acoes {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-topo {
+            position: relative;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: var(--fundo-card);
+            border: 1px solid var(--borda-sutil);
+            color: var(--texto-titulo);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.12rem;
+            box-shadow: var(--sombra-card);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .badge-notificacao {
+            position: absolute;
+            top: 10px;
+            right: 11px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--laranja-destaque);
+            box-shadow: 0 0 0 2px #ffffff;
+            animation: pulsar 2s infinite;
+        }
+
+        @keyframes pulsar {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.3); opacity: 0.75; }
+        }
+
+        /* BARRA DE FRETE GRÁTIS */
+        .frete-card {
+            background: var(--fundo-card);
+            border: 1px solid var(--borda-sutil);
+            border-radius: 16px;
+            padding: 11px 14px;
+            margin-bottom: 14px;
+            box-shadow: var(--sombra-card);
+        }
+
+        .frete-topo {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-bottom: 7px;
+            color: var(--texto-titulo);
+        }
+
+        .frete-topo i {
+            color: var(--verde-700);
+            margin-right: 5px;
+        }
+
+        .frete-barra-fundo {
+            width: 100%;
+            height: 7px;
+            background: var(--verde-100);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .frete-barra-progresso {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--verde-600), var(--verde-800));
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+
+        /* PESQUISA */
+        .pesquisa {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--fundo-card);
+            border: 1.5px solid var(--borda-sutil);
+            border-radius: 16px;
+            padding: 6px 8px 6px 14px;
+            box-shadow: var(--sombra-card);
+            margin-bottom: 16px;
+        }
+
+        .pesquisa:focus-within {
+            border-color: var(--verde-700);
+        }
+
+        .pesquisa i {
+            color: var(--verde-700);
+            font-size: 0.95rem;
+        }
+
+        .pesquisa input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            font-family: inherit;
+            font-size: 0.9rem;
+            color: var(--texto-titulo);
+            outline: none;
+            padding: 6px 0;
+        }
+
+        .pesquisa button {
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            border: none;
+            background: var(--verde-100);
+            color: var(--verde-800);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* BANNER */
+        .banner {
+            position: relative;
+            border-radius: 22px;
+            overflow: hidden;
+            background: linear-gradient(125deg, var(--verde-950) 0%, var(--verde-800) 55%, var(--verde-500) 100%);
+            padding: 20px;
+            margin-bottom: 12px;
+            min-height: 152px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 12px 26px rgba(20, 61, 24, 0.22);
+        }
+
+        .banner img {
+            position: absolute;
+            right: -6px;
+            bottom: -4px;
+            width: 46%;
+            max-width: 185px;
+            height: 105%;
+            object-fit: cover;
+            border-top-left-radius: 24px;
+            mask-image: linear-gradient(to right, transparent 0%, black 22%);
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, black 22%);
+            pointer-events: none;
+        }
+
+        .banner-conteudo {
+            position: relative;
+            z-index: 2;
+            max-width: 65%;
+        }
+
+        .banner-conteudo span {
+            display: inline-block;
+            font-size: 0.66rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            color: #dcedc8;
+            background: rgba(255, 255, 255, 0.14);
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+
+        .banner-conteudo h2 {
+            margin: 0 0 12px;
+            font-size: 1.22rem;
+            font-weight: 800;
+            line-height: 1.22;
+            color: #ffffff;
+        }
+
+        .banner-conteudo button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #ffffff;
+            color: var(--verde-900);
+            border: none;
+            border-radius: 12px;
+            padding: 9px 14px;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        /* CUPOM COPIÁVEL */
+        .cupom-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #fff8e1, #ffecb3);
+            border: 1.5px dashed #ffb300;
+            border-radius: 16px;
+            padding: 10px 14px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: transform 0.15s;
+        }
+
+        .cupom-banner:active {
+            transform: scale(0.98);
+        }
+
+        .cupom-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cupom-icone {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: #ffb300;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+        }
+
+        .cupom-texto strong {
+            display: block;
+            font-size: 0.82rem;
+            color: #5d4037;
+        }
+
+        .cupom-texto small {
+            font-size: 0.72rem;
+            color: #795548;
+        }
+
+        .cupom-codigo {
+            background: #ffffff;
+            color: #e65100;
+            font-size: 0.74rem;
+            font-weight: 800;
+            padding: 5px 10px;
+            border-radius: 8px;
+            border: 1px solid #ffe082;
+        }
+
+        /* LOCALIZAÇÃO */
+        .localizacao {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--fundo-card);
+            border: 1px solid var(--borda-sutil);
+            border-radius: 16px;
+            padding: 11px 14px;
+            margin-bottom: 20px;
+            box-shadow: var(--sombra-card);
+            cursor: pointer;
+        }
+
+        .localizacao > i {
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            background: var(--verde-100);
+            color: var(--verde-700);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+
+        .localizacao-texto {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .localizacao-texto small {
+            display: block;
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: var(--texto-suave);
+            text-transform: uppercase;
+        }
+
+        .localizacao-texto span {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .localizacao-tempo {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--verde-800);
+            background: var(--verde-100);
+            padding: 4px 8px;
+            border-radius: 8px;
+        }
+
+        /* SEÇÕES */
+        .secao {
+            margin-bottom: 22px;
+        }
+
+        .titulo-secao {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .titulo-secao h2 {
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .titulo-secao a {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--verde-700);
+            text-decoration: none;
+            padding: 4px 8px;
+            border-radius: 8px;
+        }
+
+        /* CARROSSEL MAIS PEDIDOS */
+        .carrossel-rapido {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scrollbar-width: none;
+        }
+
+        .carrossel-rapido::-webkit-scrollbar {
+            display: none;
+        }
+
+        .card-mini {
+            min-width: 152px;
+            background: var(--fundo-card);
+            border: 1px solid var(--borda-sutil);
+            border-radius: 16px;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            box-shadow: var(--sombra-card);
+            cursor: pointer;
+        }
+
+        .card-mini img {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .card-mini-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .card-mini-info strong {
+            display: block;
+            font-size: 0.78rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .card-mini-info span {
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--verde-700);
+        }
+
+        .btn-mini-add {
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            border: none;
+            background: var(--verde-100);
+            color: var(--verde-800);
+            font-weight: 800;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        /* CATEGORIAS */
+        .categorias {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding: 4px 2px 8px;
+            scrollbar-width: none;
+        }
+
+        .categorias::-webkit-scrollbar {
+            display: none;
+        }
+
+        .categoria {
+            background: transparent;
+            border: none;
+            padding: 0;
+            font-family: inherit;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 7px;
+            min-width: 72px;
+        }
+
+        .categoria-img {
+            width: 64px;
+            height: 64px;
+            border-radius: 20px;
+            padding: 3px;
+            background: var(--fundo-card);
+            border: 1.5px solid var(--borda-sutil);
+            box-shadow: var(--sombra-card);
+            overflow: hidden;
+        }
+
+        .categoria-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+            display: block;
+        }
+
+        .categoria span {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--texto-corpo);
+        }
+
+        .categoria.selecionada .categoria-img {
+            border-color: var(--verde-700);
+            background: var(--verde-100);
+            box-shadow: 0 6px 16px rgba(46, 125, 50, 0.2);
+        }
+
+        .categoria.selecionada span {
+            color: var(--verde-800);
+            font-weight: 800;
+        }
+
+        /* FILTROS RÁPIDOS */
+        .filtros-rapidos {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            margin-bottom: 12px;
+            scrollbar-width: none;
+        }
+
+        .filtros-rapidos::-webkit-scrollbar {
+            display: none;
+        }
+
+        .pill-filtro {
+            padding: 6px 13px;
+            border-radius: 999px;
+            border: 1px solid var(--borda-sutil);
+            background: var(--fundo-card);
+            color: var(--texto-corpo);
+            font-family: inherit;
+            font-size: 0.76rem;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .pill-filtro.ativo {
+            background: var(--verde-800);
+            color: #ffffff;
+            border-color: var(--verde-800);
+        }
+
+        /* CONTROLES DE ORDENAÇÃO */
+        .controles-produtos {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .contador-resultados {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--texto-suave);
+        }
+
+        .select-ordenar {
+            padding: 7px 12px;
+            border-radius: 12px;
+            border: 1px solid var(--borda-sutil);
+            background-color: var(--fundo-card);
+            color: var(--texto-titulo);
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 600;
+            outline: none;
+        }
+
+        /* GRADE DE PRODUTOS */
+        .produtos {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .produto {
+            width: 100%;
+            background: var(--fundo-card);
+            border: 1px solid var(--borda-sutil);
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--sombra-card);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            cursor: pointer;
+        }
+
+        .produto:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(20, 40, 22, 0.08);
+        }
+
+        .produto-imagem {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            background: #f1f5f1;
+            overflow: hidden;
+        }
+
+        .produto-imagem img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .etiqueta {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: linear-gradient(135deg, var(--verde-800), var(--verde-600));
+            color: #ffffff;
+            font-size: 0.66rem;
+            font-weight: 800;
+            padding: 4px 9px;
+            border-radius: 999px;
+            z-index: 2;
+        }
+
+        .etiqueta.oferta {
+            background: linear-gradient(135deg, #e65100, var(--laranja-destaque));
+        }
+
+        .produto .favorito {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(6px);
+            border: none;
+            border-radius: 50%;
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .produto .favorito i.fa-regular { color: #556256; font-size: 1rem; }
+        .produto .favorito i.fa-solid { color: var(--vermelho-fav); font-size: 1rem; }
+
+        .produto-info {
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .produto-info .tipo {
+            font-size: 0.66rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--verde-700);
+            margin-bottom: 3px;
+        }
+
+        .produto-info h3 {
+            margin: 0 0 8px;
+            font-size: 0.94rem;
+            font-weight: 700;
+            line-height: 1.25;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .preco {
+            margin-top: auto;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: baseline;
+            gap: 3px;
+        }
+
+        .preco strong {
+            font-size: 1.06rem;
+            font-weight: 800;
+        }
+
+        .preco small {
+            font-size: 0.72rem;
+            color: var(--texto-suave);
+        }
+
+        .produto .adicionar {
+            width: 100%;
+            min-height: 38px;
+            border: none;
+            border-radius: 12px;
+            background: var(--verde-100);
+            color: var(--verde-900);
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .produto .adicionar:hover {
+            background: var(--verde-700);
+            color: #ffffff;
+        }
+
+        .controle-qtd {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            min-height: 38px;
+            background: var(--verde-800);
+            color: #ffffff;
+            border-radius: 12px;
+            padding: 3px;
+        }
+
+        .controle-qtd button {
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            cursor: pointer;
+        }
+
+        .controle-qtd span {
+            font-size: 0.88rem;
+            font-weight: 800;
+        }
+
+        /* BARRA FLUTUANTE DO CARRINHO (VAI PARA carrinho.html) */
+        .barra-resumo-carrinho {
+            position: fixed;
+            bottom: calc(84px + env(safe-area-inset-bottom));
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            width: calc(100% - 36px);
+            max-width: calc(var(--largura-app) - 36px);
+            background: linear-gradient(135deg, var(--verde-900), var(--verde-700));
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 11px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            box-shadow: 0 10px 25px rgba(20, 61, 24, 0.32);
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .barra-resumo-carrinho.visivel {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .resumo-esq {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .resumo-qtd {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 10px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 800;
+        }
+
+        .resumo-valor {
+            font-size: 0.95rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* MENU INFERIOR IDÊNTICO AO MODELO DA IMAGEM */
+        .menu-inferior {
+            position: fixed;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 24px);
+            max-width: calc(var(--largura-app) - 24px);
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 10px 8px 14px;
+            border-radius: 26px;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+            border: 1px solid #f0f2f0;
+            z-index: 1000;
+        }
+
+        .menu-item {
+            text-decoration: none;
+            color: #6c757d;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.75rem;
+            font-weight: 500;
+            gap: 5px;
+            position: relative;
+            padding: 4px 10px;
+            transition: color 0.2s ease;
+        }
+
+        .menu-item i {
+            font-size: 1.25rem;
+        }
+
+        .menu-item.ativo {
+            color: #2e7d32;
+            font-weight: 700;
+        }
+
+        .menu-item.ativo::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background-color: #2e7d32;
+        }
+
+        .badge-carrinho {
+            position: absolute;
+            top: -2px;
+            right: 4px;
+            background-color: var(--vermelho-fav);
+            color: #ffffff;
+            font-size: 0.62rem;
+            font-weight: 800;
+            min-width: 16px;
+            height: 16px;
+            padding: 0 4px;
+            border-radius: 999px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 0 2px #ffffff;
+        }
+
+        /* MODAIS */
+        .overlay-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(13, 43, 16, 0.45);
+            backdrop-filter: blur(4px);
+            z-index: 1100;
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .overlay-modal.aberto {
+            display: flex;
+        }
+
+        .bottom-sheet {
+            width: 100%;
+            max-width: var(--largura-app);
+            background: #ffffff;
+            border-top-left-radius: 28px;
+            border-top-right-radius: 28px;
+            padding: 14px 20px calc(24px + env(safe-area-inset-bottom));
+            box-shadow: 0 -10px 35px rgba(0, 0, 0, 0.18);
+            animation: subirSheet 0.25s ease;
+        }
+
+        @keyframes subirSheet {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .sheet-alca {
+            width: 40px;
+            height: 4px;
+            background: #dce3dc;
+            border-radius: 999px;
+            margin: 0 auto 16px;
+        }
+
+        .qv-img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-bottom: 14px;
+        }
+
+        .maturacao-box {
+            margin: 12px 0 16px;
+            padding: 12px;
+            background: var(--fundo-app);
+            border-radius: 14px;
+            border: 1px solid var(--borda-sutil);
+        }
+
+        .maturacao-opcoes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .btn-maturacao {
+            padding: 8px;
+            border-radius: 10px;
+            border: 1.5px solid var(--borda-sutil);
+            background: #ffffff;
+            font-family: inherit;
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-maturacao.ativo {
+            border-color: var(--verde-700);
+            background: var(--verde-100);
+            color: var(--verde-900);
+        }
+
+        .qv-acoes {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .btn-primario {
+            flex: 1;
+            padding: 13px 16px;
+            border: none;
+            border-radius: 14px;
+            background: var(--verde-800);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-secundario {
+            padding: 13px 16px;
+            border: 1px solid var(--borda-sutil);
+            border-radius: 14px;
+            background: var(--fundo-app);
+            color: var(--texto-titulo);
+            font-family: inherit;
+            font-size: 0.86rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .opcao-endereco {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border: 1.5px solid var(--borda-sutil);
+            border-radius: 14px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .opcao-endereco.ativo {
+            border-color: var(--verde-700);
+            background: var(--verde-50);
+        }
+
+        .estado-vazio {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px 16px;
+            background: var(--fundo-card);
+            border: 1px dashed var(--borda-sutil);
+            border-radius: 20px;
+            color: var(--texto-suave);
+            font-size: 0.9rem;
+        }
+
+        .estado-vazio button {
+            margin-top: 14px;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 12px;
+            background-color: var(--verde-700);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* HORTIBOT */
+        .hortibot-fab {
+            position: fixed;
+            bottom: calc(92px + env(safe-area-inset-bottom));
+            right: max(16px, calc(50vw - 224px));
+            width: 52px;
+            height: 52px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, var(--verde-800), var(--verde-600));
+            color: #ffffff;
+            border: none;
+            box-shadow: 0 10px 24px rgba(27, 94, 32, 0.35);
+            cursor: pointer;
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            transition: bottom 0.25s ease;
+        }
+
+        .hortibot-fab.com-barra {
+            bottom: calc(148px + env(safe-area-inset-bottom));
+        }
+
+        .hortibot-badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            width: 12px;
+            height: 12px;
+            background-color: #00e676;
+            border: 2.5px solid #ffffff;
+            border-radius: 50%;
+        }
+
+        .hortibot-modal {
+            display: none;
+            position: fixed;
+            bottom: calc(154px + env(safe-area-inset-bottom));
+            right: max(16px, calc(50vw - 224px));
+            width: 344px;
+            max-width: calc(100vw - 32px);
+            height: 450px;
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: var(--sombra-flutuante);
+            z-index: 1002;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid var(--borda-sutil);
+        }
+
+        .hortibot-modal.aberto {
+            display: flex;
+        }
+
+        .hortibot-header {
+            background: linear-gradient(135deg, var(--verde-900), var(--verde-700));
+            color: white;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .hortibot-header-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hortibot-avatar {
+            width: 38px;
+            height: 38px;
+            background: rgba(255, 255, 255, 0.18);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .hortibot-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.14);
+            border: none;
+            color: white;
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+
+        .hortibot-body {
+            flex: 1;
+            padding: 14px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: var(--fundo-app);
+        }
+
+        .msg-bot {
+            background: #ffffff;
+            padding: 11px 14px;
+            border-radius: 18px 18px 18px 4px;
+            max-width: 85%;
+            font-size: 0.84rem;
+            line-height: 1.45;
+            border: 1px solid var(--borda-sutil);
+        }
+
+        .msg-user {
+            background: var(--verde-700);
+            color: white;
+            padding: 11px 14px;
+            border-radius: 18px 18px 4px 18px;
+            max-width: 82%;
+            align-self: flex-end;
+            font-size: 0.84rem;
+        }
+
+        .bot-card-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+            margin-top: 9px;
+            padding: 9px 12px;
+            background: var(--verde-700);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .hortibot-chips {
+            padding: 8px 12px;
+            background: #ffffff;
+            border-top: 1px solid var(--borda-sutil);
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .chip {
+            background: var(--verde-50);
+            border: 1px solid #cde4ce;
+            color: var(--verde-800);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 0.74rem;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .hortibot-footer {
+            padding: 10px 12px;
+            background: #ffffff;
+            border-top: 1px solid var(--borda-sutil);
+            display: flex;
+            gap: 8px;
+        }
+
+        .hortibot-input {
+            flex: 1;
+            padding: 10px 14px;
+            border: 1px solid var(--borda-sutil);
+            border-radius: 14px;
+            font-family: inherit;
+            font-size: 0.84rem;
+            outline: none;
+        }
+
+        .hortibot-send {
+            background: var(--verde-700);
+            color: white;
+            border: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        /* TOAST */
+        .toast-feedback {
+            position: fixed;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-16px);
+            background-color: var(--texto-titulo);
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 999px;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            z-index: 9999;
+            opacity: 0;
+            transition: all 0.25s ease;
+            max-width: 90%;
+        }
+
+        .toast-feedback.visivel {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+    <main class="app">
+        <!-- CABEÇALHO -->
+        <header class="header">
+            <div>
+                <span class="saudacao" id="saudacao-dia">Bom dia, Júlia 👋</span>
+                <h1 class="nome-usuario">Hortifruti Fresco</h1>
+            </div>
+            <div class="header-acoes">
+                <a href="notificacoes.html" class="btn-topo" aria-label="Notificações">
+                    <i class="fa-regular fa-bell" aria-hidden="true"></i>
+                    <span class="badge-notificacao"></span>
+                </a>
+            </div>
+        </header>
+
+        <!-- BARRA DE FRETE GRÁTIS PROGRESSIVA -->
+        <section class="frete-card" aria-label="Progresso de frete grátis">
+            <div class="frete-topo">
+                <span id="frete-mensagem"><i class="fa-solid fa-truck-fast"></i> Faltam <strong>R$ 60,00</strong> para <strong>Frete Grátis!</strong></span>
+                <span id="frete-porcentagem" style="color: var(--verde-700);">0%</span>
+            </div>
+            <div class="frete-barra-fundo">
+                <div class="frete-barra-progresso" id="frete-barra"></div>
+            </div>
+        </section>
+
+        <!-- BARRA DE PESQUISA -->
+        <section class="pesquisa" aria-label="Busca de produtos">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input type="search" id="input-busca" placeholder="Buscar frutas, verduras, temperos..." aria-label="Buscar produtos">
+            <button id="btn-limpar-filtros" type="button" aria-label="Limpar filtros" title="Limpar busca e filtros">
+                <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+            </button>
+        </section>
+
+        <!-- BANNER PROMOCIONAL -->
+        <section class="banner" aria-label="Destaque da semana">
+            <img src="../assets/10-razoes-para-comer-frutas-todos-os-dias.png" alt="Promoção de frutas frescas">
+            <div class="banner-conteudo">
+                <span>COLHEITA DO DIA</span>
+                <h2>Frutas frescas<br>direto da horta 🍎</h2>
+                <button id="btn-banner" type="button">
+                    Ver ofertas
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- CUPOM COPIÁVEL -->
+        <div class="cupom-banner" id="btn-copiar-cupom" role="button" tabindex="0">
+            <div class="cupom-info">
+                <div class="cupom-icone"><i class="fa-solid fa-ticket"></i></div>
+                <div class="cupom-texto">
+                    <strong>15% OFF na sua feira hoje!</strong>
+                    <small>Toque para copiar e usar no carrinho</small>
+                </div>
+            </div>
+            <span class="cupom-codigo">FRESCO15</span>
+        </div>
+
+        <!-- ENDEREÇO DE ENTREGA -->
+        <div class="localizacao" id="btn-endereco" role="button" tabindex="0">
+            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+            <div class="localizacao-texto">
+                <small>Entregar em</small>
+                <span id="texto-endereco-atual">Rua das Flores, 123</span>
+            </div>
+            <span class="localizacao-tempo">25-35 min</span>
+        </div>
+
+        <!-- MAIS PEDIDOS -->
+        <section class="secao" aria-labelledby="titulo-mais-pedidos">
+            <div class="titulo-secao">
+                <h2 id="titulo-mais-pedidos">🔥 Mais pedidos</h2>
+            </div>
+            <div class="carrossel-rapido" id="lista-mais-pedidos"></div>
+        </section>
+
+        <!-- CATEGORIAS -->
+        <section class="secao categorias-secao" aria-labelledby="titulo-categorias">
+            <div class="titulo-secao">
+                <h2 id="titulo-categorias">Categorias</h2>
+                <a href="categorias.html">Ver todas</a>
+            </div>
+
+            <div class="categorias" id="lista-categorias">
+                <button type="button" class="categoria" data-categoria="hortalica">
+                    <div class="categoria-img"><img src="../assets/images (3).jpg" alt="Hortaliças"></div>
+                    <span>Hortaliças</span>
+                </button>
+                <button type="button" class="categoria" data-categoria="fruta">
+                    <div class="categoria-img"><img src="../assets/10-razoes-para-comer-frutas-todos-os-dias.png" alt="Frutas"></div>
+                    <span>Frutas</span>
+                </button>
+                <button type="button" class="categoria" data-categoria="cesta">
+                    <div class="categoria-img"><img src="../assets/frutas01-5p0z1ekzsa.webp" alt="Cestas"></div>
+                    <span>Cestas</span>
+                </button>
+                <button type="button" class="categoria" data-categoria="vegetal">
+                    <div class="categoria-img"><img src="../assets/images (7).jpg" alt="Vegetais"></div>
+                    <span>Vegetais</span>
+                </button>
+                <button type="button" class="categoria" data-categoria="semente">
+                    <div class="categoria-img"><img src="../assets/images (4).jpg" alt="Sementes"></div>
+                    <span>Sementes</span>
+                </button>
+                <button type="button" class="categoria" data-categoria="bebida">
+                    <div class="categoria-img"><img src="../assets/agua de coco.jpg" alt="Bebidas"></div>
+                    <span>Bebidas</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- VITRINE DE PRODUTOS -->
+        <section class="secao produtos-secao" id="secao-produtos" aria-labelledby="titulo-destaque">
+            <div class="titulo-secao">
+                <h2 id="titulo-destaque">Em destaque</h2>
+                <a href="#" id="link-ver-todos">Ver todos</a>
+            </div>
+
+            <div class="filtros-rapidos" id="filtros-rapidos">
+                <button type="button" class="pill-filtro ativo" data-filtro="todos">Todos</button>
+                <button type="button" class="pill-filtro" data-filtro="ofertas">🏷️ Em oferta</button>
+                <button type="button" class="pill-filtro" data-filtro="favoritos">❤️ Favoritos</button>
+                <button type="button" class="pill-filtro" data-filtro="novos">✨ Novidades</button>
+            </div>
+
+            <div class="controles-produtos">
+                <span class="contador-resultados" id="contador-resultados"></span>
+                <select id="select-ordenar" class="select-ordenar" aria-label="Ordenar produtos">
+                    <option value="padrao">Ordenar: Destaques</option>
+                    <option value="menor-preco">Menor preço</option>
+                    <option value="maior-preco">Maior preço</option>
+                    <option value="az">Nome (A - Z)</option>
+                </select>
+            </div>
+
+            <div class="produtos" id="lista-produtos"></div>
+        </section>
+
+        <!-- BARRA FLUTUANTE DO CARRINHO -->
+        <a href="carrinho.html" class="barra-resumo-carrinho" id="barra-resumo-carrinho">
+            <div class="resumo-esq">
+                <span class="resumo-qtd" id="resumo-qtd">0 itens</span>
+                <span style="font-size: 0.84rem; font-weight: 700;">Ir para o carrinho</span>
+            </div>
+            <div class="resumo-valor">
+                <span id="resumo-total">R$ 0,00</span>
+                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            </div>
+        </a>
+
+        <!-- MENU INFERIOR IDÊNTICO AO DA IMAGEM -->
+        <nav class="menu-inferior" aria-label="Navegação principal">
+            <a href="index.html" class="menu-item ativo" aria-current="page">
+                <i class="fa-solid fa-house" aria-hidden="true"></i>
+                <span>Início</span>
+            </a>
+            <a href="categorias.html" class="menu-item">
+                <i class="fa-solid fa-list" aria-hidden="true"></i>
+                <span>Categorias</span>
+            </a>
+            <a href="carrinho.html" class="menu-item">
+                <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+                <span>Carrinho</span>
+                <span class="badge-carrinho" id="badge-carrinho">0</span>
+            </a>
+            <a href="favoritos.html" class="menu-item">
+                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                <span>Favoritos</span>
+            </a>
+            <a href="perfil.html" class="menu-item">
+                <i class="fa-regular fa-user" aria-hidden="true"></i>
+                <span>Perfil</span>
+            </a>
+        </nav>
+    </main>
+
+    <!-- MODAL QUICK VIEW COM PONTO DE MATURAÇÃO -->
+    <div class="overlay-modal" id="modal-produto" aria-hidden="true">
+        <div class="bottom-sheet" role="dialog" aria-labelledby="qv-titulo">
+            <div class="sheet-alca"></div>
+            <img src="" alt="" class="qv-img" id="qv-img">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
+                <div>
+                    <span id="qv-tipo" style="font-size: 0.72rem; font-weight: 800; color: var(--verde-700); text-transform: uppercase;"></span>
+                    <h3 id="qv-titulo" style="margin: 2px 0 0; font-size: 1.25rem; font-weight: 800;"></h3>
+                </div>
+                <div style="text-align: right;">
+                    <strong id="qv-preco" style="font-size: 1.22rem; font-weight: 800;"></strong>
+                    <small id="qv-unidade" style="display: block; color: var(--texto-suave); font-size: 0.74rem;"></small>
+                </div>
+            </div>
+
+            <div class="maturacao-box" id="qv-maturacao-box">
+                <strong style="font-size: 0.78rem; color: var(--texto-titulo);">Escolha o ponto ideal:</strong>
+                <div class="maturacao-opcoes">
+                    <button type="button" class="btn-maturacao ativo" data-maturacao="Maduro (comer hoje)">🥑 Maduro (hoje)</button>
+                    <button type="button" class="btn-maturacao" data-maturacao="Mais firme (semana)">🌱 Mais firme (semana)</button>
+                </div>
+            </div>
+
+            <div class="qv-acoes">
+                <a href="#" class="btn-secundario" id="qv-link-detalhes">Detalhes</a>
+                <button type="button" class="btn-primario" id="qv-btn-adicionar">
+                    <i class="fa-solid fa-cart-plus"></i> Adicionar ao carrinho
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE ENDEREÇO -->
+    <div class="overlay-modal" id="modal-endereco" aria-hidden="true">
+        <div class="bottom-sheet" role="dialog" aria-labelledby="titulo-modal-endereco">
+            <div class="sheet-alca"></div>
+            <h3 id="titulo-modal-endereco" style="margin: 0 0 14px; font-size: 1.15rem; font-weight: 800;">Onde entregar?</h3>
+            <div class="opcao-endereco ativo" data-endereco="Rua das Flores, 123">
+                <i class="fa-solid fa-house" style="color: var(--verde-700);"></i>
+                <div>
+                    <strong style="display: block; font-size: 0.88rem;">Casa</strong>
+                    <small style="color: var(--texto-suave);">Rua das Flores, 123 - Centro</small>
+                </div>
+            </div>
+            <div class="opcao-endereco" data-endereco="Av. Frei Serafim, 1500">
+                <i class="fa-solid fa-briefcase" style="color: var(--verde-700);"></i>
+                <div>
+                    <strong style="display: block; font-size: 0.88rem;">Trabalho</strong>
+                    <small style="color: var(--texto-suave);">Av. Frei Serafim, 1500</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ASSISTENTE HORTIBOT -->
+    <button class="hortibot-fab" id="btn-hortibot" type="button" aria-label="Abrir HortiBot" aria-expanded="false">
+        🤖
+        <span class="hortibot-badge"></span>
+    </button>
+
+    <aside class="hortibot-modal" id="hortibot-modal" role="dialog" aria-label="Chat com HortiBot" aria-hidden="true">
+        <header class="hortibot-header">
+            <div class="hortibot-header-info">
+                <div class="hortibot-avatar">🤖</div>
+                <div>
+                    <strong style="display: block; font-size: 0.95rem;">HortiBot</strong>
+                    <small style="font-size: 0.72rem; opacity: 0.9;">● Online</small>
+                </div>
+            </div>
+            <button type="button" id="btn-fechar-hortibot" class="hortibot-close" aria-label="Fechar chat">&times;</button>
+        </header>
+
+        <div class="hortibot-body" id="hortibot-mensagens">
+            <div class="msg-bot">
+                Olá, Júlia! 🍎 Eu sou o <strong>HortiBot</strong>.<br>Peça receitas, consulte preços ou digite <strong>"Feira de R$ 50"</strong> para eu enviar tudo direto ao seu carrinho!
+            </div>
+        </div>
+
+        <div class="hortibot-chips" id="hortibot-chips">
+            <button type="button" class="chip" data-sugestao="Feira de R$ 50">🧺 Feira R$ 50</button>
+            <button type="button" class="chip" data-sugestao="Sugerir Receita">🥗 Receitas</button>
+            <button type="button" class="chip" data-sugestao="Montar Cesta Imunidade">🛡️ Imunidade</button>
+            <button type="button" class="chip" data-sugestao="O que está em promoção?">🏷️ Ofertas</button>
+        </div>
+
+        <form class="hortibot-footer" id="form-hortibot">
+            <input type="text" id="hortibot-input" class="hortibot-input" placeholder="Ex: Feira de R$ 50 ou Abacate..." autocomplete="off">
+            <button type="submit" class="hortibot-send" aria-label="Enviar mensagem">
+                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+            </button>
+        </form>
+    </aside>
+
+    <script>
+        (() => {
+            const META_FRETE_GRATIS = 60.00;
+const PRODUTOS = [
+    { id: 'coentro', nome: 'Coentro', tipo: 'Hortaliça', categoria: 'hortalica', preco: 2.50, unidade: 'unidade', imagem: '../assets/coentro.jpg', etiqueta: '-10%' },
+    { id: 'beterraba', nome: 'Beterraba', tipo: 'Vegetal fresco', categoria: 'vegetal', preco: 6.50, unidade: 'KG', imagem: '../assets/images (7).jpg', etiqueta: '-10%' },
+    { id: 'abacate-selecionado', nome: 'Abacate Selecionado', tipo: 'Fruta fresca', categoria: 'fruta', preco: 11.50, unidade: 'unidade', imagem: '../assets/abacate.jpg', etiqueta: '-10%', maturavel: true },
+    { id: 'mamao-selecionado', nome: 'Mamão Selecionado', tipo: 'Fruta fresca', categoria: 'fruta', preco: 11.99, unidade: 'unidade', imagem: '../assets/mamão.jpg', etiqueta: '-10%', maturavel: true },
+    { id: 'tomates-selecionadas', nome: 'Tomates Selecionadas', tipo: 'Legumes frescos', categoria: 'vegetal', preco: 5.99, unidade: 'unidade', imagem: '../assets/tomate.jpg', etiqueta: '-10%', maturavel: true },
+    { id: 'uva-fresca', nome: 'Uva Fresca', tipo: 'Fruta', categoria: 'fruta', preco: 9.99, unidade: 'unidade', imagem: '../assets/uva.jpg' },
+    { id: 'produtos-naturais', nome: 'Produtos Naturais', tipo: 'Hortaliças', categoria: 'hortalica', preco: 7.99, unidade: 'unidade', imagem: '../assets/257132.webp', etiqueta: 'Novo' },
+    { id: 'brocolis', nome: 'Brócolis', tipo: 'Hortaliças', categoria: 'hortalica', preco: 9.99, unidade: 'unidade', imagem: '../assets/images (8).jpg' },
+    { id: 'cereja-fresca', nome: 'Cereja fresca', tipo: 'Frutas', categoria: 'fruta', preco: 9.99, unidade: '500 gramas', imagem: '../assets/cereja.jpg', etiqueta: 'Novo' },
+    { id: 'agua-de-coco', nome: 'Água de Coco', tipo: 'Bebida', categoria: 'bebida', preco: 5.99, unidade: '250 ML', imagem: '../assets/agua de coco.jpg', etiqueta: 'Novo' },
+    { id: 'macas', nome: 'Maçãs', tipo: 'Fruta', categoria: 'fruta', preco: 10.99, unidade: 'kg', imagem: '../assets/maçâ.jpg', etiqueta: 'Novo' },
+    { id: 'abacaxi-perola', nome: 'Abacaxi Pérola', tipo: 'Frutas', categoria: 'fruta', preco: 13.99, unidade: 'unidade', imagem: '../assets/abacaxi.jpg', maturavel: true },
+    { id: 'banana-prata', nome: 'Banana Prata', tipo: 'Frutas', categoria: 'fruta', preco: 9.99, unidade: 'kg', imagem: '../assets/banana.jpg', maturavel: true },
+    { id: 'melancia', nome: 'Melancia', tipo: 'Frutas', categoria: 'fruta', preco: 9.99, unidade: 'kg', imagem: '../assets/melancia.jpg' },
+    { id: 'polpa-de-fruta', nome: 'Polpa de Fruta', tipo: 'Suco', categoria: 'bebida', preco: 5.99, unidade: 'unidade', imagem: '../assets/polpa de fruta.jpg' },
+    { id: 'cenoura-fresca', nome: 'Cenoura Fresca', tipo: 'Vegetal', categoria: 'vegetal', preco: 7.99, unidade: 'kg', imagem: '../assets/cenoura.jpg' },
+    { id: 'alface', nome: 'Alface', tipo: 'Hortaliças', categoria: 'hortalica', preco: 7.50, unidade: 'unidade', imagem: '../assets/images (3).jpg' },
+    { id: 'cesta-saudavel', nome: 'Cesta Saudável', tipo: 'Cestas', categoria: 'cesta', preco: 24.90, unidade: 'unidade', imagem: '../assets/frutas01-5p0z1ekzsa.webp', etiqueta: 'Oferta' },
+    { id: 'acerola', nome: 'Acerola Fresca', tipo: 'Fruta', categoria: 'fruta', preco: 8.99, unidade: 'kg', imagem: '../assets/Acerola.jpg' },
+    { id: 'acai-tigela', nome: 'Açaí na Tigela', tipo: 'Sobremesa / Fruta', categoria: 'fruta', preco: 16.90, unidade: 'unidade', imagem: '../assets/Açaí.jpg' },
+    { id: 'damasco', nome: 'Damasco Fresco', tipo: 'Fruta', categoria: 'fruta', preco: 19.99, unidade: 'kg', imagem: '../assets/Damasco.jpg' },
+    { id: 'melao-de-praia', nome: 'Melão de Praia', tipo: 'Fruta', categoria: 'fruta', preco: 15.99, unidade: 'kg', imagem: '../assets/melão de praia.jpg' },
+    { id: 'salsinha-cebolinha', nome: 'Salsinha e Cebolinha', tipo: 'Tempero', categoria: 'hortalica', preco: 3.99, unidade: '100g', imagem: '../assets/Salsinha e Cebolinha.jpg' },
+    { id: 'pimenta-fresca', nome: 'Pimenta Fresca', tipo: 'Tempero', categoria: 'vegetal', preco: 4.99, unidade: '100g', imagem: '../assets/pimenta1.jpg' },
+    { id: 'pimenta-conserva', nome: 'Pimenta Malagueta', tipo: 'Conservas', categoria: 'tempero', preco: 12.50, unidade: 'unidade', imagem: '../assets/pimenta.jpg' },
+    { id: 'coco-verde', nome: 'Coco Verde', tipo: 'Fruta', categoria: 'fruta', preco: 6.00, unidade: 'unidade', imagem: '../assets/coco.webp' },
+    { id: 'pimenta-calabresa', nome: 'Pimenta Calabresa', tipo: 'Tempero', categoria: 'tempero', preco: 5.50, unidade: '100g', imagem: '../assets/Pimenta calabresa em flocos.jpg' },
+    { id: 'pimenta-dedo-de-moca', nome: 'Dedo-de-Moça', tipo: 'Tempero', categoria: 'vegetal', preco: 6.99, unidade: '100g', imagem: '../assets/Pimenta dedo-de-moça.jpg' },
+    { id: 'mostarda', nome: 'Mostarda Especial', tipo: 'Molho', categoria: 'molho', preco: 9.90, unidade: 'unidade', imagem: '../assets/Mostarda (Dijon ou Escura).jpg' },
+    { id: 'azeite-oliva', nome: 'Azeite Extra Virgem', tipo: 'Óleo & Azeite', categoria: 'oleo', preco: 34.90, unidade: '500ml', imagem: '../assets/Azeite de Oliva Extra Virgem.jpg' },
+    { id: 'curcuma', nome: 'Cúrcuma em Pó', tipo: 'Tempero', categoria: 'tempero', preco: 4.50, unidade: '100g', imagem: '../assets/Cúrcuma.jpg' },
+    { id: 'pimenta-reino', nome: 'Pimenta do Reino', tipo: 'Tempero', categoria: 'tempero', preco: 5.00, unidade: '100g', imagem: '../assets/Pimenta1 tempero.jpg' },
+    { id: 'suco-melancia', nome: 'Suco de Melancia', tipo: 'Bebida', categoria: 'bebida', preco: 8.50, unidade: '500ml', imagem: '../assets/melancia de suco.jpg' },
+    { id: 'suco-uva', nome: 'Suco de Uva Integral', tipo: 'Bebida', categoria: 'bebida', preco: 11.90, unidade: '500ml', imagem: '../assets/suco de uva.jpg' },
+    { id: 'suco-abacaxi-hortela', nome: 'Abacaxi com Hortelã', tipo: 'Bebida', categoria: 'bebida', preco: 8.90, unidade: '500ml', imagem: '../assets/Abacaxi (com hortelã.jpg' },
+    { id: 'gergelim', nome: 'Gergelim Natural', tipo: 'Grãos & Sementes', categoria: 'semente', preco: 6.50, unidade: '100g', imagem: '../assets/Gergelim.jpg' },
+    { id: 'chia', nome: 'Sementes de Chia', tipo: 'Grãos & Sementes', categoria: 'semente', preco: 8.90, unidade: '100g', imagem: '../assets/Chia.jpg' },
+    { id: 'dente-de-leao', nome: 'Dente-de-Leão', tipo: 'Folhas & Verdes', categoria: 'hortalica', preco: 5.99, unidade: 'maço', imagem: '../assets/Dente-de-leão (folhas comestíveis usadas em saladas.jpg' },
+    { id: 'rucula-agriao', nome: 'Rúcula e Agrião', tipo: 'Folhas & Verdes', categoria: 'hortalica', preco: 6.50, unidade: 'bandeja', imagem: '../assets/Rúcula e Agrião.jpg' },
+    { id: 'espinafre', nome: 'Espinafre Fresco', tipo: 'Folhas & Verdes', categoria: 'hortalica', preco: 4.99, unidade: 'maço', imagem: '../assets/Espinafre.jpg' },
+    { id: 'goiaba', nome: 'Goiaba Vermelha', tipo: 'Fruta', categoria: 'fruta', preco: 7.50, unidade: 'kg', imagem: '../assets/Goiaba.jpg' },
+    { id: 'hortela-fresca', nome: 'Hortelã Fresca', tipo: 'Tempero', categoria: 'hortalica', preco: 4.00, unidade: 'maço', imagem: '../assets/Hortelã Fresca.jpg' },
+    { id: 'couve-flor', nome: 'Couve-flor', tipo: 'Legume', categoria: 'vegetal', preco: 8.99, unidade: 'unidade', imagem: '../assets/Couve-flor..jpg' },
+    { id: 'cupuacu', nome: 'Cupuaçu', tipo: 'Fruta', categoria: 'fruta', preco: 14.99, unidade: 'kg', imagem: '../assets/Cupuaçu.jpg' },
+    { id: 'leite-integral', nome: 'Leite Integral', tipo: 'Laticínios', categoria: 'laticinio', preco: 7.20, unidade: 'litro', imagem: '../assets/leite.webp' },
+    { id: 'ovos-caipiras', nome: 'Ovos Caipiras', tipo: 'Ovos', categoria: 'laticinio', preco: 12.99, unidade: 'dúzia', imagem: '../assets/ovos caipiras.jpg' },
+    { id: 'polpa-manga', nome: 'Polpa de Manga', tipo: 'Suco / Polpa', categoria: 'bebida', preco: 5.50, unidade: '400g', imagem: '../assets/manga.jpg' },
+    { id: 'polpa-caju', nome: 'Polpa de Caju', tipo: 'Suco / Polpa', categoria: 'bebida', preco: 4.50, unidade: '400g', imagem: '../assets/caju.jpg' },
+    { id: 'polpa-maracuja', nome: 'Polpa de Maracujá', tipo: 'Suco / Polpa', categoria: 'bebida', preco: 4.99, unidade: '100g', imagem: '../assets/maracuja.jpg' },
+    { id: 'polpa-goiaba', nome: 'Polpa de Goiaba', tipo: 'Suco / Polpa', categoria: 'bebida', preco: 4.50, unidade: '400g', imagem: '../assets/goiaba.jpg' },
+    { id: 'polpa-caja', nome: 'Polpa de Cajá', tipo: 'Suco / Polpa', categoria: 'bebida', preco: 4.50, unidade: '400g', imagem: '../assets/cajá.jpg' },
+    { id: 'suco-tangerina', nome: 'Suco de Tangerina', tipo: 'Bebidas', categoria: 'bebida', preco: 8.90, unidade: '900ml', imagem: '../assets/suco de laranja.jpg' },
+    { id: 'pessego-fresco', nome: 'Pêssego Fresco', tipo: 'Fruta', categoria: 'fruta', preco: 12.90, unidade: 'kg', imagem: '../assets/Pêssego.jpg' },
+    { id: 'cacau', nome: 'Cacau Fresco', tipo: 'Frutas', categoria: 'fruta', preco: 18.00, unidade: 'unidade', imagem: '../assets/Cacau.jpg' },
+    { id: 'batata-doce', nome: 'Batata-doce', tipo: 'Tubérculo', categoria: 'vegetal', preco: 6.99, unidade: 'kg', imagem: '../assets/Batata-doce.jpg', etiqueta: 'Novo' },
+    { id: 'mandioca', nome: 'Mandioca', tipo: 'Tubérculo', categoria: 'vegetal', preco: 7.50, unidade: 'kg', imagem: '../assets/Mandioca.jpg' },
+    { id: 'cebola', nome: 'Cebola', tipo: 'Tempero', categoria: 'vegetal', preco: 6.50, unidade: 'kg', imagem: '../assets/Cebola,.jpg' },
+    { id: 'alho', nome: 'Alho', tipo: 'Tempero', categoria: 'vegetal', preco: 25.00, unidade: 'kg', imagem: '../assets/Alho.jpg' },
+    { id: 'acelga', nome: 'Acelga', tipo: 'Hortaliças', categoria: 'hortalica', preco: 5.99, unidade: 'unidade', imagem: '../assets/Acelga.jpg' },
+    { id: 'abobora', nome: 'Abóbora', tipo: 'Legume', categoria: 'vegetal', preco: 6.99, unidade: 'kg', imagem: '../assets/Abóbora.jpg' },
+    { id: 'pitaya', nome: 'Pitaya', tipo: 'Frutas', categoria: 'fruta', preco: 19.90, unidade: 'kg', imagem: '../assets/pitaya].jpg', etiqueta: 'Exótica' },
+    { id: 'polpa-acai', nome: 'Polpa de Açaí', tipo: 'Suco / Polpa', categoria: 'bebida', preco: 5.99, unidade: '400g', imagem: '../assets/açai.jpg' },
+    { id: 'polpa-abacaxi', nome: 'Polpa de Abacaxi', tipo: 'Suco / Polpa', categoria: 'bebida', preco: 4.50, unidade: '100g', imagem: '../assets/abacaxi1.jpg' },
+    { id: 'coco-seco', nome: 'Coco Seco', tipo: 'Fruta', categoria: 'fruta', preco: 7.50, unidade: 'unidade', imagem: '../assets/coco.jpg' },
+    { id: 'cereja-selecionada', nome: 'Cereja Selecionada', tipo: 'Frutas', categoria: 'fruta', preco: 14.90, unidade: '500g', imagem: '../assets/cereja.jpg', etiqueta: 'Novo' },
+    { id: 'uva-verde-sem-sementes', nome: 'Uva Verde Sem Sementes', tipo: 'Fruta', categoria: 'fruta', preco: 11.90, unidade: '500g', imagem: '../assets/uva verde sem sementes.jpg', etiqueta: 'Novo' },
+    { id: 'manga-verde', nome: 'Manga Verde', tipo: 'Frutas', categoria: 'fruta', preco: 8.99, unidade: 'kg', imagem: '../assets/manga verde.jpg', maturavel: true },
+    { id: 'queijo-coalho', nome: 'Queijo Coalho', tipo: 'Laticínios', categoria: 'laticinio', preco: 22.90, unidade: '500g', imagem: '../assets/Queijo Coalho.jpg', etiqueta: 'Novo' },
+    { id: 'castanha-de-caju', nome: 'Castanha-de-Caju Torrada', tipo: 'Grãos & Sementes', categoria: 'semente', preco: 18.90, unidade: '250g', imagem: '../assets/Castanha-de-Caju torrada.jpg', etiqueta: 'Novo' },
+    { id: 'mel-silvestre', nome: 'Mel Silvestre Puro', tipo: 'Empório Natural', categoria: 'emporio', preco: 24.50, unidade: '350g', imagem: '../assets/Mel Silvestre Puro.jpg', etiqueta: 'Novo' },
+    { id: 'couve-manteiga', nome: 'Couve Manteiga', tipo: 'Hortaliças', categoria: 'hortalica', preco: 4.50, unidade: 'maço', imagem: '../assets/Couve Manteiga.jpg' },
+    { id: 'milho-verde', nome: 'Milho Verde', tipo: 'Legume', categoria: 'vegetal', preco: 6.99, unidade: 'bandeja', imagem: '../assets/Milho.jpg' },
+    { id: 'maxixe', nome: 'Maxixe Fresco', tipo: 'Legume', categoria: 'vegetal', preco: 5.99, unidade: '500g', imagem: '../assets/Maxixe.jpg' },
+    { id: 'quiabo', nome: 'Quiabo Fresco', tipo: 'Legume', categoria: 'vegetal', preco: 6.50, unidade: '500g', imagem: '../assets/Quiabo.jpg' },
+    { id: 'pimentao-amarelo', nome: 'Pimentão Amarelo', tipo: 'Legume', categoria: 'vegetal', preco: 1.00, unidade: 'unidade', imagem: '../assets/pimentao amarelo.jpg' },
+    { id: 'pepino', nome: 'Pepino Fresco', tipo: 'Legume', categoria: 'vegetal', preco: 4.99, unidade: 'kg', imagem: '../assets/Pepino.jpg' },
+    { id: 'chuchu', nome: 'Chuchu', tipo: 'Legume', categoria: 'vegetal', preco: 3.99, unidade: 'kg', imagem: '../assets/Chuchu.jpg' },
+    { id: 'pimentao-vermelho', nome: 'Pimentão Vermelho', tipo: 'Legume', categoria: 'vegetal', preco: 1.00, unidade: 'unidade', imagem: '../assets/pimentao vermelho.jpg' },
+    { id: 'berinjela', nome: 'Berinjela', tipo: 'Legume', categoria: 'vegetal', preco: 6.99, unidade: 'kg', imagem: '../assets/Berinjela.jpg' },
+    { id: 'siriguela', nome: 'Siriguela Fresca', tipo: 'Frutas', categoria: 'fruta', preco: 9.90, unidade: '500g', imagem: '../assets/siriguela.jpg', etiqueta: 'Novo' },
+    { id: 'mix-frutas-vermelhas', nome: 'Mix de Frutas Vermelhas', tipo: 'Frutas', categoria: 'fruta', preco: 16.90, unidade: '300g', imagem: '../assets/amora1.jpg', etiqueta: 'Novo' }
+];
+           
+           
+           
+           
+           
+           
+           
+           
+           
+            const estado = {
+                categoriaAtiva: null,
+                filtroRapido: 'todos',
+                termoBusca: '',
+                ordenacao: 'padrao',
+                maturacaoSelecionada: 'Maduro (comer hoje)'
+            };
+
+            const formatarMoeda = (valor) =>
+                Number(valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+            const normalizarTexto = (texto) =>
+                String(texto).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+            const lerStorage = (chave) => {
+                try {
+                    return JSON.parse(localStorage.getItem(chave)) || [];
+                } catch {
+                    return [];
+                }
+            };
+
+            const salvarStorage = (chave, dados) => {
+                localStorage.setItem(chave, JSON.stringify(dados));
+            };
+
+            // ==================== CARRINHO (SINCRONIZADO COM carrinho.html) ====================
+            function alterarQuantidadeCarrinho(produtoId, delta, maturacao = null) {
+                const prod = PRODUTOS.find((p) => p.id === produtoId);
+                if (!prod) return;
+
+                const carrinho = lerStorage('carrinho');
+                const idx = carrinho.findIndex(
+                    (item) =>
+                        (item.id && item.id === prod.id) ||
+                        item.nome.trim().toLowerCase() === prod.nome.trim().toLowerCase()
+                );
+
+                if (idx > -1) {
+                    carrinho[idx].quantidade += delta;
+                    if (maturacao) carrinho[idx].maturacao = maturacao;
+
+                    if (carrinho[idx].quantidade <= 0) {
+                        carrinho.splice(idx, 1);
+                        mostrarToast(`${prod.nome} removido do carrinho.`);
+                    } else if (delta > 0) {
+                        mostrarToast(`+1 ${prod.nome} no carrinho!`);
+                    }
+                } else if (delta > 0) {
+                    carrinho.push({
+                        id: prod.id,
+                        nome: prod.nome,
+                        preco: prod.preco,
+                        imagem: prod.imagem,
+                        unidade: prod.unidade,
+                        quantidade: 1,
+                        maturacao: maturacao || (prod.maturavel ? 'Maduro (comer hoje)' : null)
+                    });
+                    mostrarToast(`${prod.nome} adicionado ao carrinho!`);
+                }
+
+                salvarStorage('carrinho', carrinho);
+                atualizarResumoCarrinho();
+                renderizarProdutos();
+            }
+
+            function atualizarResumoCarrinho() {
+                const carrinho = lerStorage('carrinho');
+                const totalItens = carrinho.reduce((acc, item) => acc + (item.quantidade || 0), 0);
+                const subtotal = carrinho.reduce((acc, item) => acc + (item.preco || 0) * (item.quantidade || 0), 0);
+
+                // Badge do ícone Carrinho no menu inferior
+                const badge = document.getElementById('badge-carrinho');
+                badge.textContent = totalItens;
+                badge.style.display = totalItens > 0 ? 'flex' : 'none';
+
+                // Barra flutuante que leva para carrinho.html
+                const barra = document.getElementById('barra-resumo-carrinho');
+                const fab = document.getElementById('btn-hortibot');
+
+                document.getElementById('resumo-qtd').textContent = `${totalItens} ${totalItens === 1 ? 'item' : 'itens'}`;
+                document.getElementById('resumo-total').textContent = formatarMoeda(subtotal);
+                barra.classList.toggle('visivel', totalItens > 0);
+                fab.classList.toggle('com-barra', totalItens > 0);
+
+                // Barra de progresso Frete Grátis
+                const falta = Math.max(0, META_FRETE_GRATIS - subtotal);
+                const pct = Math.min(100, Math.round((subtotal / META_FRETE_GRATIS) * 100));
+                document.getElementById('frete-barra').style.width = `${pct}%`;
+                document.getElementById('frete-porcentagem').textContent = `${pct}%`;
+
+                document.getElementById('frete-mensagem').innerHTML = falta === 0
+                    ? `<i class="fa-solid fa-circle-check"></i> Parabéns! Você ganhou <strong>Frete Grátis!</strong> 🎉`
+                    : `<i class="fa-solid fa-truck-fast"></i> Faltam <strong>${formatarMoeda(falta)}</strong> para <strong>Frete Grátis!</strong>`;
+            }
+
+            // ==================== FAVORITOS ====================
+            function alternarFavorito(produtoId) {
+                const prod = PRODUTOS.find((p) => p.id === produtoId);
+                if (!prod) return;
+
+                const favoritos = lerStorage('favoritos');
+                const index = favoritos.findIndex(
+                    (item) =>
+                        (item.id && item.id === prod.id) ||
+                        item.nome.trim().toLowerCase() === prod.nome.trim().toLowerCase()
+                );
+
+                if (index > -1) {
+                    favoritos.splice(index, 1);
+                    mostrarToast(`${prod.nome} removido dos favoritos.`);
+                } else {
+                    favoritos.push({
+                        id: prod.id,
+                        nome: prod.nome,
+                        preco: prod.preco,
+                        imagem: prod.imagem
+                    });
+                    mostrarToast(`${prod.nome} salvo nos favoritos!`);
+                }
+
+                salvarStorage('favoritos', favoritos);
+                renderizarProdutos();
+            }
+
+            // ==================== RENDERIZAÇÃO ====================
+            function renderizarMaisPedidos() {
+                const populares = ['banana-prata', 'abacate-selecionado', 'tomates-selecionadas', 'ovos-caipiras', 'agua-de-coco']
+                    .map((id) => PRODUTOS.find((p) => p.id === id))
+                    .filter(Boolean);
+
+                document.getElementById('lista-mais-pedidos').innerHTML = populares
+                    .map((p) => `
+                        <div class="card-mini" data-quickview="${p.id}">
+                            <img src="${p.imagem}" alt="${p.nome}">
+                            <div class="card-mini-info">
+                                <strong>${p.nome}</strong>
+                                <span>${formatarMoeda(p.preco)}</span>
+                            </div>
+                            <button type="button" class="btn-mini-add" data-action="adicionar" data-id="${p.id}" aria-label="Adicionar ${p.nome}">+</button>
+                        </div>
+                    `)
+                    .join('');
+            }
+
+            function renderizarProdutos() {
+                const container = document.getElementById('lista-produtos');
+                const termo = normalizarTexto(estado.termoBusca.trim());
+                const favoritosSet = new Set(lerStorage('favoritos').map((f) => f.nome.trim().toLowerCase()));
+                const qtdMap = Object.fromEntries(
+                    lerStorage('carrinho').map((item) => [item.nome.trim().toLowerCase(), item.quantidade])
+                );
+
+                const filtrados = PRODUTOS.filter((prod) => {
+                    const bateBusca =
+                        !termo ||
+                        normalizarTexto(prod.nome).includes(termo) ||
+                        normalizarTexto(prod.tipo).includes(termo);
+                    const bateCategoria = !estado.categoriaAtiva || prod.categoria === estado.categoriaAtiva;
+
+                    let bateRapido = true;
+                    if (estado.filtroRapido === 'ofertas') bateRapido = prod.etiqueta === '-10%' || prod.etiqueta === 'Oferta';
+                    else if (estado.filtroRapido === 'favoritos') bateRapido = favoritosSet.has(prod.nome.toLowerCase());
+                    else if (estado.filtroRapido === 'novos') bateRapido = prod.etiqueta === 'Novo';
+
+                    return bateBusca && bateCategoria && bateRapido;
+                });
+
+                if (estado.ordenacao === 'menor-preco') filtrados.sort((a, b) => a.preco - b.preco);
+                else if (estado.ordenacao === 'maior-preco') filtrados.sort((a, b) => b.preco - a.preco);
+                else if (estado.ordenacao === 'az') filtrados.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+
+                document.getElementById('contador-resultados').textContent =
+                    `${filtrados.length} ${filtrados.length === 1 ? 'produto' : 'produtos'}`;
+
+                if (filtrados.length === 0) {
+                    container.innerHTML = `
+                        <div class="estado-vazio">
+                            Nenhum produto encontrado com esses filtros.
+                            <br><button type="button" data-action="limpar-filtros">Mostrar todos</button>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = filtrados
+                    .map((prod, idx) => {
+                        const isFav = favoritosSet.has(prod.nome.toLowerCase());
+                        const qtd = qtdMap[prod.nome.toLowerCase()] || 0;
+                        const lazy = idx > 5 ? 'loading="lazy"' : '';
+                        const classeEtiqueta = prod.etiqueta === 'Oferta' ? 'etiqueta oferta' : 'etiqueta';
+
+                        const controle = qtd > 0
+                            ? `<div class="controle-qtd">
+                                    <button type="button" data-action="diminuir" data-id="${prod.id}"><i class="fa-solid fa-minus"></i></button>
+                                    <span>${qtd}</span>
+                                    <button type="button" data-action="adicionar" data-id="${prod.id}"><i class="fa-solid fa-plus"></i></button>
+                               </div>`
+                            : `<button type="button" class="adicionar" data-action="adicionar" data-id="${prod.id}">
+                                    <i class="fa-solid fa-plus"></i> Adicionar
+                               </button>`;
+
+                        return `
+                            <article class="produto" data-quickview="${prod.id}">
+                                <div class="produto-imagem">
+                                    ${prod.etiqueta ? `<span class="${classeEtiqueta}">${prod.etiqueta}</span>` : ''}
+                                    <button type="button" class="favorito" data-action="favoritar" data-id="${prod.id}">
+                                        <i class="${isFav ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+                                    </button>
+                                    <img src="${prod.imagem}" alt="${prod.nome}" ${lazy}>
+                                </div>
+                                <div class="produto-info">
+                                    <span class="tipo">${prod.tipo}</span>
+                                    <h3>${prod.nome}</h3>
+                                    <div class="preco">
+                                        <strong>${formatarMoeda(prod.preco)}</strong>
+                                        <small>/ ${prod.unidade}</small>
+                                    </div>
+                                    ${controle}
+                                </div>
+                            </article>
+                        `;
+                    })
+                    .join('');
+            }
+
+            // ==================== QUICK VIEW ====================
+            function abrirQuickView(produtoId) {
+                const prod = PRODUTOS.find((p) => p.id === produtoId);
+                if (!prod) return;
+
+                estado.maturacaoSelecionada = 'Maduro (comer hoje)';
+                document.getElementById('qv-img').src = prod.imagem;
+                document.getElementById('qv-tipo').textContent = prod.tipo;
+                document.getElementById('qv-titulo').textContent = prod.nome;
+                document.getElementById('qv-preco').textContent = formatarMoeda(prod.preco);
+                document.getElementById('qv-unidade').textContent = `por ${prod.unidade}`;
+                document.getElementById('qv-link-detalhes').href = `detalhe-produto.html?produto=${prod.id}`;
+                document.getElementById('qv-btn-adicionar').dataset.id = prod.id;
+
+                const boxMat = document.getElementById('qv-maturacao-box');
+                boxMat.style.display = prod.maturavel ? 'block' : 'none';
+                document.querySelectorAll('.btn-maturacao').forEach((b, i) => b.classList.toggle('ativo', i === 0));
+
+                document.getElementById('modal-produto').classList.add('aberto');
+            }
+
+            // ==================== TOAST ====================
+            let toastTimer = null;
+            function mostrarToast(mensagem) {
+                document.getElementById('toast-feedback')?.remove();
+                clearTimeout(toastTimer);
+
+                const toast = document.createElement('div');
+                toast.id = 'toast-feedback';
+                toast.className = 'toast-feedback';
+                toast.innerHTML = `<i class="fa-solid fa-check-circle" style="color: #4caf50;"></i><span>${mensagem}</span>`;
+                document.body.appendChild(toast);
+
+                requestAnimationFrame(() => toast.classList.add('visivel'));
+                toastTimer = setTimeout(() => {
+                    toast.classList.remove('visivel');
+                    setTimeout(() => toast.remove(), 250);
+                }, 2000);
+            }
+
+            // ==================== HORTIBOT ====================
+            function alternarHortibot() {
+                const modal = document.getElementById('hortibot-modal');
+                const aberto = modal.classList.toggle('aberto');
+                if (aberto) document.getElementById('hortibot-input').focus();
+            }
+
+            function processarMensagemHortibot(textoBruto) {
+                const texto = textoBruto.trim();
+                if (!texto) return;
+
+                const mensagens = document.getElementById('hortibot-mensagens');
+                const msgUser = document.createElement('div');
+                msgUser.className = 'msg-user';
+                msgUser.textContent = texto;
+                mensagens.appendChild(msgUser);
+
+                document.getElementById('hortibot-input').value = '';
+                mensagens.scrollTop = mensagens.scrollHeight;
+
+                setTimeout(() => {
+                    const msgBot = document.createElement('div');
+                    msgBot.className = 'msg-bot';
+                    const txtNorm = normalizarTexto(texto);
+
+                    const matchValor = txtNorm.match(/(\d+)/);
+                    if ((txtNorm.includes('feira') || txtNorm.includes('orcamento')) && matchValor) {
+                        const orcamento = Math.max(15, Number(matchValor[1]));
+                        let acumulado = 0;
+                        const selecionados = [];
+
+                        for (const item of PRODUTOS) {
+                            if (acumulado + item.preco <= orcamento && selecionados.length < 8) {
+                                selecionados.push(item);
+                                acumulado += item.preco;
+                            }
+                        }
+
+                        msgBot.innerHTML = `
+                            🧺 <strong>Feira de ${formatarMoeda(orcamento)} montada!</strong><br>
+                            ${selecionados.map((s) => `• ${s.nome} (${formatarMoeda(s.preco)})`).join('<br>')}
+                            <br><strong>Total: ${formatarMoeda(acumulado)}</strong>
+                            <button type="button" class="bot-card-btn" data-bot-cesta="${selecionados.map((s) => s.id).join(',')}">
+                                Enviar Feira para o Carrinho
+                            </button>
+                        `;
+                    } else if (txtNorm.includes('receita')) {
+                        msgBot.innerHTML = `
+                            🥗 <strong>Salada Detox Refrescante:</strong><br>
+                            Abacate, Tomates e Coentro fresco.
+                            <button type="button" class="bot-card-btn" data-bot-cesta="abacate-selecionado,tomates-selecionadas,coentro">
+                                Adicionar Ingredientes
+                            </button>
+                        `;
+                    } else if (txtNorm.includes('imunidade')) {
+                        msgBot.innerHTML = `
+                            🛡️ <strong>Kit Imunidade:</strong><br>
+                            Água de Coco, Acerola e Banana Prata.
+                            <button type="button" class="bot-card-btn" data-bot-cesta="agua-de-coco,acerola,banana-prata">
+                                Adicionar Kit Imunidade
+                            </button>
+                        `;
+                    } else if (txtNorm.includes('promocao') || txtNorm.includes('oferta')) {
+                        const ofertas = PRODUTOS.filter((p) => p.etiqueta === '-10%' || p.etiqueta === 'Oferta').slice(0, 4);
+                        msgBot.innerHTML = `🏷️ <strong>Ofertas de hoje:</strong><br>${ofertas.map((o) => `• ${o.nome}: ${formatarMoeda(o.preco)}`).join('<br>')}`;
+                    } else {
+                        const prod = PRODUTOS.find((p) => txtNorm.includes(normalizarTexto(p.nome)));
+                        msgBot.innerHTML = prod
+                            ? `Encontrei <strong>${prod.nome}</strong> por <strong>${formatarMoeda(prod.preco)}</strong>!<button type="button" class="bot-card-btn" data-bot-cesta="${prod.id}">Adicionar ao Carrinho</button>`
+                            : `Posso montar uma feira com seu orçamento! Experimente digitar: <strong>"Feira de R$ 50"</strong> 🥕`;
+                    }
+
+                    mensagens.appendChild(msgBot);
+                    mensagens.scrollTop = mensagens.scrollHeight;
+                }, 320);
+            }
+
+            // ==================== INICIALIZAÇÃO ====================
+            document.addEventListener('DOMContentLoaded', () => {
+                const hora = new Date().getHours();
+                const saudacao = hora < 12 ? 'Bom dia' : hora < 18 ? 'Boa tarde' : 'Boa noite';
+                document.getElementById('saudacao-dia').textContent = `${saudacao}, Júlia 👋`;
+
+                const endSalvo = localStorage.getItem('endereco_entrega');
+                if (endSalvo) document.getElementById('texto-endereco-atual').textContent = endSalvo;
+
+                renderizarMaisPedidos();
+                renderizarProdutos();
+                atualizarResumoCarrinho();
+
+                // Atualiza automaticamente caso o usuário volte de carrinho.html
+                window.addEventListener('pageshow', () => {
+                    atualizarResumoCarrinho();
+                    renderizarProdutos();
+                });
+
+                // Copiar cupom
+                document.getElementById('btn-copiar-cupom').addEventListener('click', () => {
+                    navigator.clipboard?.writeText('FRESCO15');
+                    localStorage.setItem('cupom_ativo', 'FRESCO15');
+                    mostrarToast('Cupom FRESCO15 copiado!');
+                });
+
+                // Busca e ordenação
+                document.getElementById('input-busca').addEventListener('input', (e) => {
+                    estado.termoBusca = e.target.value;
+                    renderizarProdutos();
+                });
+
+                document.getElementById('select-ordenar').addEventListener('change', (e) => {
+                    estado.ordenacao = e.target.value;
+                    renderizarProdutos();
+                });
+
+                const resetar = (e) => {
+                    e?.preventDefault();
+                    estado.categoriaAtiva = null;
+                    estado.filtroRapido = 'todos';
+                    estado.termoBusca = '';
+                    document.getElementById('input-busca').value = '';
+                    document.getElementById('titulo-destaque').textContent = 'Em destaque';
+                    document.querySelectorAll('.categoria').forEach((el) => el.classList.remove('selecionada'));
+                    document.querySelectorAll('.pill-filtro').forEach((el) =>
+                        el.classList.toggle('ativo', el.dataset.filtro === 'todos')
+                    );
+                    renderizarProdutos();
+                };
+
+                document.getElementById('btn-limpar-filtros').addEventListener('click', resetar);
+                document.getElementById('link-ver-todos').addEventListener('click', resetar);
+
+                document.getElementById('btn-banner').addEventListener('click', () => {
+                    estado.filtroRapido = 'ofertas';
+                    document.querySelectorAll('.pill-filtro').forEach((el) =>
+                        el.classList.toggle('ativo', el.dataset.filtro === 'ofertas')
+                    );
+                    renderizarProdutos();
+                    document.getElementById('secao-produtos').scrollIntoView({ behavior: 'smooth' });
+                });
+
+                // Filtros rápidos
+                document.getElementById('filtros-rapidos').addEventListener('click', (e) => {
+                    const pill = e.target.closest('.pill-filtro');
+                    if (!pill) return;
+                    estado.filtroRapido = pill.dataset.filtro;
+                    document.querySelectorAll('.pill-filtro').forEach((el) => el.classList.remove('ativo'));
+                    pill.classList.add('ativo');
+                    renderizarProdutos();
+                });
+
+                // Categorias
+                document.getElementById('lista-categorias').addEventListener('click', (e) => {
+                    const btn = e.target.closest('.categoria');
+                    if (!btn) return;
+                    const cat = btn.dataset.categoria;
+                    document.querySelectorAll('.categoria').forEach((el) => el.classList.remove('selecionada'));
+
+                    if (estado.categoriaAtiva === cat) {
+                        estado.categoriaAtiva = null;
+                        document.getElementById('titulo-destaque').textContent = 'Em destaque';
+                    } else {
+                        estado.categoriaAtiva = cat;
+                        btn.classList.add('selecionada');
+                        document.getElementById('titulo-destaque').textContent = `Categoria: ${btn.querySelector('span').textContent}`;
+                    }
+                    renderizarProdutos();
+                });
+
+                // Delegação vitrine e mais pedidos
+                ['lista-produtos', 'lista-mais-pedidos'].forEach((idLista) => {
+                    document.getElementById(idLista).addEventListener('click', (e) => {
+                        const btn = e.target.closest('button[data-action]');
+                        if (btn) {
+                            e.stopPropagation();
+                            const { action, id } = btn.dataset;
+                            if (action === 'limpar-filtros') resetar();
+                            else if (action === 'adicionar') alterarQuantidadeCarrinho(id, 1);
+                            else if (action === 'diminuir') alterarQuantidadeCarrinho(id, -1);
+                            else if (action === 'favoritar') alternarFavorito(id);
+                            return;
+                        }
+                        const card = e.target.closest('[data-quickview]');
+                        if (card) abrirQuickView(card.dataset.quickview);
+                    });
+                });
+
+                // Quick View e Maturação
+                const modalProduto = document.getElementById('modal-produto');
+                modalProduto.addEventListener('click', (e) => {
+                    if (e.target === modalProduto) modalProduto.classList.remove('aberto');
+                    const btnMat = e.target.closest('.btn-maturacao');
+                    if (btnMat) {
+                        estado.maturacaoSelecionada = btnMat.dataset.maturacao;
+                        document.querySelectorAll('.btn-maturacao').forEach((b) => b.classList.remove('ativo'));
+                        btnMat.classList.add('ativo');
+                    }
+                });
+
+                document.getElementById('qv-btn-adicionar').addEventListener('click', (e) => {
+                    const id = e.currentTarget.dataset.id;
+                    const prod = PRODUTOS.find((p) => p.id === id);
+                    alterarQuantidadeCarrinho(id, 1, prod?.maturavel ? estado.maturacaoSelecionada : null);
+                    modalProduto.classList.remove('aberto');
+                });
+
+                // Modal Endereço
+                const modalEndereco = document.getElementById('modal-endereco');
+                document.getElementById('btn-endereco').addEventListener('click', () => modalEndereco.classList.add('aberto'));
+                modalEndereco.addEventListener('click', (e) => {
+                    if (e.target === modalEndereco) return modalEndereco.classList.remove('aberto');
+                    const op = e.target.closest('.opcao-endereco');
+                    if (op) {
+                        document.querySelectorAll('.opcao-endereco').forEach((el) => el.classList.remove('ativo'));
+                        op.classList.add('ativo');
+                        document.getElementById('texto-endereco-atual').textContent = op.dataset.endereco;
+                        localStorage.setItem('endereco_entrega', op.dataset.endereco);
+                        modalEndereco.classList.remove('aberto');
+                        mostrarToast('Endereço atualizado!');
+                    }
+                });
+
+                // HortiBot
+                document.getElementById('btn-hortibot').addEventListener('click', alternarHortibot);
+                document.getElementById('btn-fechar-hortibot').addEventListener('click', alternarHortibot);
+                document.getElementById('hortibot-chips').addEventListener('click', (e) => {
+                    const chip = e.target.closest('.chip');
+                    if (chip) processarMensagemHortibot(chip.dataset.sugestao);
+                });
+                document.getElementById('form-hortibot').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    processarMensagemHortibot(document.getElementById('hortibot-input').value);
+                });
+                document.getElementById('hortibot-mensagens').addEventListener('click', (e) => {
+                    const btn = e.target.closest('[data-bot-cesta]');
+                    if (btn) {
+                        btn.dataset.botCesta.split(',').forEach((id) => alterarQuantidadeCarrinho(id, 1));
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+
+</html>

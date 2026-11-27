@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monte sua Sacola de Doces - Hortifruti</title>
+
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- Link para o CSS global -->
+    <link rel="stylesheet" href="../Css/style.css">
+
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-dark: #1b5e20;
+            --primary-light: #e8f5e9;
+            --accent: #e91e63;
+            --accent-dark: #c2185b;
+            --danger: #e53935;
+            --bg: #f8f9fa;
+            --text: #2b2b2b;
+            --sub: #777;
+            --border: #eeeeee;
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg);
+            font-family: system-ui, -apple-system, sans-serif;
+            color: var(--text);
+        }
+
+        .app {
+            max-width: 480px;
+            min-height: 100vh;
+            margin: auto;
+            background: white;
+            padding-bottom: 180px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* CABEÇALHO FIXO */
+        header.cabecalho-fixo {
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 20px;
+            height: 70px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+
+        .cabecalho-fixo button.voltar-btn,
+        .cabecalho-fixo a.voltar-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background-color: #f5f5f5;
+            color: var(--text);
+            border: none;
+            text-decoration: none;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .cabecalho-fixo button.voltar-btn:hover,
+        .cabecalho-fixo a.voltar-btn:hover {
+            background-color: #e0e0e0;
+        }
+
+        .cabecalho-fixo h1 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        /* CONTEÚDO PRINCIPAL */
+        .conteudo-principal {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* SEÇÃO DE OPÇÕES */
+        .secao-opcoes {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        .secao-topo-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .secao-titulo {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contador-itens-badge {
+            background: #fff3e0;
+            color: #f57c00;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 12px;
+        }
+
+        .sub-orientacao {
+            font-size: 0.78rem;
+            color: var(--sub);
+            margin-top: -4px;
+        }
+
+        .checkbox-grupo {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            cursor: pointer;
+            user-select: none;
+            padding: 10px;
+            background: #fafafa;
+            border-radius: 10px;
+            border: 1px solid #eee;
+            transition: all 0.2s;
+        }
+
+        .checkbox-item:hover {
+            background: #f1f3f5;
+        }
+
+        .checkbox-item .info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checkbox-item .preco-extra {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #c2185b;
+            background: #fce4ec;
+            padding: 2px 6px;
+            border-radius: 6px;
+        }
+
+        .checkbox-item input[type="radio"],
+        .checkbox-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            cursor: pointer;
+            flex-shrink: 0;
+            border-radius: 4px;
+        }
+
+        /* ESTILO DOS CARDS DE REFERÊNCIA */
+        .card-produto-referencia {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #ffffff;
+            border: 1px solid #eaeaea;
+            border-radius: 16px;
+            padding: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .card-produto-referencia:hover {
+            border-color: #f8bbd0;
+            box-shadow: 0 6px 16px rgba(233, 30, 99, 0.08);
+        }
+
+        .card-produto-esq {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex: 1;
+        }
+
+        .card-img-container {
+            width: 105px;
+            height: 105px;
+            border-radius: 14px;
+            overflow: hidden;
+            position: relative;
+            flex-shrink: 0;
+            border: 1px solid #eee;
+        }
+
+        .card-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .toque-na-foto-badge {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.75);
+            color: white;
+            font-size: 0.55rem;
+            text-align: center;
+            padding: 3px 0;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        .card-info-centro {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 3px;
+            flex: 1;
+        }
+
+        .card-titulo {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.2;
+        }
+
+        .card-sub {
+            font-size: 0.72rem;
+            color: var(--sub);
+            line-height: 1.2;
+        }
+
+        .card-preco {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #c2185b;
+            margin-top: 6px;
+        }
+
+        .btn-mais-redondo {
+            width: 64px;
+            height: 36px;
+            border-radius: 20px;
+            background-color: #fce4ec;
+            border: none;
+            color: #e91e63;
+            font-size: 1.1rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex-shrink: 0;
+            box-shadow: 0 2px 5px rgba(233, 30, 99, 0.15);
+        }
+
+        .card-produto-referencia:hover .btn-mais-redondo,
+        .card-produto-referencia.selecionado .btn-mais-redondo {
+            background-color: #e91e63;
+            color: white;
+        }
+
+        .card-produto-referencia input[type="checkbox"] {
+            display: none;
+        }
+
+        /* MODAL / POPUP DE DETALHES DA FOTO */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 4000;
+            padding: 20px;
+            animation: fadeIn 0.2s ease-in-out;
+        }
+
+        .modal-conteudo {
+            background: white;
+            width: 100%;
+            max-width: 360px;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .modal-img-topo {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+        }
+
+        .modal-corpo {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .modal-titulo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .modal-descricao {
+            font-size: 0.85rem;
+            color: var(--sub);
+            line-height: 1.4;
+        }
+
+        .modal-preco {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #c2185b;
+            margin-top: 4px;
+        }
+
+        .modal-btn-fechar {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+
+        .modal-btn-fechar:hover {
+            background: var(--accent-dark);
+        }
+
+        /* BOTÃO MIMOS EXTRAS INTERATIVO */
+        .btn-mimos-toggle {
+            width: 100%;
+            background: linear-gradient(135deg, #ff80ab, #f50057);
+            color: white;
+            border: none;
+            padding: 14px 18px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(245, 0, 87, 0.25);
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .btn-mimos-toggle:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, #f50057, #c51162);
+        }
+
+        /* PAINEL OCULTO DE MIMOS */
+        .painel-mimos-oculto {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        /* GALERIA VISUAL DINÂMICA DE EMBALAGENS */
+        .secao-fotos-galeria {
+            background: linear-gradient(135deg, #ad1457, #e91e63);
+            border-radius: var(--radius);
+            padding: 16px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.25);
+        }
+
+        .galeria-cards-scroll {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scrollbar-width: none;
+        }
+
+        .galeria-cards-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .foto-opcao-card {
+            width: 95px;
+            height: 95px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid rgba(255,255,255,0.4);
+            cursor: pointer;
+            flex-shrink: 0;
+            position: relative;
+            background: white;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .foto-opcao-card.selecionado {
+            border-color: #ffd54f;
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .foto-opcao-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .foto-legenda {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.75);
+            color: white;
+            font-size: 0.58rem;
+            text-align: center;
+            padding: 3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* CAMPO DE OBSERVAÇÃO & TEXTAREA */
+        .campo-obs {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            background: white;
+            padding: 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        .campo-obs label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--sub);
+        }
+
+        .campo-obs textarea,
+        .campo-obs input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .campo-obs textarea {
+            height: 80px;
+            resize: none;
+        }
+
+        .campo-obs textarea:focus,
+        .campo-obs input[type="text"]:focus {
+            border-color: var(--primary);
+        }
+
+        /* BARRA INFERIOR DE AÇÃO */
+        .barra-inferior-acao {
+            position: fixed;
+            bottom: 65px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            background: white;
+            border-top: 1px solid var(--border);
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 1400;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.08);
+        }
+
+        .preco-total-sacola {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .preco-total-sacola span.rotulo {
+            font-size: 0.75rem;
+            color: var(--sub);
+        }
+
+        .preco-total-sacola span.valor {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #c2185b;
+        }
+
+        .btn-adicionar-sacola {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .btn-adicionar-sacola:hover {
+            background-color: var(--accent-dark);
+            transform: translateY(-2px);
+        }
+
+        /* TOAST DE FEEDBACK */
+        .toast {
+            position: fixed;
+            bottom: 140px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #2b2b2b;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 3000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .toast.ativo {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* MENU INFERIOR */
+        .menu {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            background: white;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            z-index: 1500;
+        }
+
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: var(--sub);
+            text-decoration: none;
+            font-size: 0.75rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: color 0.2s;
+            position: relative;
+        }
+
+        .menu-item i {
+            font-size: 1.2rem;
+        }
+
+        .menu-item:hover, .menu-item.ativo {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .badge-carrinho {
+            position: absolute;
+            top: -2px;
+            right: 12px;
+            background: var(--danger);
+            color: white;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 1px 5px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .tela-passo {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="app">
+
+        <!-- CABEÇALHO FIXO -->
+        <header class="cabecalho-fixo">
+            <button class="voltar-btn" id="btn-voltar-topo" onclick="voltarTelaPasso1()" aria-label="Voltar">
+                <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+            </button>
+            <h1 id="titulo-cabecalho">1/2 - Monte seus Doces</h1>
+            <div style="width: 38px;" aria-hidden="true"></div>
+        </header>
+
+        <!-- TELA 1 -->
+        <div class="conteudo-principal tela-passo" id="tela-passo-1">
+
+            <!-- 1. TAMANHO DA SACOLA -->
+            <div class="secao-opcoes">
+                <span class="secao-titulo"><i class="fa-solid fa-box-open"></i> 1. Tamanho da Sacola</span>
+                <div class="checkbox-grupo">
+                    <label class="checkbox-item">
+                        <div class="info-item">
+                            <input type="radio" name="tamanho" value="Pequena" data-preco="35.00" data-limite="6" checked onchange="calcularPrecoTotal()">
+                            <div>
+                                <strong>Sacola Pequena</strong><br>
+                                <span style="font-size: 0.75rem; color: var(--sub);">Até 6 doces escolhidos</span>
+                            </div>
+                        </div>
+                        <span class="preco-extra">R$ 35,00</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <div class="info-item">
+                            <input type="radio" name="tamanho" value="Média" data-preco="55.00" data-limite="10" onchange="calcularPrecoTotal()">
+                            <div>
+                                <strong>Sacola Média</strong><br>
+                                <span style="font-size: 0.75rem; color: var(--sub);">Até 10 doces escolhidos</span>
+                            </div>
+                        </div>
+                        <span class="preco-extra">R$ 55,00</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <div class="info-item">
+                            <input type="radio" name="tamanho" value="Grande" data-preco="85.00" data-limite="18" onchange="calcularPrecoTotal()">
+                            <div>
+                                <strong>Sacola Grande Família</strong><br>
+                                <span style="font-size: 0.75rem; color: var(--sub);">Até 18 doces escolhidos</span>
+                            </div>
+                        </div>
+                        <span class="preco-extra">R$ 85,00</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- 2. DOCES -->
+            <div class="secao-opcoes">
+                <div class="secao-topo-flex">
+                    <span class="secao-titulo"><i class="fa-solid fa-cookie-bite"></i> 2. Escolha os Tipos de Doces</span>
+                    <span class="contador-itens-badge" id="contador-badge">0 / 6 selecionados</span>
+                </div>
+                <span class="sub-orientacao">Marque os quadradinhos das guloseimas desejadas:</span>
+                <div class="checkbox-grupo">
+                    <label class="checkbox-item">
+                        <div class="info-item">
+                            <input type="checkbox" name="tipo_doce" value="Bolo no Pote Ninho com Morango" onchange="validarSelecaoDoces(this)">
+                            <span>Bolo no Pote Ninho com Morango</span>
+                        </div>
+                        <span class="preco-extra">Incluso</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <div class="info-item">
+                            <input type="checkbox" name="tipo_doce" value="Bolo no Pote Brigadeiro Cremoso" onchange="validarSelecaoDoces(this)">
+                            <span>Bolo no Pote Brigadeiro Cremoso</span>
+                        </div>
+                        <span class="preco-extra">Incluso</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <div class="info-item">
+                            <input type="checkbox" name="tipo_doce" value="Sobremesa / Bolo na Travessa de Morango" onchange="validarSelecaoDoces(this)">
+                            <span>Sobremesa na Travessa de Morango</span>
+                        </div>
+                        <span class="preco-extra">Incluso</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <div class="info-item">
+                            <input type="checkbox" name="tipo_doce" value="Vulconzinhos Gourmet de Nutella" onchange="validarSelecaoDoces(this)">
+                            <span>Vulconzinhos Gourmet de Nutella</span>
+                        </div>
+                        <span class="preco-extra">Incluso</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <div class="info-item">
+                            <input type="checkbox" name="tipo_doce" value="Vulconzinhos Leite Ninho com Oreo" onchange="validarSelecaoDoces(this)">
+                            <span>Vulconzinhos Leite Ninho com Oreo</span>
+                        </div>
+                        <span class="preco-extra">Incluso</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <div class="info-item">
+                            <input type="checkbox" name="tipo_doce" value="Bolo Pudim no Pote em Camadas" onchange="validarSelecaoDoces(this)">
+                            <span>Bolo Pudim no Pote em Camadas</span>
+                        </div>
+                        <span class="preco-extra">Incluso</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <div class="info-item">
+                            <input type="checkbox" name="tipo_doce" value="Bombom de Uva Cremoso no Ninho" onchange="validarSelecaoDoces(this)">
+                            <span>Bombom de Uva Cremoso no Ninho</span>
+                        </div>
+                        <span class="preco-extra">Incluso</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <div class="info-item">
+                            <input type="checkbox" name="tipo_doce" value="Copo Comestível de Maracujá" onchange="validarSelecaoDoces(this)">
+                            <span>Copo Comestível de Maracujá</span>
+                        </div>
+                        <span class="preco-extra">Incluso</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <div class="info-item">
+                            <input type="checkbox" name="tipo_doce" value="Palha Italiana Gourmet" onchange="validarSelecaoDoces(this)">
+                            <span>Palha Italiana Gourmet de Doce de Leite</span>
+                        </div>
+                        <span class="preco-extra">Incluso</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <div class="info-item">
+                            <input type="checkbox" name="tipo_doce" value="Brownie Recheado com Ninho" onchange="validarSelecaoDoces(this)">
+                            <span>Brownie Recheado com Ninho</span>
+                        </div>
+                        <span class="preco-extra">Incluso</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- BOTÃO PARA REVELAR OS MIMOS EXTRAS -->
+            <button type="button" class="btn-mimos-toggle" onclick="alternarMimosExtras()">
+                <span><i class="fa-solid fa-wand-magic-sparkles"></i> Escolher Mimos Extras na Sacola</span>
+                <i class="fa-solid fa-chevron-down" id="icone-mimos-arrow"></i>
+            </button>
+
+            <!-- PAINEL DE MIMOS EXTRAS (EXIBIDO AO CLICAR NO BOTÃO) -->
+            <div class="painel-mimos-oculto" id="painel-mimos-extras">
+
+                <!-- 3. FRUTAS FRESCAS EXTRAS -->
+                <div class="secao-opcoes">
+                    <span class="secao-titulo"><i class="fa-solid fa-apple-whole"></i> 3. Frutas Frescas Extras</span>
+                    <div class="checkbox-grupo">
+                        <label class="checkbox-item">
+                            <div class="info-item">
+                                <input type="checkbox" name="adicional_extra" value="Morangos Frescos in natura" data-preco="4.00" onchange="calcularPrecoTotal()">
+                                <span>🍓 Morangos Frescos in natura</span>
+                            </div>
+                            <span class="preco-extra">+ R$ 4,00</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <div class="info-item">
+                                <input type="checkbox" name="adicional_extra" value="Uvas Verdes sem Semente" data-preco="3.50" onchange="calcularPrecoTotal()">
+                                <span>🍇 Uvas Verdes sem Semente Selecionadas</span>
+                            </div>
+                            <span class="preco-extra">+ R$ 3,50</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <div class="info-item">
+                                <input type="checkbox" name="adicional_extra" value="Manga Fresca em Cubos" data-preco="3.00" onchange="calcularPrecoTotal()">
+                                <span>🥭 Manga Fresca em Cubos</span>
+                            </div>
+                            <span class="preco-extra">+ R$ 3,00</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <div class="info-item">
+                                <input type="checkbox" name="adicional_extra" value="Kiwi Fresco Fatiado" data-preco="4.50" onchange="calcularPrecoTotal()">
+                                <span>🥝 Kiwi Fresco Fatiado</span>
+                            </div>
+                            <span class="preco-extra">+ R$ 4,50</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 4. RECHEIOS CREMOSOS EXTRAS -->
+                <div class="secao-opcoes">
+                    <span class="secao-titulo"><i class="fa-solid fa-fill-drip"></i> 4. Recheios Cremosos Extras</span>
+                    <div class="checkbox-grupo">
+                        <label class="checkbox-item">
+                            <div class="info-item">
+                                <input type="checkbox" name="adicional_extra" value="Creme Leite Ninho Integral" data-preco="5.00" onchange="calcularPrecoTotal()">
+                                <span>🥛 Creme Leite Ninho Integral</span>
+                            </div>
+                            <span class="preco-extra">+ R$ 5,00</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <div class="info-item">
+                                <input type="checkbox" name="adicional_extra" value="Nutella Original de Avelã" data-preco="7.00" onchange="calcularPrecoTotal()">
+                                <span>🍫 Nutella Original de Avelã</span>
+                            </div>
+                            <span class="preco-extra">+ R$ 7,00</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <div class="info-item">
+                                <input type="checkbox" name="adicional_extra" value="Doce de Leite Artesanal de Panela" data-preco="4.00" onchange="calcularPrecoTotal()">
+                                <span>🍯 Doce de Leite Artesanal de Panela</span>
+                            </div>
+                            <span class="preco-extra">+ R$ 4,00</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <div class="info-item">
+                                <input type="checkbox" name="adicional_extra" value="Brigadeiro Gourmet 50% Cacau" data-preco="4.50" onchange="calcularPrecoTotal()">
+                                <span>🍮 Brigadeiro Gourmet 50% Cacau</span>
+                            </div>
+                            <span class="preco-extra">+ R$ 4,50</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 5. CALDAS ESPECIAIS -->
+                <div class="secao-opcoes">
+                    <span class="secao-titulo"><i class="fa-solid fa-wine-glass-stripe"></i> 5. Caldas Especiais</span>
+                    <div class="checkbox-grupo">
+                        <label class="checkbox-item">
+                            <div class="info-item">
+                                <input type="checkbox" name="adicional_extra" value="Calda de Chocolate Meio Amargo" data-preco="3.00" onchange="calcularPrecoTotal()">
+                                <span>🍫 Calda de Chocolate Meio Amargo</span>
+                            </div>
+                            <span class="preco-extra">+ R$ 3,00</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <div class="info-item">
+                                <input type="checkbox" name="adicional_extra" value="Calda de Frutas Vermelhas Caseira" data-preco="4.00" onchange="calcularPrecoTotal()">
+                                <span>🍒 Calda de Frutas Vermelhas Caseira</span>
+                            </div>
+                            <span class="preco-extra">+ R$ 4,00</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <div class="info-item">
+                                <input type="checkbox" name="adicional_extra" value="Calda de Caramelo Salgado" data-preco="3.50" onchange="calcularPrecoTotal()">
+                                <span>🍮 Calda de Caramelo Salgado</span>
+                            </div>
+                            <span class="preco-extra">+ R$ 3,50</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 6. CONFETES E TOPPINGS -->
+                <div class="secao-opcoes">
+                    <span class="secao-titulo"><i class="fa-solid fa-cubes"></i> 6. Confetes e Toppings</span>
+                    <div class="checkbox-grupo">
+                        <label class="checkbox-item">
+                            <div class="info-item">
+                                <input type="checkbox" name="adicional_extra" value="Confetes de Chocolate Coloridos M&M's" data-preco="3.00" onchange="calcularPrecoTotal()">
+                                <span>🔴 Confetes de Chocolate Coloridos</span>
+                            </div>
+                            <span class="preco-extra">+ R$ 3,00</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <div class="info-item">
+                                <input type="checkbox" name="adicional_extra" value="Granulado Crocante Belga Callebaut" data-preco="3.50" onchange="calcularPrecoTotal()">
+                                <span>🍫 Granulado Crocante Belga Callebaut</span>
+                            </div>
+                            <span class="preco-extra">+ R$ 3,50</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <div class="info-item">
+                                <input type="checkbox" name="adicional_extra" value="Castanha de Caju Triturada" data-preco="3.00" onchange="calcularPrecoTotal()">
+                                <span>🥜 Castanha de Caju Triturada</span>
+                            </div>
+                            <span class="preco-extra">+ R$ 3,00</span>
+                        </label>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- OBSERVAÇÕES -->
+            <div class="campo-obs">
+                <label for="obs-doces">Instruções de preparo:</label>
+                <textarea id="obs-doces" placeholder="Ex: Caprichar nos morangos, pouca calda, etc."></textarea>
+            </div>
+
+        </div>
+
+        <!-- TELA 2 -->
+        <div class="conteudo-principal tela-passo" id="tela-passo-2" style="display: none;">
+
+            <!-- GALERIA DE EMBALAGENS COM FOTOS REAIS -->
+            <div class="secao-fotos-galeria">
+                <div class="galeria-topo">
+                    <h3><i class="fa-solid fa-gift"></i> Escolha a Embalagem de Presente</h3>
+                    <span style="font-size: 0.72rem; opacity: 0.9;" id="nome-foto-selecionada">Cesta Luxo com Laço</span>
+                </div>
+                <div class="galeria-cards-scroll">
+                    <div class="foto-opcao-card selecionado" onclick="mudarEmbalagem(this, '../assets/luxo.jpg', 'Cesta Luxo Decorada', 12.00)">
+                        <img src="../assets/luxo.jpg" alt="Cesta Luxo">
+                        <div class="foto-legenda">Cesta Luxo (+R$12)</div>
+                    </div>
+                    <div class="foto-opcao-card" onclick="mudarEmbalagem(this, '../assets/cesta 2.jpg', 'Cesta com Pelúcia e Chocolates', 15.00)">
+                        <img src="../assets/cesta 2.jpg" alt="Cesta Pelúcia">
+                        <div class="foto-legenda">Cesta Pelúcia (+R$15)</div>
+                    </div>
+                    <div class="foto-opcao-card" onclick="mudarEmbalagem(this, '../assets/embalagem 1.webp', 'Caixa Presente com Visor e Laço', 8.00)">
+                        <img src="../assets/embalagem 1.webp" alt="Caixa Visor">
+                        <div class="foto-legenda">Caixa Visor (+R$8)</div>
+                    </div>
+                </div>
+            </div>
+            <input type="hidden" id="imagem-escolhida-input" value="../assets/luxo.jpg">
+            <input type="hidden" id="preco-embalagem-extra" value="12.00">
+
+            <!-- MIMOS ESPECIAIS -->
+            <div class="secao-opcoes">
+                <span class="secao-titulo"><i class="fa-solid fa-wine-bottle"></i> Mimos Especiais para Presente</span>
+                <div class="checkbox-grupo">
+                    
+                    <!-- VINHO -->
+                    <label class="card-produto-referencia" onclick="toggleCardCheckbox(event, this)">
+                        <div class="card-produto-esq">
+                            <input type="checkbox" name="mimopresente" value="Vinho Tinto Fino Pérgola" data-preco="45.00" onchange="calcularPrecoTotal()">
+                            <div class="card-img-container" onclick="abrirModalDetalhes(event, '../assets/vinho.jpg', 'Vinho Tinto Fino Pérgola', 'Garrafa de Vinho Tinto Fino Pérgola 750ml, excelente escolha para harmonizar com doces e presentear em momentos especiais.', 'R$ 45,00')">
+                                <img src="../assets/vinho.jpg" alt="Vinho">
+                                <div class="toque-na-foto-badge">Toque na foto</div>
+                            </div>
+                            <div class="card-info-centro">
+                                <span class="card-titulo">Vinho Tinto Fino Pérgola</span>
+                                <span class="card-sub">Garrafa 750ml selecionada</span>
+                                <span class="card-preco">R$ 45,00</span>
+                            </div>
+                        </div>
+                        <div class="btn-mais-redondo"><i class="fa-solid fa-plus"></i></div>
+                    </label>
+
+                    <!-- FLOR 1 -->
+                    <label class="card-produto-referencia" onclick="toggleCardCheckbox(event, this)">
+                        <div class="card-produto-esq">
+                            <input type="checkbox" name="mimopresente" value="Arranjo de Flores em Caixa Luxo" data-preco="30.00" onchange="calcularPrecoTotal()">
+                            <div class="card-img-container" onclick="abrirModalDetalhes(event, '../assets/flor1.jpg', 'Arranjo de Flores em Caixa', 'Arranjo sofisticado com mix de flores frescas em caixa decorativa especial para presentes.', 'R$ 30,00')">
+                                <img src="../assets/flor1.jpg" alt="Flores Caixa">
+                                <div class="toque-na-foto-badge">Toque na foto</div>
+                            </div>
+                            <div class="card-info-centro">
+                                <span class="card-titulo">Arranjo de Flores em Caixa</span>
+                                <span class="card-sub">Mix floral em caixa decorativa</span>
+                                <span class="card-preco">R$ 30,00</span>
+                            </div>
+                        </div>
+                        <div class="btn-mais-redondo"><i class="fa-solid fa-plus"></i></div>
+                    </label>
+
+                    <!-- FLOR 2 -->
+                    <label class="card-produto-referencia" onclick="toggleCardCheckbox(event, this)">
+                        <div class="card-produto-esq">
+                            <input type="checkbox" name="mimopresente" value="Buquê de Flores Colorido em Vaso" data-preco="40.00" onchange="calcularPrecoTotal()">
+                            <div class="card-img-container" onclick="abrirModalDetalhes(event, '../assets/flor2.jpg', 'Buquê de Flores em Vaso', 'Buquê de flores coloridas e frescas acompanhado de um elegante vaso de vidro.', 'R$ 40,00')">
+                                <img src="../assets/flor2.jpg" alt="Buquê de Flores">
+                                <div class="toque-na-foto-badge">Toque na foto</div>
+                            </div>
+                            <div class="card-info-centro">
+                                <span class="card-titulo">Buquê de Flores em Vaso</span>
+                                <span class="card-sub">Buquê completo com vaso de vidro</span>
+                                <span class="card-preco">R$ 40,00</span>
+                            </div>
+                        </div>
+                        <div class="btn-mais-redondo"><i class="fa-solid fa-plus"></i></div>
+                    </label>
+
+                    <!-- PELÚCIA 1 -->
+                    <label class="card-produto-referencia" onclick="toggleCardCheckbox(event, this)">
+                        <div class="card-produto-esq">
+                            <input type="checkbox" name="mimopresente" value="Ursinho de Pelúcia Clássico com Laço" data-preco="35.00" onchange="calcularPrecoTotal()">
+                            <div class="card-img-container" onclick="abrirModalDetalhes(event, '../assets/urso 1.jpg', 'Ursinho de Pelúcia Clássico', 'Ursinho de pelúcia extremamente macio, antialérgico, decorado com charmoso laço xadrez.', 'R$ 35,00')">
+                                <img src="../assets/urso 1.jpg" alt="Ursinho Clássico">
+                                <div class="toque-na-foto-badge">Toque na foto</div>
+                            </div>
+                            <div class="card-info-centro">
+                                <span class="card-titulo">Ursinho de Pelúcia Clássico</span>
+                                <span class="card-sub">Pelúcia macia com laço xadrez</span>
+                                <span class="card-preco">R$ 35,00</span>
+                            </div>
+                        </div>
+                        <div class="btn-mais-redondo"><i class="fa-solid fa-plus"></i></div>
+                    </label>
+
+                    <!-- PELÚCIA 2 -->
+                    <label class="card-produto-referencia" onclick="toggleCardCheckbox(event, this)">
+                        <div class="card-produto-esq">
+                            <input type="checkbox" name="mimopresente" value="Ursinho de Pelúcia Fantasiado" data-preco="45.00" onchange="calcularPrecoTotal()">
+                            <div class="card-img-container" onclick="abrirModalDetalhes(event, '../assets/ueso2.jpg', 'Ursinho de Pelúcia Fantasiado', 'Pelúcia especial de personagem com capuz fofo, perfeita para surpreender e encantar.', 'R$ 45,00')">
+                                <img src="../assets/ueso2.jpg" alt="Ursinho Fantasiado">
+                                <div class="toque-na-foto-badge">Toque na foto</div>
+                            </div>
+                            <div class="card-info-centro">
+                                <span class="card-titulo">Ursinho de Pelúcia Fantasiado</span>
+                                <span class="card-sub">Pelúcia especial com capuz fofo</span>
+                                <span class="card-preco">R$ 45,00</span>
+                            </div>
+                        </div>
+                        <div class="btn-mais-redondo"><i class="fa-solid fa-plus"></i></div>
+                    </label>
+
+                    <!-- CARTÃO -->
+                    <label class="checkbox-item">
+                        <div class="info-item">
+                            <input type="checkbox" id="check-cartao" checked onchange="alternarCampoCartao(); calcularPrecoTotal();">
+                            <span>💌 Incluir Cartão Personalizado</span>
+                        </div>
+                        <span class="preco-extra">+ R$ 3,00</span>
+                    </label>
+
+                    <!-- SACOLA TÉRMICA -->
+                    <label class="checkbox-item">
+                        <div class="info-item">
+                            <input type="checkbox" id="check-sacola-termica" onchange="calcularPrecoTotal()">
+                            <span>❄️ Sacola Térmica Conservação</span>
+                        </div>
+                        <span class="preco-extra">+ R$ 6,00</span>
+                    </label>
+
+                    <!-- LAÇO LUXO -->
+                    <label class="checkbox-item">
+                        <div class="info-item">
+                            <input type="checkbox" id="check-laco-luxo" onchange="calcularPrecoTotal()">
+                            <span>🎀 Laço de Cetim Especial de Luxo</span>
+                        </div>
+                        <span class="preco-extra">+ R$ 4,00</span>
+                    </label>
+
+                </div>
+            </div>
+
+            <!-- CARTÃO DE MENSAGEM -->
+            <div class="campo-obs" id="bloco-mensagem-cartao">
+                <label for="de-para-cartao">De / Para:</label>
+                <input type="text" id="de-para-cartao" placeholder="Ex: De: Lucas | Para: Mariana">
+                
+                <label for="mensagem-cartao" style="margin-top: 8px;">Mensagem no cartão:</label>
+                <textarea id="mensagem-cartao" placeholder="Ex: Parabéns meu amor! Te amo muito! ❤️"></textarea>
+            </div>
+
+        </div>
+
+        <!-- MODAL DE DETALHES DO PRODUTO (AO TOCAR NA FOTO) -->
+        <div class="modal-overlay" id="modal-detalhes" onclick="fecharModalDetalhes(event)">
+            <div class="modal-conteudo" onclick="event.stopPropagation()">
+                <img id="modal-img" src="" alt="Foto Ampliada" class="modal-img-topo">
+                <div class="modal-corpo">
+                    <span class="modal-titulo" id="modal-titulo">Título</span>
+                    <span class="modal-descricao" id="modal-descricao">Descrição detalhada...</span>
+                    <span class="modal-preco" id="modal-preco">R$ 0,00</span>
+                    <button class="modal-btn-fechar" onclick="fecharModalDireto()">Entendi</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- BARRA INFERIOR -->
+        <div class="barra-inferior-acao">
+            <div class="preco-total-sacola">
+                <span class="rotulo">Total da Sacola:</span>
+                <span class="valor" id="valor-total">R$ 47,00</span>
+            </div>
+            <button class="btn-adicionar-sacola" id="btn-acao-principal" onclick="processarAvancoEFinalizacao()">
+                <i class="fa-solid fa-arrow-right"></i> Ir para Embalagem
+            </button>
+        </div>
+
+        <!-- TOAST -->
+        <div class="toast" id="toast-notificacao" role="alert" aria-live="polite">Notificação</div>
+
+        <!-- MENU INFERIOR -->
+        <nav class="menu" aria-label="Navegação principal">
+            <a href="inicial.html" class="menu-item" id="nav-inicio">
+                <i class="fa-solid fa-house" aria-hidden="true"></i>
+                <span>Início</span>
+            </a>
+            <a href="categorias.html" class="menu-item ativo" id="nav-categorias">
+                <i class="fa-solid fa-list" aria-hidden="true"></i>
+                <span>Categorias</span>
+            </a>
+            <a href="carrinho.html" class="menu-item" id="nav-carrinho">
+                <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+                <span>Carrinho</span>
+                <span class="badge-carrinho" id="badge-carrinho">0</span>
+            </a>
+            <a href="favoritos.html" class="menu-item" id="nav-favoritos">
+                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                <span>Favoritos</span>
+            </a>
+            <a href="perfil.html" class="menu-item" id="nav-perfil">
+                <i class="fa-regular fa-user" aria-hidden="true"></i>
+                <span>Perfil</span>
+            </a>
+        </nav>
+
+    </main>
+
+    <script>
+        let passoAtual = 1;
+
+        function formatarPreco(valor) {
+            return Number(valor).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+        }
+
+        function obterLimiteAtual() {
+            const radioSelecionado = document.querySelector('input[name="tamanho"]:checked');
+            return radioSelecionado ? parseInt(radioSelecionado.getAttribute("data-limite")) : 6;
+        }
+
+        function alternarMimosExtras() {
+            const painel = document.getElementById("painel-mimos-extras");
+            const icone = document.getElementById("icone-mimos-arrow");
+            
+            if (painel.style.display === "flex") {
+                painel.style.display = "none";
+                icone.className = "fa-solid fa-chevron-down";
+            } else {
+                painel.style.display = "flex";
+                painel.style.flexDirection = "column";
+                painel.style.gap = "16px";
+                icone.className = "fa-solid fa-chevron-up";
+            }
+        }
+
+        function toggleCardCheckbox(event, cardElement) {
+            // Evita disparar o toggle se clicou na foto (para abrir o modal)
+            if (event.target.closest('.card-img-container')) return;
+
+            const checkbox = cardElement.querySelector('input[type="checkbox"]');
+            if (!checkbox) return;
+            setTimeout(() => {
+                if (checkbox.checked) {
+                    cardElement.classList.add('selecionado');
+                } else {
+                    cardElement.classList.remove('selecionado');
+                }
+                calcularPrecoTotal();
+            }, 10);
+        }
+
+        function abrirModalDetalhes(event, imgSrc, titulo, descricao, preco) {
+            event.preventDefault();
+            event.stopPropagation();
+            document.getElementById('modal-img').src = imgSrc;
+            document.getElementById('modal-titulo').textContent = titulo;
+            document.getElementById('modal-descricao').textContent = descricao;
+            document.getElementById('modal-preco').textContent = preco;
+            document.getElementById('modal-detalhes').style.display = 'flex';
+        }
+
+        function fecharModalDireto() {
+            document.getElementById('modal-detalhes').style.display = 'none';
+        }
+
+        function fecharModalDetalhes(event) {
+            if (event.target.id === 'modal-detalhes') {
+                fecharModalDireto();
+            }
+        }
+
+        function calcularPrecoTotal() {
+            const radioTamanho = document.querySelector('input[name="tamanho"]:checked');
+            let total = radioTamanho ? parseFloat(radioTamanho.getAttribute("data-preco")) : 35.00;
+
+            const adicionaisMarcados = document.querySelectorAll('input[name="adicional_extra"]:checked');
+            adicionaisMarcados.forEach(cb => {
+                total += parseFloat(cb.getAttribute("data-preco") || 0);
+            });
+
+            const mimosPresenteMarcados = document.querySelectorAll('input[name="mimopresente"]:checked');
+            mimosPresenteMarcados.forEach(cb => {
+                total += parseFloat(cb.getAttribute("data-preco") || 0);
+            });
+
+            const precoEmb = parseFloat(document.getElementById('preco-embalagem-extra').value || 0);
+            total += precoEmb;
+
+            const cartao = document.getElementById('check-cartao');
+            if (cartao && cartao.checked) total += 3.00;
+
+            const termica = document.getElementById('check-sacola-termica');
+            if (termica && termica.checked) total += 6.00;
+
+            const lacoLuxo = document.getElementById('check-laco-luxo');
+            if (lacoLuxo && lacoLuxo.checked) total += 4.00;
+
+            document.getElementById("valor-total").textContent = formatarPreco(total);
+        }
+
+        function atualizarRegrasTamanho() {
+            const radioSelecionado = document.querySelector('input[name="tamanho"]:checked');
+            if (!radioSelecionado) return;
+
+            const limite = parseInt(radioSelecionado.getAttribute("data-limite"));
+            const checkboxes = document.querySelectorAll('input[name="tipo_doce"]:checked');
+            if (checkboxes.length > limite) {
+                for (let i = limite; i < checkboxes.length; i++) {
+                    checkboxes[i].checked = false;
+                }
+                exibirToast(`Ajustado para o limite de ${limite} doces.`);
+            }
+
+            atualizarContadorBadge();
+            calcularPrecoTotal();
+        }
+
+        function validarSelecaoDoces(checkbox) {
+            const limite = obterLimiteAtual();
+            const selecionados = document.querySelectorAll('input[name="tipo_doce"]:checked');
+
+            if (selecionados.length > limite) {
+                checkbox.checked = false;
+                exibirToast(`A sacola ${document.querySelector('input[name="tamanho"]:checked').value} permite no máximo ${limite} doces!`);
+            }
+
+            atualizarContadorBadge();
+        }
+
+        function atualizarContadorBadge() {
+            const limite = obterLimiteAtual();
+            const selecionados = document.querySelectorAll('input[name="tipo_doce"]:checked').length;
+            const badge = document.getElementById("contador-badge");
+            if (badge) {
+                badge.textContent = `${selecionados} / ${limite} selecionados`;
+            }
+        }
+
+        function mudarEmbalagem(elementoCard, caminhoImg, nomeEstilo, precoExtra) {
+            document.querySelectorAll('.foto-opcao-card').forEach(card => card.classList.remove('selecionado'));
+            elementoCard.classList.add('selecionado');
+            document.getElementById('imagem-escolhida-input').value = caminhoImg;
+            document.getElementById('nome-foto-selecionada').textContent = nomeEstilo;
+            document.getElementById('preco-embalagem-extra').value = precoExtra;
+            calcularPrecoTotal();
+            exibirToast(`Embalagem "${nomeEstilo}" selecionada!`);
+        }
+
+        function alternarCampoCartao() {
+            const check = document.getElementById('check-cartao');
+            const bloco = document.getElementById('bloco-mensagem-cartao');
+            bloco.style.display = check.checked ? 'flex' : 'none';
+        }
+
+        function avancarParaTelaPasso2() {
+            const docesSelecionados = Array.from(document.querySelectorAll('input[name="tipo_doce"]:checked'));
+            if (docesSelecionados.length === 0) {
+                exibirToast("Escolha pelo menos 1 doce para avançar!");
+                return;
+            }
+
+            passoAtual = 2;
+            document.getElementById('tela-passo-1').style.display = 'none';
+            document.getElementById('tela-passo-2').style.display = 'flex';
+            document.getElementById('titulo-cabecalho').textContent = "2/2 - Embalagem & Cartão";
+
+            const btnAcao = document.getElementById('btn-acao-principal');
+            btnAcao.innerHTML = `<i class="fa-solid fa-cart-plus"></i> Adicionar ao Carrinho`;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            calcularPrecoTotal();
+        }
+
+        function voltarTelaPasso1() {
+            if (passoAtual === 1) {
+                window.location.href = "docuras.html";
+                return;
+            }
+
+            passoAtual = 1;
+            document.getElementById('tela-passo-2').style.display = 'none';
+            document.getElementById('tela-passo-1').style.display = 'flex';
+            document.getElementById('titulo-cabecalho').textContent = "1/2 - Monte seus Doces";
+
+            const btnAcao = document.getElementById('btn-acao-principal');
+            btnAcao.innerHTML = `<i class="fa-solid fa-arrow-right"></i> Ir para Embalagem`;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            calcularPrecoTotal();
+        }
+
+        function processarAvancoEFinalizacao() {
+            if (passoAtual === 1) {
+                avancarParaTelaPasso2();
+            } else {
+                adicionarSacolaCarrinho();
+            }
+        }
+
+        function adicionarSacolaCarrinho() {
+            const radioTamanho = document.querySelector('input[name="tamanho"]:checked');
+            if (!radioTamanho) return;
+
+            const tamanho = radioTamanho.value;
+            const imagemSrc = document.getElementById('imagem-escolhida-input').value;
+            const embalagemNome = document.getElementById('nome-foto-selecionada').textContent;
+
+            let precoFinal = parseFloat(radioTamanho.getAttribute("data-preco"));
+            document.querySelectorAll('input[name="adicional_extra"]:checked').forEach(cb => {
+                precoFinal += parseFloat(cb.getAttribute("data-preco") || 0);
+            });
+            document.querySelectorAll('input[name="mimopresente"]:checked').forEach(cb => {
+                precoFinal += parseFloat(cb.getAttribute("data-preco") || 0);
+            });
+            precoFinal += parseFloat(document.getElementById('preco-embalagem-extra').value || 0);
+            if (document.getElementById('check-cartao').checked) precoFinal += 3.00;
+            if (document.getElementById('check-sacola-termica').checked) precoFinal += 6.00;
+            if (document.getElementById('check-laco-luxo').checked) precoFinal += 4.00;
+
+            const doces = Array.from(document.querySelectorAll('input[name="tipo_doce"]:checked')).map(cb => cb.value);
+            const extrasMarcados = Array.from(document.querySelectorAll('input[name="adicional_extra"]:checked')).map(cb => cb.value);
+            const mimosMarcados = Array.from(document.querySelectorAll('input[name="mimopresente"]:checked')).map(cb => cb.value);
+
+            let extrasPresente = [];
+            if (document.getElementById('check-cartao').checked) extrasPresente.push("Cartão Personalizado");
+            if (document.getElementById('check-sacola-termica').checked) extrasPresente.push("Sacola Térmica");
+            if (document.getElementById('check-laco-luxo').checked) extrasPresente.push("Laço de Luxo");
+
+            const dePara = document.getElementById('de-para-cartao').value.trim();
+            const mensagem = document.getElementById('mensagem-cartao').value.trim();
+            const obsDoces = document.getElementById('obs-doces').value.trim();
+
+            let resumoArray = [];
+            resumoArray.push("Doces: " + doces.join(", "));
+            if (extrasMarcados.length > 0) resumoArray.push("Mimos Extras: " + extrasMarcados.join(", "));
+            resumoArray.push("Embalagem: " + embalagemNome);
+            if (mimosMarcados.length > 0) resumoArray.push("Mimos Especiais: " + mimosMarcados.join(", "));
+            if (extrasPresente.length > 0) resumoArray.push("Presente: " + extrasPresente.join(", "));
+
+            let textoObservacaoFinal = [];
+            if (obsDoces) textoObservacaoFinal.push("Preparo: " + obsDoces);
+            if (document.getElementById('check-cartao').checked && (dePara || mensagem)) {
+                textoObservacaoFinal.push(`Cartão (${dePara}): "${mensagem}"`);
+            }
+
+            const novaSacola = {
+                id: Date.now(),
+                nome: `Sacola Personalizada de Doces (${tamanho})`,
+                preco: precoFinal,
+                quantidade: 1,
+                medida: resumoArray.join(" | "),
+                observacao: textoObservacaoFinal.join(" | "),
+                imagem: imagemSrc
+            };
+
+            let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+            carrinho.push(novaSacola);
+            localStorage.setItem("carrinho", JSON.stringify(carrinho));
+
+            atualizarContadorCarrinhoBadge();
+            exibirToast("Sacola adicionada ao carrinho com sucesso!");
+
+            setTimeout(() => {
+                window.location.href = "carrinho.html";
+            }, 1200);
+        }
+
+        function exibirToast(mensagem) {
+            const toast = document.getElementById("toast-notificacao");
+            if (toast) {
+                toast.textContent = mensagem;
+                toast.classList.add("ativo");
+                setTimeout(() => {
+                    toast.classList.remove("ativo");
+                }, 2200);
+            }
+        }
+
+        function atualizarContadorCarrinhoBadge() {
+            let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+            let totalItens = carrinho.reduce((acc, item) => acc + (Number(item.quantidade) || 1), 0);
+            
+            const badge = document.getElementById("badge-carrinho");
+            if (badge) {
+                if (totalItens > 0) {
+                    badge.textContent = totalItens;
+                    badge.style.display = "block";
+                } else {
+                    badge.style.display = "none";
+                }
+            }
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            atualizarContadorCarrinhoBadge();
+            calcularPrecoTotal();
+        });
+    </script>
+
+</body>
+
+</html>

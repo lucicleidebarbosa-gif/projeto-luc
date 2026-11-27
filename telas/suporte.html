@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajuda & Suporte - Hortifruti</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- Google Fonts Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-light: #e8f5e9;
+            --primary-dark: #1b5e20;
+            --accent: #ff9800;
+            --bg-color: #f6f8f6;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border-color: #f0f0f0;
+            --danger: #ef4444;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+            --radius-sm: 12px;
+            --radius-md: 20px;
+            --radius-lg: 28px;
+        }
+
+        /* Modo Escuro */
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --primary-light: #1e3a29;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #cbd5e1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-main);
+            transition: background-color 0.3s ease;
+        }
+
+        /* Container do App */
+        .app {
+            width: 100%;
+            max-width: 430px;
+            height: 100vh;
+            max-height: 932px;
+            background-color: var(--bg-color);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border-radius: 0;
+            overflow: hidden;
+            transition: background-color 0.3s ease;
+        }
+
+        @media (min-width: 480px) {
+            .app {
+                border-radius: 36px;
+                height: 90vh;
+            }
+        }
+
+        /* Conteúdo Rolável com espaço para a barra flutuante */
+        .app-content {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 110px;
+        }
+
+        .app-content::-webkit-scrollbar {
+            width: 4px;
+        }
+        .app-content::-webkit-scrollbar-thumb {
+            background-color: #94a3b8;
+            border-radius: 4px;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px 12px;
+            background-color: var(--bg-color);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .btn-voltar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .btn-voltar:active {
+            transform: scale(0.92);
+            background-color: var(--primary-light);
+        }
+
+        .header h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .btn-icon-top {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        /* Banner de Destaque Suporte */
+        .suporte-banner {
+            margin: 12px 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: var(--radius-md);
+            padding: 24px 20px;
+            color: white;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .suporte-banner i {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: #a5d6a7;
+        }
+
+        .suporte-banner h2 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .suporte-banner p {
+            font-size: 0.82rem;
+            opacity: 0.9;
+            line-height: 1.4;
+        }
+
+        /* Seções */
+        .secao {
+            margin: 20px 20px 0;
+        }
+
+        .titulo-secao {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            margin-left: 6px;
+        }
+
+        /* Canais Rápidos (Grid) */
+        .canais-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .canal-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            text-decoration: none;
+            color: var(--text-main);
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .canal-card:active {
+            transform: scale(0.96);
+            background-color: var(--primary-light);
+        }
+
+        .canal-icone {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background-color: var(--primary-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .canal-card h4 {
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        .canal-card p {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* Acordeão FAQ */
+        .faq-grupo {
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-pergunta {
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .faq-pergunta:hover {
+            background-color: var(--primary-light);
+        }
+
+        .faq-resposta {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 16px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            transition: all 0.3s ease-out;
+            background-color: var(--bg-color);
+        }
+
+        .faq-item.aberto .faq-resposta {
+            max-height: 200px;
+            padding: 12px 16px 16px;
+        }
+
+        .faq-item.aberto .faq-pergunta i {
+            transform: rotate(180deg);
+            color: var(--primary);
+        }
+
+        .faq-pergunta i {
+            transition: transform 0.3s;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Formulário de Mensagem Direta */
+        .form-suporte {
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            padding: 18px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .form-grupo {
+            margin-bottom: 12px;
+        }
+
+        .form-grupo label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-size: 0.85rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .form-textarea {
+            resize: none;
+            height: 90px;
+        }
+
+        .btn-enviar {
+            width: 100%;
+            padding: 14px;
+            border-radius: var(--radius-sm);
+            border: none;
+            background-color: var(--primary);
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.2s;
+        }
+
+        .btn-enviar:active {
+            background-color: var(--primary-dark);
+            transform: scale(0.98);
+        }
+
+        /* BARRA DE NAVEGAÇÃO FLUTUANTE ARREDONDADA (PADRÃO IGUAL AO DA IMAGEM) */
+        .menu {
+            position: absolute;
+            bottom: 12px;
+            left: 16px;
+            right: 16px;
+            height: 72px;
+            background-color: var(--card-bg);
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            border-radius: 28px;
+            border: 1px solid var(--border-color);
+            padding: 0 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+            z-index: 20;
+        }
+
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.72rem;
+            font-weight: 500;
+            gap: 4px;
+            cursor: pointer;
+            width: 20%;
+            position: relative;
+            transition: color 0.2s;
+        }
+
+        .menu-item i {
+            font-size: 1.25rem;
+        }
+
+        .menu-item.ativo {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* Ponto verde sob o item ativo */
+        .menu-item.ativo::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            width: 5px;
+            height: 5px;
+            background-color: var(--primary);
+            border-radius: 50%;
+        }
+
+        /* Toast Component */
+        .toast {
+            position: absolute;
+            bottom: 95px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #1e293b;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: var(--shadow-md);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 100;
+            pointer-events: none;
+            width: max-content;
+            max-width: 90%;
+        }
+
+        .toast.visible {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="app">
+        <!-- ÁREA DE CONTEÚDO ROLÁVEL -->
+        <div class="app-content">
+            <!-- HEADER -->
+            <header class="header">
+                <a href="perfil.html" class="btn-voltar" aria-label="Voltar para a página de perfil" onclick="irVoltar(event)">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+
+                <h1>Ajuda & Suporte</h1>
+
+                <button class="btn-icon-top" aria-label="Modo escuro" onclick="alternarModoEscuro()">
+                    <i class="fa-solid fa-moon" id="icone-tema"></i>
+                </button>
+            </header>
+
+            <!-- BANNER DE BOAS-VINDAS -->
+            <section class="suporte-banner">
+                <i class="fa-solid fa-headset"></i>
+                <h2>Como podemos te ajudar?</h2>
+                <p>Estamos disponíveis de segunda a sábado, das 07h às 20h para resolver tudo rapidamente.</p>
+            </section>
+
+            <!-- CANAIS RÁPIDOS DE ATENDIMENTO -->
+            <section class="secao">
+                <h3 class="titulo-secao">Canais de Atendimento</h3>
+                <div class="canais-grid">
+                    
+                    <a href="https://wa.me/5511987654321" target="_blank" class="canal-card">
+                        <div class="canal-icone">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <h4>WhatsApp</h4>
+                        <p>Atendimento rápido</p>
+                    </a>
+
+                    <a href="tel:08001234567" class="canal-card">
+                        <div class="canal-icone">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <h4>Ligação 0800</h4>
+                        <p>Gratuito e direto</p>
+                    </a>
+
+                    <div class="canal-card" onclick="mostrarToast('Iniciando chat ao vivo...')">
+                        <div class="canal-icone">
+                            <i class="fa-regular fa-comments"></i>
+                        </div>
+                        <h4>Chat Online</h4>
+                        <p>Fale no app agora</p>
+                    </div>
+
+                    <a href="mailto:suporte@hortifruti.com" class="canal-card">
+                        <div class="canal-icone">
+                            <i class="fa-regular fa-envelope"></i>
+                        </div>
+                        <h4>E-mail</h4>
+                        <p>Respostas em 24h</p>
+                    </a>
+
+                </div>
+            </section>
+
+            <!-- PERGUNTAS FREQUENTES (FAQ) -->
+            <section class="secao">
+                <h3 class="titulo-secao">Dúvidas Frequentes</h3>
+                <div class="faq-grupo">
+                    
+                    <div class="faq-item" onclick="alternarFaq(this)">
+                        <div class="faq-pergunta">
+                            <span>Qual o prazo de entrega das compras?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-resposta">
+                            Entregamos no mesmo dia para pedidos feitos até as 14h. Pedidos feitos após esse horário são entregues na manhã do dia seguinte.
+                        </div>
+                    </div>
+
+                    <div class="faq-item" onclick="alternarFaq(this)">
+                        <div class="faq-pergunta">
+                            <span>O que fazer se um produto vier estragado?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-resposta">
+                            Garantimos a qualidade do seu Hortifruti! Basta enviar uma foto do produto pelo suporte no WhatsApp dentro de 24h que faremos o reembolso ou reenvio imediato.
+                        </div>
+                    </div>
+
+                    <div class="faq-item" onclick="alternarFaq(this)">
+                        <div class="faq-pergunta">
+                            <span>Quais as formas de pagamento aceitas?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-resposta">
+                            Aceitamos Pix, cartões de crédito (Visa, Mastercard, Elo) e vale-alimentação/refeição (Sodexo, Alelo, VR).
+                        </div>
+                    </div>
+
+                    <div class="faq-item" onclick="alternarFaq(this)">
+                        <div class="faq-pergunta">
+                            <span>Como funciona o cancelamento?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-resposta">
+                            Você pode cancelar seu pedido direto na aba "Meus Pedidos" enquanto ele estiver no status "Em Preparação".
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- FORMULÁRIO DE MENSAGEM -->
+            <section class="secao">
+                <h3 class="titulo-secao">Envie uma mensagem</h3>
+                <form class="form-suporte" onsubmit="enviarMensagem(event)">
+                    <div class="form-grupo">
+                        <label for="assunto">Assunto</label>
+                        <input type="text" id="assunto" class="form-input" placeholder="Ex: Problema no pedido #1234" required>
+                    </div>
+                    <div class="form-grupo">
+                        <label for="mensagem">Mensagem</label>
+                        <textarea id="mensagem" class="form-textarea" placeholder="Descreva o que aconteceu em detalhes..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-enviar">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        Enviar Mensagem
+                    </button>
+                </form>
+            </section>
+        </div>
+
+        <!-- BARRA DE NAVEGAÇÃO FLUTUANTE PADRONIZADA (Início, Categorias, Carrinho, Favoritos, Perfil) -->
+        <nav class="menu">
+            <a href="inicial.html" class="menu-item">
+                <i class="fa-solid fa-house"></i>
+                <span>Início</span>
+            </a>
+            <a href="categorias.html" class="menu-item">
+                <i class="fa-solid fa-list"></i>
+                <span>Categorias</span>
+            </a>
+            <a href="carrinho.html" class="menu-item">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Carrinho</span>
+            </a>
+            <a href="favoritos.html" class="menu-item">
+                <i class="fa-regular fa-heart"></i>
+                <span>Favoritos</span>
+            </a>
+            <a href="perfil.html" class="menu-item ativo">
+                <i class="fa-solid fa-user"></i>
+                <span>Perfil</span>
+            </a>
+        </nav>
+
+        <!-- TOAST DE NOTIFICAÇÃO -->
+        <div id="toast" class="toast">
+            <i class="fa-solid fa-circle-info"></i>
+            <span id="toast-msg">Mensagem rápida</span>
+        </div>
+
+    </main>
+
+    <script>
+        // Carrega tema salvo
+        document.addEventListener('DOMContentLoaded', () => {
+            const temaSalvo = localStorage.getItem('tema');
+            if (temaSalvo === 'dark') {
+                document.body.classList.add('dark-mode');
+                document.getElementById('icone-tema').className = 'fa-solid fa-sun';
+            }
+        });
+
+        // Função Voltar
+        function irVoltar(event) {
+            if (window.history.length > 1 && document.referrer.includes(window.location.host)) {
+                event.preventDefault();
+                window.history.back();
+            } else {
+                window.location.href = 'perfil.html';
+            }
+        }
+
+        // Mostrar Toast
+        function mostrarToast(mensagem) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            
+            toastMsg.textContent = mensagem;
+            toast.classList.add('visible');
+
+            setTimeout(() => {
+                toast.classList.remove('visible');
+            }, 2500);
+        }
+
+        // Alternar Modo Escuro
+        function alternarModoEscuro() {
+            document.body.classList.toggle('dark-mode');
+            const icone = document.getElementById('icone-tema');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                icone.className = 'fa-solid fa-sun';
+                localStorage.setItem('tema', 'dark');
+                mostrarToast('Modo escuro ativado 🌙');
+            } else {
+                icone.className = 'fa-solid fa-moon';
+                localStorage.setItem('tema', 'light');
+                mostrarToast('Modo claro ativado ☀️');
+            }
+        }
+
+        // Abrir/Fechar FAQ
+        function alternarFaq(elemento) {
+            const jaAberto = elemento.classList.contains('aberto');
+            
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('aberto');
+            });
+
+            if (!jaAberto) {
+                elemento.classList.add('aberto');
+            }
+        }
+
+        // Envio do formulário
+        function enviarMensagem(event) {
+            event.preventDefault();
+            mostrarToast('Mensagem enviada com sucesso! 🚀');
+            document.getElementById('assunto').value = '';
+            document.getElementById('mensagem').value = '';
+        }
+    </script>
+</body>
+</html>

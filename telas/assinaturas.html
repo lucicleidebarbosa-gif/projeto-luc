@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assinaturas & Recorrência - Hortifruti</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- Google Fonts Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-light: #e8f5e9;
+            --primary-dark: #1b5e20;
+            --accent: #ff9800;
+            --bg-color: #f6f8f6;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border-color: #f0f0f0;
+            --danger: #ef4444;
+            --danger-bg: #fef2f2;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+            --radius-sm: 12px;
+            --radius-md: 20px;
+            --radius-lg: 28px;
+        }
+
+        /* Modo Escuro */
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --primary-light: #1e3a29;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #cbd5e1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-main);
+            transition: background-color 0.3s ease;
+        }
+
+        /* Container do App */
+        .app {
+            width: 100%;
+            max-width: 430px;
+            height: 100vh;
+            max-height: 932px;
+            background-color: var(--bg-color);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border-radius: 0;
+            overflow: hidden;
+            transition: background-color 0.3s ease;
+        }
+
+        @media (min-width: 480px) {
+            .app {
+                border-radius: 36px;
+                height: 90vh;
+            }
+        }
+
+        /* Conteúdo Rolável */
+        .app-content {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 110px;
+        }
+
+        .app-content::-webkit-scrollbar {
+            width: 4px;
+        }
+        .app-content::-webkit-scrollbar-thumb {
+            background-color: #94a3b8;
+            border-radius: 4px;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px 12px;
+            background-color: var(--bg-color);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .btn-voltar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .btn-voltar:active {
+            transform: scale(0.92);
+            background-color: var(--primary-light);
+        }
+
+        .header h1 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .btn-icon-top {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        /* Banner de Vantagem */
+        .assinatura-banner {
+            margin: 12px 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            color: white;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .assinatura-banner i {
+            font-size: 2.2rem;
+            color: #a5d6a7;
+        }
+
+        .assinatura-banner h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .assinatura-banner p {
+            font-size: 0.78rem;
+            opacity: 0.9;
+            line-height: 1.4;
+        }
+
+        /* Seções */
+        .secao {
+            margin: 20px 20px 0;
+        }
+
+        .titulo-secao {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            margin-left: 6px;
+        }
+
+        /* Cards de Assinatura Ativa */
+        .assinatura-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            padding: 18px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            transition: opacity 0.3s ease;
+        }
+
+        .assinatura-card.pausada {
+            opacity: 0.65;
+            border-style: dashed;
+        }
+
+        .assinatura-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .assinatura-info h4 {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 2px;
+        }
+
+        .assinatura-info p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .badge-status {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .badge-status.pausada {
+            background-color: #fef3c7;
+            color: #d97706;
+        }
+
+        .assinatura-detalhes {
+            background-color: var(--bg-color);
+            border-radius: var(--radius-sm);
+            padding: 12px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .assinatura-detalhes span strong {
+            color: var(--text-main);
+        }
+
+        .assinatura-acoes {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-acao {
+            flex: 1;
+            padding: 10px;
+            border-radius: var(--radius-sm);
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            background: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .btn-acao:active {
+            transform: scale(0.97);
+        }
+
+        .btn-acao.destaque {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            border-color: transparent;
+        }
+
+        /* Planos Novos */
+        .plano-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .plano-info h5 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 2px;
+        }
+
+        .plano-info p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            max-width: 180px;
+            line-height: 1.3;
+        }
+
+        .plano-preco {
+            text-align: right;
+        }
+
+        .plano-preco span {
+            display: block;
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .btn-assinar {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-assinar:active {
+            background-color: var(--primary-dark);
+            transform: scale(0.95);
+        }
+
+        /* BARRA DE NAVEGAÇÃO FLUTUANTE */
+        .menu {
+            position: absolute;
+            bottom: 12px;
+            left: 16px;
+            right: 16px;
+            height: 72px;
+            background-color: var(--card-bg);
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            border-radius: 28px;
+            border: 1px solid var(--border-color);
+            padding: 0 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+            z-index: 20;
+        }
+
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.72rem;
+            font-weight: 500;
+            gap: 4px;
+            cursor: pointer;
+            width: 20%;
+            position: relative;
+            transition: color 0.2s;
+        }
+
+        .menu-item i {
+            font-size: 1.25rem;
+        }
+
+        .menu-item.ativo {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .menu-item.ativo::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            width: 5px;
+            height: 5px;
+            background-color: var(--primary);
+            border-radius: 50%;
+        }
+
+        /* MODAL DE CONFIRMAÇÃO */
+        .modal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-box {
+            background: var(--card-bg);
+            width: 85%;
+            max-width: 320px;
+            border-radius: var(--radius-md);
+            padding: 24px;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            transform: scale(0.9);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .modal-overlay.visible .modal-box {
+            transform: scale(1);
+        }
+
+        .modal-box h3 {
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .modal-box p {
+            font-size: 0.83rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .modal-acoes {
+            display: flex;
+            gap: 10px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 10px;
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+        }
+
+        .modal-btn.cancelar {
+            background: var(--bg-color);
+            color: var(--text-main);
+        }
+
+        .modal-btn.confirmar {
+            background: var(--primary);
+            color: white;
+            border: none;
+        }
+
+        /* Toast Component */
+        .toast {
+            position: absolute;
+            bottom: 95px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #1e293b;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: var(--shadow-md);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 100;
+            pointer-events: none;
+            max-width: 90%;
+            white-space: nowrap;
+        }
+
+        .toast.visible {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="app">
+        <!-- CONTEÚDO ROLÁVEL -->
+        <div class="app-content">
+            <!-- HEADER -->
+            <header class="header">
+                <a href="perfil.html" class="btn-voltar" aria-label="Voltar para o perfil" onclick="irVoltar(event)">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+
+                <h1>Assinatura & Recorrência</h1>
+
+                <button class="btn-icon-top" aria-label="Alternar modo escuro" onclick="alternarModoEscuro()">
+                    <i class="fa-solid fa-moon" id="icone-tema"></i>
+                </button>
+            </header>
+
+            <!-- BANNER DE VANTAGEM -->
+            <aside class="assinatura-banner" aria-label="Economia">
+                <i class="fa-solid fa-arrows-rotate"></i>
+                <div>
+                    <h3>Economize até 15%</h3>
+                    <p>Receba produtos frescos toda semana sem se preocupar em repor.</p>
+                </div>
+            </aside>
+
+            <!-- MINHAS ASSINATURAS ATIVAS -->
+            <section class="secao">
+                <h2 class="titulo-secao">Minha Assinatura Ativa</h2>
+
+                <div class="assinatura-card" id="card-assinatura">
+                    <div class="assinatura-header">
+                        <div class="assinatura-info">
+                            <h4>Cesta Semanal Essencial</h4>
+                            <p>Entrega toda Terça-feira</p>
+                        </div>
+                        <span class="badge-status" id="badge-status">Ativa 🌿</span>
+                    </div>
+
+                    <div class="assinatura-detalhes">
+                        <span><strong>Próxima entrega:</strong> Terça-feira, 28 de Outubro</span>
+                        <span><strong>Frequência:</strong> Semanal</span>
+                        <span><strong>Valor:</strong> R$ 69,90 / entrega</span>
+                    </div>
+
+                    <div class="assinatura-acoes">
+                        <button class="btn-acao destaque" onclick="editarCesta()">
+                            <i class="fa-solid fa-pen-to-square"></i> Editar Cesta
+                        </button>
+                        <button class="btn-acao" id="btn-pausar" onclick="abrirModalPausa()">
+                            <i class="fa-solid fa-pause" id="icone-pausa"></i> <span id="texto-pausa">Pausar</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- OUTRAS OPÇÕES DE PLANOS -->
+            <section class="secao">
+                <h2 class="titulo-secao">Outros Planos Disponíveis</h2>
+
+                <div class="plano-card">
+                    <div class="plano-info">
+                        <h5>Cesta Família Premium</h5>
+                        <p>Frutas, legumes e verduras selecionadas (Aprox. 6kg)</p>
+                    </div>
+                    <div class="plano-preco">
+                        <span>R$ 119,90</span>
+                        <button class="btn-assinar" onclick="assinarNovoPlano('Cesta Família Premium')">Assinar</button>
+                    </div>
+                </div>
+
+                <div class="plano-card">
+                    <div class="plano-info">
+                        <h5>Cesta Quinzenal Fit</h5>
+                        <p>Focado em folhas, legumes leves e raízes</p>
+                    </div>
+                    <div class="plano-preco">
+                        <span>R$ 54,90</span>
+                        <button class="btn-assinar" onclick="assinarNovoPlano('Cesta Quinzenal Fit')">Assinar</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- MENU DE NAVEGAÇÃO INTERATIVO -->
+        <nav class="menu" aria-label="Navegação principal">
+            <button class="menu-item" onclick="navegarPara('inicial.html', this)">
+                <i class="fa-solid fa-house"></i>
+                <span>Início</span>
+            </button>
+            <button class="menu-item" onclick="navegarPara('categorias.html', this)">
+                <i class="fa-solid fa-list"></i>
+                <span>Categorias</span>
+            </button>
+            <button class="menu-item" onclick="navegarPara('carrinho.html', this)">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Carrinho</span>
+            </button>
+            <button class="menu-item" onclick="navegarPara('favoritos.html', this)">
+                <i class="fa-regular fa-heart"></i>
+                <span>Favoritos</span>
+            </button>
+            <button class="menu-item ativo" onclick="navegarPara('perfil.html', this)">
+                <i class="fa-solid fa-user"></i>
+                <span>Perfil</span>
+            </button>
+        </nav>
+
+        <!-- MODAL DE CONFIRMAÇÃO DE PAUSA/RETOMADA -->
+        <div id="modal-pausa" class="modal-overlay">
+            <div class="modal-box">
+                <h3 id="modal-titulo">Pausar Assinatura?</h3>
+                <p id="modal-texto">Você não receberá cobranças nem entregas enquanto a assinatura estiver pausada.</p>
+                <div class="modal-acoes">
+                    <button class="modal-btn cancelar" onclick="fecharModalPausa()">Cancelar</button>
+                    <button class="modal-btn confirmar" id="modal-btn-confirmar" onclick="confirmarPausa()">Confirmar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TOAST DE NOTIFICAÇÃO -->
+        <div id="toast" class="toast" role="status" aria-live="polite">
+            <i class="fa-solid fa-circle-info"></i>
+            <span id="toast-msg">Mensagem rápida</span>
+        </div>
+    </main>
+
+    <script>
+        // Estado inicial obtido do localStorage (ou padrão)
+        let dadosApp = JSON.parse(localStorage.getItem('hortifruti_assinatura')) || {
+            pausada: false,
+            tema: 'light'
+        };
+
+        // Inicialização ao carregar a página
+        document.addEventListener('DOMContentLoaded', () => {
+            aplicarTemaSalvo();
+            atualizarEstadoVisual();
+        });
+
+        function aplicarTemaSalvo() {
+            if (dadosApp.tema === 'dark') {
+                document.body.classList.add('dark-mode');
+                document.getElementById('icone-tema').className = 'fa-solid fa-sun';
+            }
+        }
+
+        // Função para voltar para perfil.html
+        function irVoltar(event) {
+            event.preventDefault();
+            window.location.href = 'perfil.html';
+        }
+
+        // Sistema Toast com controle de tempo seguro
+        let toastTimeout;
+        function mostrarToast(mensagem) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            
+            toastMsg.textContent = mensagem;
+            toast.classList.add('visible');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('visible');
+            }, 2500);
+        }
+
+        // Alternar Modo Escuro
+        function alternarModoEscuro() {
+            document.body.classList.toggle('dark-mode');
+            const icone = document.getElementById('icone-tema');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                icone.className = 'fa-solid fa-sun';
+                dadosApp.tema = 'dark';
+                mostrarToast('Modo escuro ativado 🌙');
+            } else {
+                icone.className = 'fa-solid fa-moon';
+                dadosApp.tema = 'light';
+                mostrarToast('Modo claro ativado ☀️');
+            }
+            localStorage.setItem('hortifruti_assinatura', JSON.stringify(dadosApp));
+        }
+
+        // Modal de Pausa / Retomada
+        function abrirModalPausa() {
+            const modal = document.getElementById('modal-pausa');
+            const titulo = document.getElementById('modal-titulo');
+            const texto = document.getElementById('modal-texto');
+            const btnConfirmar = document.getElementById('modal-btn-confirmar');
+
+            if (dadosApp.pausada) {
+                titulo.textContent = "Retomar Assinatura?";
+                texto.textContent = "Suas entregas semanais voltarão a acontecer normalmente na próxima terça-feira.";
+                btnConfirmar.textContent = "Sim, Retomar";
+            } else {
+                titulo.textContent = "Pausar Assinatura?";
+                texto.textContent = "Você não receberá cobranças nem entregas enquanto a assinatura estiver pausada.";
+                btnConfirmar.textContent = "Sim, Pausar";
+            }
+
+            modal.classList.add('visible');
+        }
+
+        function fecharModalPausa() {
+            document.getElementById('modal-pausa').classList.remove('visible');
+        }
+
+        function confirmarPausa() {
+            dadosApp.pausada = !dadosApp.pausada;
+            localStorage.setItem('hortifruti_assinatura', JSON.stringify(dadosApp));
+            
+            atualizarEstadoVisual();
+            fecharModalPausa();
+
+            if (dadosApp.pausada) {
+                mostrarToast('Assinatura pausada com sucesso ⏸️');
+            } else {
+                mostrarToast('Assinatura retomada com sucesso! 🎉');
+            }
+        }
+
+        function atualizarEstadoVisual() {
+            const card = document.getElementById('card-assinatura');
+            const badge = document.getElementById('badge-status');
+            const iconePausa = document.getElementById('icone-pausa');
+            const textoPausa = document.getElementById('texto-pausa');
+
+            if (dadosApp.pausada) {
+                card.classList.add('pausada');
+                badge.classList.add('pausada');
+                badge.textContent = 'Pausada ⏸️';
+                iconePausa.className = 'fa-solid fa-play';
+                textoPausa.textContent = 'Retomar';
+            } else {
+                card.classList.remove('pausada');
+                badge.classList.remove('pausada');
+                badge.textContent = 'Ativa 🌿';
+                iconePausa.className = 'fa-solid fa-pause';
+                textoPausa.textContent = 'Pausar';
+            }
+        }
+
+        // Outras Ações dos Planos
+        function editarCesta() {
+            mostrarToast('Abrindo gerenciador de itens da cesta...');
+        }
+
+        function assinarNovoPlano(nomePlano) {
+            mostrarToast(`Parabéns! Pedido para assinar "${nomePlano}" iniciado.`);
+        }
+
+        // Navegação Inferior Real
+        function navegarPara(pagina, elemento) {
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.classList.remove('ativo');
+            });
+            elemento.classList.add('ativo');
+            
+            // Redireciona de fato após um pequeno atraso para mostrar o feedback visual
+            setTimeout(() => {
+                window.location.href = pagina;
+            }, 300);
+        }
+    </script>
+</body>
+</html>

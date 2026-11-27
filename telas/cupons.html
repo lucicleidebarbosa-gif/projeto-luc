@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Cupons de Desconto - Hortifruti</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --verde-950: #0d2b10;
+            --verde-900: #143d18;
+            --verde-800: #1b5e20;
+            --verde-700: #2e7d32;
+            --verde-600: #388e3c;
+            --verde-100: #e8f5e9;
+            --verde-50: #f3faf3;
+            --vermelho: #e53935;
+            --texto-titulo: #162017;
+            --texto-corpo: #3c483d;
+            --texto-suave: #6c757d;
+            --borda-sutil: #e6ece6;
+            --fundo-card: #ffffff;
+            --fundo-app: #f7faf7;
+            --fundo-pagina: #e4ebe4;
+            --sombra-card: 0 6px 18px rgba(20, 40, 22, 0.045);
+            --largura-app: 480px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #edf4ed 0%, var(--fundo-pagina) 100%);
+            display: flex;
+            justify-content: center;
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            color: var(--texto-titulo);
+        }
+
+        .app {
+            width: 100%;
+            max-width: var(--largura-app);
+            min-height: 100vh;
+            background-color: var(--fundo-app);
+            padding-bottom: calc(105px + env(safe-area-inset-bottom));
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: 0 0 45px rgba(20, 61, 24, 0.08);
+        }
+
+        /* CABEÇALHO FIXO */
+        header.cabecalho-fixo {
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            background: rgba(247, 250, 247, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--borda-sutil);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 18px;
+        }
+
+        .cabecalho-fixo a.voltar-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 13px;
+            border: 1px solid var(--borda-sutil);
+            background-color: var(--fundo-card);
+            color: var(--texto-titulo);
+            text-decoration: none;
+            font-size: 0.95rem;
+            box-shadow: var(--sombra-card);
+            transition: transform 0.15s;
+        }
+
+        .cabecalho-fixo a.voltar-btn:active {
+            transform: scale(0.95);
+        }
+
+        .cabecalho-fixo h1 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        /* CAMPO DE INSERÇÃO DE CUPOM */
+        .box-inserir-cupom {
+            padding: 16px 18px 4px;
+        }
+
+        .form-cupom {
+            display: flex;
+            gap: 8px;
+            background: var(--fundo-card);
+            border: 1px solid var(--borda-sutil);
+            padding: 6px;
+            border-radius: 18px;
+            box-shadow: var(--sombra-card);
+        }
+
+        .input-cupom {
+            flex: 1;
+            min-width: 0;
+            padding: 10px 14px;
+            border: none;
+            font-family: inherit;
+            font-size: 0.88rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            outline: none;
+            background: transparent;
+            color: var(--texto-titulo);
+        }
+
+        .btn-aplicar-cupom {
+            background: linear-gradient(135deg, var(--verde-900), var(--verde-700));
+            color: #ffffff;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 13px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.15s;
+        }
+
+        .btn-aplicar-cupom:active {
+            transform: scale(0.97);
+        }
+
+        /* BANNER DE CUPOM ATIVO */
+        .banner-ativo {
+            display: none;
+            margin: 14px 18px 0;
+            padding: 13px 15px;
+            border-radius: 16px;
+            background: var(--verde-100);
+            border: 1px solid #c8e6c9;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .banner-ativo.visivel {
+            display: flex;
+        }
+
+        .banner-ativo-info {
+            font-size: 0.82rem;
+            color: var(--verde-900);
+            font-weight: 600;
+        }
+
+        .banner-ativo-info strong {
+            font-weight: 800;
+        }
+
+        .btn-ir-carrinho {
+            background: var(--verde-800);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.76rem;
+            font-weight: 800;
+            padding: 8px 12px;
+            border-radius: 10px;
+            white-space: nowrap;
+        }
+
+        /* CONTEÚDO E LISTA DE CUPONS */
+        .conteudo-principal {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .secao-titulo {
+            font-size: 0.76rem;
+            font-weight: 800;
+            color: var(--texto-suave);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* CARD DE CUPOM COM ESTILO TICKET */
+        .cartao-cupom {
+            background: linear-gradient(135deg, #ffffff 72%, var(--verde-50) 100%);
+            border: 1.5px dashed #b9d8bb;
+            border-radius: 20px;
+            padding: 16px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            position: relative;
+            box-shadow: var(--sombra-card);
+            transition: border-color 0.2s, transform 0.18s;
+        }
+
+        .cartao-cupom.aplicado {
+            border-style: solid;
+            border-color: var(--verde-700);
+            background: linear-gradient(135deg, #ffffff 60%, var(--verde-100) 100%);
+        }
+
+        .cupom-info {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .cupom-desconto {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--verde-900);
+            letter-spacing: -0.02em;
+        }
+
+        .cupom-codigo {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--verde-100);
+            color: var(--verde-800);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            font-weight: 800;
+            width: fit-content;
+        }
+
+        .cupom-regras {
+            font-size: 0.76rem;
+            color: var(--texto-suave);
+            line-height: 1.4;
+        }
+
+        .btn-copiar {
+            background: var(--verde-700);
+            color: #ffffff;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 13px;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .btn-copiar:active {
+            transform: scale(0.95);
+        }
+
+        .btn-copiar.usado {
+            background: var(--verde-100);
+            color: var(--verde-800);
+            border: 1px solid #b9d8bb;
+        }
+
+        /* TOAST DE FEEDBACK */
+        .toast {
+            position: fixed;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-16px);
+            background: var(--texto-titulo);
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.25s ease;
+            z-index: 5000;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toast.ativo {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* MENU INFERIOR FLUTUANTE PADRONIZADO */
+        .menu {
+            position: fixed;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 24px);
+            max-width: calc(var(--largura-app) - 24px);
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 10px 8px 14px;
+            border-radius: 26px;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+            border: 1px solid #f0f2f0;
+            z-index: 1000;
+        }
+
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            color: var(--texto-suave);
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 500;
+            position: relative;
+            padding: 4px 10px;
+        }
+
+        .menu-item i {
+            font-size: 1.25rem;
+        }
+
+        .menu-item.ativo {
+            color: var(--verde-700);
+            font-weight: 700;
+        }
+
+        .badge-carrinho {
+            position: absolute;
+            top: 0;
+            right: 6px;
+            background: var(--vermelho);
+            color: #ffffff;
+            font-size: 0.65rem;
+            font-weight: 800;
+            min-width: 17px;
+            height: 17px;
+            padding: 0 4px;
+            border-radius: 999px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="app">
+
+        <!-- CABEÇALHO FIXO -->
+        <header class="cabecalho-fixo">
+            <a href="inicial.html" class="voltar-btn" aria-label="Voltar para o início">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            </a>
+            <h1>Cupons de Desconto</h1>
+            <div style="width: 40px;" aria-hidden="true"></div>
+        </header>
+
+        <!-- FORMULÁRIO PARA APLICAR CUPOM MANUAL -->
+        <div class="box-inserir-cupom">
+            <form class="form-cupom" onsubmit="validarCupomManual(event)">
+                <input type="text" id="input-cupom-manual" class="input-cupom" placeholder="Digite seu cupom (ex: FRESCO15)" required>
+                <button type="submit" class="btn-aplicar-cupom">Aplicar</button>
+            </form>
+        </div>
+
+        <!-- BANNER DO CUPOM ATIVO -->
+        <div class="banner-ativo" id="banner-ativo">
+            <div class="banner-ativo-info">
+                <i class="fa-solid fa-circle-check" style="color: var(--verde-700);"></i>
+                Cupom <strong id="texto-cupom-ativo"></strong> selecionado!
+            </div>
+            <a href="carrinho.html" class="btn-ir-carrinho">Ir ao carrinho</a>
+        </div>
+
+        <!-- LISTA DE CUPONS DISPONÍVEIS -->
+        <section class="conteudo-principal">
+            <span class="secao-titulo">Cupons disponíveis para você</span>
+
+            <div id="container-cupons" style="display: flex; flex-direction: column; gap: 12px;">
+                <!-- Injetados via JavaScript -->
+            </div>
+        </section>
+
+        <!-- TOAST DE NOTIFICAÇÃO -->
+        <div class="toast" id="toast-notificacao" role="alert" aria-live="polite">
+            <i class="fa-solid fa-check-circle" style="color: #4caf50;"></i>
+            <span id="toast-texto">Cupom aplicado!</span>
+        </div>
+
+        <!-- MENU INFERIOR -->
+        <nav class="menu" aria-label="Navegação principal">
+            <a href="inicial.html" class="menu-item" id="nav-inicio">
+                <i class="fa-solid fa-house" aria-hidden="true"></i>
+                <span>Início</span>
+            </a>
+
+            <a href="categorias.html" class="menu-item" id="nav-categorias">
+                <i class="fa-solid fa-list" aria-hidden="true"></i>
+                <span>Categorias</span>
+            </a>
+
+            <a href="carrinho.html" class="menu-item" id="nav-carrinho">
+                <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+                <span>Carrinho</span>
+                <span class="badge-carrinho" id="badge-carrinho">0</span>
+            </a>
+
+            <a href="favoritos.html" class="menu-item" id="nav-favoritos">
+                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                <span>Favoritos</span>
+            </a>
+
+            <a href="perfil.html" class="menu-item" id="nav-perfil">
+                <i class="fa-regular fa-user" aria-hidden="true"></i>
+                <span>Perfil</span>
+            </a>
+        </nav>
+
+    </main>
+
+    <script>
+        const dadosCupons = [
+            {
+                codigo: "FRESCO15",
+                desconto: "15% OFF em Todo o Site",
+                descricao: "Desconto direto no subtotal do seu carrinho e checkout.",
+                tipo: "porcentagem",
+                valor: 0.15
+            },
+            {
+                codigo: "HORTI10",
+                desconto: "10% OFF na Feira",
+                descricao: "Válido para frutas, verduras, legumes e produtos selecionados.",
+                tipo: "porcentagem",
+                valor: 0.10
+            },
+            {
+                codigo: "PRIMEIRA10",
+                desconto: "R$ 10,00 OFF",
+                descricao: "Válido para compras acima de R$ 40,00 na sua primeira compra.",
+                tipo: "fixo",
+                valor: 10.00
+            },
+            {
+                codigo: "FEIRAFRESCA",
+                desconto: "15% OFF Orgânicos",
+                descricao: "Desconto especial em frutas, legumes e hortaliças frescas.",
+                tipo: "porcentagem",
+                valor: 0.15
+            },
+            {
+                codigo: "FRETEGRATIS",
+                desconto: "Frete Grátis",
+                descricao: "Entrega grátis para compras acima de R$ 50,00.",
+                tipo: "frete",
+                valor: 0.00
+            },
+            {
+                codigo: "SUCOS10",
+                desconto: "10% OFF em Bebidas",
+                descricao: "Válido exclusivamente para a categoria de Bebidas e Sucos.",
+                tipo: "porcentagem",
+                valor: 0.10
+            }
+        ];
+
+        function obterCupomAtivo() {
+            return (localStorage.getItem("cupom_ativo") || localStorage.getItem("cupom_aplicado") || "").toUpperCase();
+        }
+
+        function carregarCupons() {
+            const container = document.getElementById("container-cupons");
+            container.innerHTML = "";
+
+            const cupomAtivo = obterCupomAtivo();
+            const bannerAtivo = document.getElementById("banner-ativo");
+
+            if (cupomAtivo) {
+                document.getElementById("texto-cupom-ativo").textContent = cupomAtivo;
+                bannerAtivo.classList.add("visivel");
+            } else {
+                bannerAtivo.classList.remove("visivel");
+            }
+
+            dadosCupons.forEach((cupom) => {
+                const isAplicado = cupomAtivo === cupom.codigo;
+                const card = document.createElement("article");
+                card.className = `cartao-cupom ${isAplicado ? "aplicado" : ""}`;
+
+                card.innerHTML = `
+                    <div class="cupom-info">
+                        <span class="cupom-desconto">${cupom.desconto}</span>
+                        <span class="cupom-codigo"><i class="fa-solid fa-ticket"></i> ${cupom.codigo}</span>
+                        <p class="cupom-regras">${cupom.descricao}</p>
+                    </div>
+                    <button type="button" class="btn-copiar ${isAplicado ? "usado" : ""}" onclick="aplicarCupom('${cupom.codigo}')">
+                        <i class="${isAplicado ? "fa-solid fa-check" : "fa-regular fa-copy"}"></i>
+                        <span>${isAplicado ? "Aplicado" : "Usar"}</span>
+                    </button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        async function aplicarCupom(codigo) {
+            const codigoLimpo = codigo.trim().toUpperCase();
+            localStorage.setItem("cupom_ativo", codigoLimpo);
+            localStorage.setItem("cupom_aplicado", codigoLimpo);
+
+            try {
+                await navigator.clipboard.writeText(codigoLimpo);
+            } catch {
+                // Ignora bloqueio de clipboard se não permitido
+            }
+
+            exibirToast(`Cupom ${codigoLimpo} copiado e aplicado!`);
+            carregarCupons();
+        }
+
+        function validarCupomManual(event) {
+            event.preventDefault();
+            const input = document.getElementById("input-cupom-manual");
+            const codigoDigitado = input.value.trim().toUpperCase();
+
+            const cupomEncontrado = dadosCupons.find((c) => c.codigo === codigoDigitado);
+
+            if (cupomEncontrado) {
+                aplicarCupom(cupomEncontrado.codigo);
+                input.value = "";
+            } else {
+                exibirToast("Cupom inválido ou expirado.");
+            }
+        }
+
+        let toastTimer = null;
+        function exibirToast(mensagem) {
+            const toast = document.getElementById("toast-notificacao");
+            const texto = document.getElementById("toast-texto");
+            if (toast && texto) {
+                clearTimeout(toastTimer);
+                texto.textContent = mensagem;
+                toast.classList.add("ativo");
+                toastTimer = setTimeout(() => {
+                    toast.classList.remove("ativo");
+                }, 2200);
+            }
+        }
+
+        function atualizarContadorCarrinho() {
+            const carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+            const totalItens = carrinho.reduce((acc, item) => acc + (Number(item.quantidade) || 1), 0);
+
+            const badge = document.getElementById("badge-carrinho");
+            if (badge) {
+                if (totalItens > 0) {
+                    badge.textContent = totalItens;
+                    badge.style.display = "flex";
+                } else {
+                    badge.style.display = "none";
+                }
+            }
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            carregarCupons();
+            atualizarContadorCarrinho();
+        });
+
+        window.addEventListener("pageshow", () => {
+            carregarCupons();
+            atualizarContadorCarrinho();
+        });
+    </script>
+
+</body>
+
+</html>

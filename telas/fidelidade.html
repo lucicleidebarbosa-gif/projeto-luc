@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Cartão Fidelidade - BioHorta</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --verde-950: #0d2b10;
+            --verde-900: #143d18;
+            --verde-800: #1b5e20;
+            --verde-700: #2e7d32;
+            --verde-600: #388e3c;
+            --verde-100: #e8f5e9;
+            --verde-50: #f3faf3;
+            --accent: #ff9800;
+            --danger: #e53935;
+            --texto-titulo: #162017;
+            --texto-corpo: #3c483d;
+            --texto-suave: #6c757d;
+            --borda-sutil: #e6ece6;
+            --fundo-card: #ffffff;
+            --fundo-app: #f7faf7;
+            --fundo-pagina: #e4ebe4;
+            --sombra-card: 0 6px 18px rgba(20, 40, 22, 0.045);
+            --largura-app: 480px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #edf4ed 0%, var(--fundo-pagina) 100%);
+            color: var(--texto-titulo);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .app {
+            width: 100%;
+            max-width: var(--largura-app);
+            min-height: 100vh;
+            background: var(--fundo-app);
+            padding-bottom: calc(105px + env(safe-area-inset-bottom));
+            box-shadow: 0 0 45px rgba(20, 61, 24, 0.08);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* CABEÇALHO FIXO */
+        header.cabecalho-fixo {
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            background: rgba(247, 250, 247, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--borda-sutil);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 18px;
+            width: 100%;
+        }
+
+        .cabecalho-fixo a.voltar-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 13px;
+            border: 1px solid var(--borda-sutil);
+            background-color: var(--fundo-card);
+            color: var(--texto-titulo);
+            text-decoration: none;
+            font-size: 0.95rem;
+            box-shadow: var(--sombra-card);
+            transition: transform 0.15s ease;
+            flex-shrink: 0;
+        }
+
+        .cabecalho-fixo a.voltar-btn:active {
+            transform: scale(0.95);
+        }
+
+        .cabecalho-fixo h1 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--texto-titulo);
+            text-align: center;
+            flex: 1;
+            letter-spacing: -0.02em;
+        }
+
+        /* CONTEÚDO PRINCIPAL */
+        .conteudo-principal {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        /* CARTÃO VIRTUAL DE FIDELIDADE */
+        .cartao-fidelidade-card {
+            background: linear-gradient(135deg, var(--verde-950) 0%, var(--verde-800) 60%, var(--verde-700) 100%);
+            color: #ffffff;
+            border-radius: 24px;
+            padding: 22px 20px;
+            box-shadow: 0 12px 28px rgba(20, 61, 24, 0.25);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cartao-fidelidade-card::after {
+            content: '';
+            position: absolute;
+            top: -35px;
+            right: -35px;
+            width: 140px;
+            height: 140px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .cartao-topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .cartao-topo h2 {
+            font-size: 1.18rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: -0.02em;
+        }
+
+        .cartao-topo p {
+            font-size: 0.8rem;
+            opacity: 0.9;
+            margin-top: 4px;
+            line-height: 1.35;
+        }
+
+        .badge-progresso {
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        /* GRID DE SELOS (12 ESPAÇOS) */
+        .grid-selos {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 2px;
+        }
+
+        .selo-item {
+            aspect-ratio: 1;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px dashed rgba(255, 255, 255, 0.35);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            color: rgba(255, 255, 255, 0.65);
+            transition: all 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .selo-item.conquistado {
+            background: #ffffff;
+            border-style: solid;
+            border-color: #ffffff;
+            color: var(--verde-800);
+            transform: scale(1.03);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+        }
+
+        .selo-numero {
+            font-size: 0.82rem;
+            font-weight: 800;
+        }
+
+        .selo-item.recompensa {
+            border-color: #ffd54f;
+            color: #ffd54f;
+        }
+
+        .selo-item.recompensa.conquistado {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+        }
+
+        /* BARRA DE PROGRESSO */
+        .barra-progresso-container {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .barra-progresso-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ffd54f, var(--accent));
+            width: 0%;
+            transition: width 0.35s ease;
+            border-radius: 999px;
+        }
+
+        /* CARD DE INSTRUÇÃO E RESGATE */
+        .box-recompensa {
+            background: var(--fundo-card);
+            border: 1px solid var(--borda-sutil);
+            border-radius: 20px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: var(--sombra-card);
+        }
+
+        .box-recompensa h3 {
+            font-size: 1rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--texto-titulo);
+        }
+
+        .box-recompensa p {
+            font-size: 0.85rem;
+            color: var(--texto-suave);
+            line-height: 1.5;
+        }
+
+        .status-faltam {
+            background: var(--verde-50);
+            border: 1px solid var(--verde-100);
+            color: var(--verde-900);
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 10px 12px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-resgatar {
+            background: linear-gradient(135deg, #fb8c00, var(--accent));
+            color: #ffffff;
+            border: none;
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.15s ease, opacity 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            box-shadow: 0 6px 18px rgba(255, 152, 0, 0.28);
+            margin-top: 2px;
+        }
+
+        .btn-resgatar:disabled {
+            background: #e6ece6;
+            color: #94a396;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .btn-resgatar:not(:disabled):active {
+            transform: scale(0.98);
+        }
+
+        .btn-simular {
+            background: transparent;
+            border: 1.5px dashed #b7d7b9;
+            color: var(--verde-800);
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-simular:hover {
+            background: var(--verde-50);
+        }
+
+        /* COMO FUNCIONA */
+        .passos-fidelidade {
+            background: var(--fundo-card);
+            border: 1px solid var(--borda-sutil);
+            border-radius: 20px;
+            padding: 18px 20px;
+            box-shadow: var(--sombra-card);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .passos-fidelidade h4 {
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--texto-titulo);
+        }
+
+        .passo-linha {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.82rem;
+            color: var(--texto-corpo);
+        }
+
+        .passo-icone {
+            width: 34px;
+            height: 34px;
+            border-radius: 11px;
+            background: var(--verde-100);
+            color: var(--verde-800);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.88rem;
+        }
+
+        /* MODAL DE ESCOLHA DE PRODUTOS DE BRINDE */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(13, 43, 16, 0.55);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            z-index: 4000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.28s ease;
+        }
+
+        .modal-overlay.ativo {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: var(--largura-app);
+            border-top-left-radius: 28px;
+            border-top-right-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 -10px 35px rgba(0, 0, 0, 0.2);
+            transform: translateY(100%);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            max-height: 88vh;
+        }
+
+        .modal-overlay.ativo .modal-card {
+            transform: translateY(0);
+        }
+
+        .sheet-alca {
+            width: 40px;
+            height: 4px;
+            background: #dce3dc;
+            border-radius: 999px;
+            margin: 12px auto 0;
+        }
+
+        .modal-header {
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--borda-sutil);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-header h2 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--texto-titulo);
+        }
+
+        .modal-close-btn {
+            background: var(--fundo-app);
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--texto-suave);
+        }
+
+        .modal-body {
+            padding: 16px 20px calc(24px + env(safe-area-inset-bottom));
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .saldo-brinde-bar {
+            background: var(--verde-50);
+            border: 1px solid var(--verde-100);
+            border-radius: 14px;
+            padding: 10px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--verde-900);
+        }
+
+        .lista-brindes {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .opcao-brinde {
+            border: 1.5px solid var(--borda-sutil);
+            border-radius: 16px;
+            padding: 11px 13px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: #ffffff;
+        }
+
+        .opcao-brinde.selecionado {
+            border-color: var(--verde-700);
+            background: var(--verde-50);
+        }
+
+        .opcao-brinde.bloqueado {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .opcao-brinde input[type="checkbox"] {
+            accent-color: var(--verde-700);
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .opcao-brinde img {
+            width: 48px;
+            height: 48px;
+            object-fit: cover;
+            border-radius: 11px;
+            flex-shrink: 0;
+            background: #eef3ee;
+        }
+
+        .brinde-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            flex: 1;
+        }
+
+        .brinde-info strong {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--texto-titulo);
+        }
+
+        .brinde-info span {
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--verde-800);
+        }
+
+        .btn-confirmar-brindes {
+            background: linear-gradient(135deg, var(--verde-900), var(--verde-700));
+            color: #ffffff;
+            border: none;
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 6px;
+            width: 100%;
+            box-shadow: 0 6px 18px rgba(20, 61, 24, 0.25);
+        }
+
+        /* TOAST DE FEEDBACK */
+        .toast {
+            position: fixed;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-16px);
+            background: var(--texto-titulo);
+            color: #ffffff;
+            padding: 11px 18px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.25s ease;
+            z-index: 5000;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .toast.ativo {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* MENU INFERIOR FLUTUANTE PADRONIZADO */
+        .menu {
+            position: fixed;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 24px);
+            max-width: calc(var(--largura-app) - 24px);
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 10px 8px 14px;
+            border-radius: 26px;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+            border: 1px solid #f0f2f0;
+            z-index: 1500;
+        }
+
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            color: var(--texto-suave);
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 500;
+            position: relative;
+            padding: 4px 10px;
+        }
+
+        .menu-item i {
+            font-size: 1.25rem;
+        }
+
+        .menu-item.ativo {
+            color: var(--verde-700);
+            font-weight: 700;
+        }
+
+        .badge-carrinho {
+            position: absolute;
+            top: 0;
+            right: 6px;
+            background: var(--danger);
+            color: #ffffff;
+            font-size: 0.65rem;
+            font-weight: 800;
+            min-width: 17px;
+            height: 17px;
+            padding: 0 4px;
+            border-radius: 999px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="app">
+
+        <!-- CABEÇALHO FIXO -->
+        <header class="cabecalho-fixo">
+            <a href="inicial.html" class="voltar-btn" aria-label="Voltar">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            </a>
+            <h1>Cartão Fidelidade</h1>
+            <div style="width: 40px;" aria-hidden="true"></div>
+        </header>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <div class="conteudo-principal">
+
+            <!-- CARTÃO VIRTUAL -->
+            <div class="cartao-fidelidade-card">
+                <div class="cartao-topo">
+                    <div>
+                        <h2><i class="fa-solid fa-crown" style="color: #ffd54f;"></i> Cliente VIP</h2>
+                        <p>Complete 12 compras e ganhe R$ 100,00 em produtos</p>
+                    </div>
+                    <span class="badge-progresso" id="contador-selos">0 / 12</span>
+                </div>
+
+                <!-- GRID COM 12 SELOS -->
+                <div class="grid-selos" id="grid-selos"></div>
+
+                <div class="barra-progresso-container">
+                    <div class="barra-progresso-fill" id="barra-fill"></div>
+                </div>
+            </div>
+
+            <!-- CARD DE RESGATE -->
+            <div class="box-recompensa">
+                <h3><i class="fa-solid fa-gift" style="color: var(--accent);"></i> Sua Recompensa</h3>
+                <p>A cada compra efetuada no aplicativo, você ganha 1 selo automaticamente. Ao atingir 12 selos, escolha seus produtos de brinde no valor de até <strong>R$ 100,00</strong>!</p>
+
+                <div class="status-faltam" id="status-faltam">
+                    <i class="fa-solid fa-seedling"></i>
+                    <span id="texto-faltam">Faltam 12 compras para desbloquear seus R$ 100,00.</span>
+                </div>
+
+                <button type="button" class="btn-resgatar" id="btn-resgatar" onclick="abrirModalResgate()" disabled>
+                    <i class="fa-solid fa-ticket"></i>
+                    <span>Escolher Meus Produtos Grátis</span>
+                </button>
+
+                <button type="button" class="btn-simular" onclick="simularSelo()">
+                    <i class="fa-solid fa-plus-circle"></i> Simular compra (+1 selo)
+                </button>
+            </div>
+
+            <!-- COMO FUNCIONA -->
+            <div class="passos-fidelidade">
+                <h4>Como funciona o programa</h4>
+                <div class="passo-linha">
+                    <div class="passo-icone"><i class="fa-solid fa-bag-shopping"></i></div>
+                    <span>Faça pedidos pelo app BioHorta e acumule <strong>1 selo</strong> por compra concluída.</span>
+                </div>
+                <div class="passo-linha">
+                    <div class="passo-icone"><i class="fa-solid fa-award"></i></div>
+                    <span>Ao completar os <strong>12 selos</strong>, o botão de resgate é liberado na hora.</span>
+                </div>
+                <div class="passo-linha">
+                    <div class="passo-icone"><i class="fa-solid fa-basket-shopping"></i></div>
+                    <span>Escolha até <strong>R$ 100,00</strong> em cestas e itens especiais grátis no carrinho.</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- MODAL DE ESCOLHA DE BRINDES -->
+        <div class="modal-overlay" id="modal-brindes" onclick="fecharModalFora(event)">
+            <div class="modal-card">
+                <div class="sheet-alca"></div>
+                <div class="modal-header">
+                    <h2>🎁 Escolha seus Brindes</h2>
+                    <button type="button" class="modal-close-btn" onclick="fecharModalResgate()">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="saldo-brinde-bar">
+                        <span>Saldo utilizado: <strong id="valor-selecionado">R$ 0,00</strong></span>
+                        <span>Limite: <strong>R$ 100,00</strong></span>
+                    </div>
+
+                    <div class="lista-brindes" id="lista-opcoes-brindes"></div>
+
+                    <button type="button" class="btn-confirmar-brindes" onclick="confirmarEscolhaBrindes()">
+                        <i class="fa-solid fa-cart-plus"></i> Adicionar Brindes ao Carrinho
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TOAST DE NOTIFICAÇÃO -->
+        <div class="toast" id="toast-notificacao" role="alert" aria-live="polite"></div>
+
+        <!-- MENU INFERIOR -->
+        <nav class="menu" aria-label="Navegação principal">
+            <a href="inicial.html" class="menu-item">
+                <i class="fa-solid fa-house" aria-hidden="true"></i>
+                <span>Início</span>
+            </a>
+            <a href="categorias.html" class="menu-item">
+                <i class="fa-solid fa-list" aria-hidden="true"></i>
+                <span>Categorias</span>
+            </a>
+            <a href="carrinho.html" class="menu-item">
+                <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+                <span>Carrinho</span>
+                <span class="badge-carrinho" id="badge-carrinho">0</span>
+            </a>
+            <a href="favoritos.html" class="menu-item">
+                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                <span>Favoritos</span>
+            </a>
+            <a href="perfil.html" class="menu-item ativo">
+                <i class="fa-regular fa-user" aria-hidden="true"></i>
+                <span>Perfil</span>
+            </a>
+        </nav>
+
+    </main>
+
+    <script>
+        const TOTAL_SELOS = 12;
+        const LIMITE_BRINDE = 100.00;
+
+        const produtosBrindeDisponiveis = [
+            { id: "b1", nome: "Cesta de Frutas Tropicais Selecionadas", preco: 45.00, imagem: "../assets/frutas01-5p0z1ekzsa.webp" },
+            { id: "b2", nome: "Azeite de Oliva Extra Virgem 500ml", preco: 35.00, imagem: "../assets/abacate.jpg" },
+            { id: "b3", nome: "Mel Puro Orgânico Silvestre 300g", preco: 25.00, imagem: "../assets/cenoura.jpg" },
+            { id: "b4", nome: "Kit Legumes Frescos Orgânicos", preco: 30.00, imagem: "../assets/brocolis.jpg" }
+        ];
+
+        function formatarPreco(valor) {
+            return Number(valor).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+        }
+
+        function obterPontos() {
+            return parseInt(localStorage.getItem("fidelidade_pontos"), 10) || 0;
+        }
+
+        function salvarPontos(qtd) {
+            localStorage.setItem("fidelidade_pontos", Math.min(Math.max(qtd, 0), TOTAL_SELOS));
+        }
+
+        function simularSelo() {
+            const atual = obterPontos();
+            if (atual >= TOTAL_SELOS) {
+                exibirToast("Você já completou os 12 selos! Resgate seus brindes.");
+                return;
+            }
+            const novo = atual + 1;
+            salvarPontos(novo);
+            renderizarCartao();
+            exibirToast(
+                novo === TOTAL_SELOS
+                    ? "🎉 Parabéns! Você completou 12 selos!"
+                    : `🎉 +1 selo adicionado (${novo}/${TOTAL_SELOS})!`
+            );
+        }
+
+        function renderizarCartao() {
+            const pontos = obterPontos();
+            const grid = document.getElementById("grid-selos");
+            const contador = document.getElementById("contador-selos");
+            const barra = document.getElementById("barra-fill");
+            const btnResgatar = document.getElementById("btn-resgatar");
+            const textoFaltam = document.getElementById("texto-faltam");
+
+            grid.innerHTML = "";
+            contador.textContent = `${pontos} / ${TOTAL_SELOS}`;
+
+            const percentual = Math.min((pontos / TOTAL_SELOS) * 100, 100);
+            barra.style.width = `${percentual}%`;
+
+            for (let i = 1; i <= TOTAL_SELOS; i++) {
+                const selo = document.createElement("div");
+                const isConquistado = i <= pontos;
+                const isUltimo = i === TOTAL_SELOS;
+
+                selo.className = `selo-item ${isConquistado ? "conquistado" : ""} ${isUltimo ? "recompensa" : ""}`;
+
+                if (isConquistado) {
+                    selo.innerHTML = `<i class="fa-solid fa-check"></i>`;
+                } else if (isUltimo) {
+                    selo.innerHTML = `<i class="fa-solid fa-gift"></i>`;
+                } else {
+                    selo.innerHTML = `<span class="selo-numero">${i}</span>`;
+                }
+
+                grid.appendChild(selo);
+            }
+
+            const faltam = TOTAL_SELOS - pontos;
+            if (faltam > 0) {
+                textoFaltam.textContent = `Falta(m) ${faltam} compra(s) para desbloquear seus R$ 100,00.`;
+                btnResgatar.disabled = true;
+            } else {
+                textoFaltam.textContent = "Cartão completo! Seus R$ 100,00 em brindes estão liberados.";
+                btnResgatar.disabled = false;
+            }
+        }
+
+        function verificarNotificacaoPonto() {
+            const comprouRecente = localStorage.getItem("notificacao_ponto_ganho");
+            if (comprouRecente === "true") {
+                exibirToast("🎉 Você ganhou +1 selo pela sua compra!");
+                localStorage.removeItem("notificacao_ponto_ganho");
+            }
+        }
+
+        function abrirModalResgate() {
+            const pontos = obterPontos();
+            if (pontos < TOTAL_SELOS) return;
+
+            const listaContainer = document.getElementById("lista-opcoes-brindes");
+            listaContainer.innerHTML = "";
+
+            produtosBrindeDisponiveis.forEach((prod) => {
+                const label = document.createElement("label");
+                label.className = "opcao-brinde";
+                label.dataset.id = prod.id;
+                label.innerHTML = `
+                    <input type="checkbox" name="brinde" value="${prod.id}" data-preco="${prod.preco}" onchange="atualizarLimiteBrindes()">
+                    <img src="${prod.imagem}" alt="${prod.nome}" onerror="this.src='../assets/frutas01-5p0z1ekzsa.webp'">
+                    <div class="brinde-info">
+                        <strong>${prod.nome}</strong>
+                        <span>Valor: ${formatarPreco(prod.preco)} (Grátis)</span>
+                    </div>
+                `;
+                listaContainer.appendChild(label);
+            });
+
+            atualizarLimiteBrindes();
+            document.getElementById("modal-brindes").classList.add("ativo");
+        }
+
+        function atualizarLimiteBrindes() {
+            const checkboxes = Array.from(document.querySelectorAll('input[name="brinde"]'));
+            const totalSelecionado = checkboxes
+                .filter((cb) => cb.checked)
+                .reduce((acc, cb) => acc + Number(cb.dataset.preco), 0);
+
+            document.getElementById("valor-selecionado").textContent = formatarPreco(totalSelecionado);
+
+            checkboxes.forEach((cb) => {
+                const label = cb.closest(".opcao-brinde");
+                const precoItem = Number(cb.dataset.preco);
+                label.classList.toggle("selecionado", cb.checked);
+
+                if (!cb.checked && totalSelecionado + precoItem > LIMITE_BRINDE) {
+                    cb.disabled = true;
+                    label.classList.add("bloqueado");
+                } else {
+                    cb.disabled = false;
+                    label.classList.remove("bloqueado");
+                }
+            });
+        }
+
+        function fecharModalResgate() {
+            document.getElementById("modal-brindes").classList.remove("ativo");
+        }
+
+        function fecharModalFora(event) {
+            if (event.target.id === "modal-brindes") {
+                fecharModalResgate();
+            }
+        }
+
+        function confirmarEscolhaBrindes() {
+            const selecionados = document.querySelectorAll('input[name="brinde"]:checked');
+            if (selecionados.length === 0) {
+                exibirToast("Selecione pelo menos um produto de brinde.");
+                return;
+            }
+
+            const carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+
+            selecionados.forEach((checkbox, idx) => {
+                const produtoObj = produtosBrindeDisponiveis.find((p) => p.id === checkbox.value);
+                if (produtoObj) {
+                    carrinho.push({
+                        id: 9500 + idx + Math.floor(Math.random() * 100),
+                        nome: `${produtoObj.nome} (Brinde Fidelidade)`,
+                        preco: 0.00,
+                        quantidade: 1,
+                        unidade: "un",
+                        imagem: produtoObj.imagem
+                    });
+                }
+            });
+
+            localStorage.setItem("carrinho", JSON.stringify(carrinho));
+            localStorage.setItem("cupom_aplicado", "FIDELIDADE100");
+            salvarPontos(0);
+            renderizarCartao();
+            fecharModalResgate();
+            atualizarContadorCarrinho();
+
+            exibirToast("🎁 Brindes adicionados ao carrinho!");
+
+            setTimeout(() => {
+                window.location.href = "carrinho.html";
+            }, 1300);
+        }
+
+        let toastTimer = null;
+        function exibirToast(mensagem) {
+            const toast = document.getElementById("toast-notificacao");
+            if (!toast) return;
+            clearTimeout(toastTimer);
+            toast.textContent = mensagem;
+            toast.classList.add("ativo");
+            toastTimer = setTimeout(() => {
+                toast.classList.remove("ativo");
+            }, 2500);
+        }
+
+        function atualizarContadorCarrinho() {
+            const carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+            const totalItens = carrinho.reduce((acc, item) => acc + (Number(item.quantidade) || 1), 0);
+            const badge = document.getElementById("badge-carrinho");
+            if (badge) {
+                if (totalItens > 0) {
+                    badge.textContent = totalItens;
+                    badge.style.display = "flex";
+                } else {
+                    badge.style.display = "none";
+                }
+            }
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            renderizarCartao();
+            verificarNotificacaoPonto();
+            atualizarContadorCarrinho();
+        });
+
+        window.addEventListener("pageshow", atualizarContadorCarrinho);
+    </script>
+
+</body>
+
+</html>

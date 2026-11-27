@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reels de Doces - Hortifruti</title>
+
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- Link para o CSS global -->
+    <link rel="stylesheet" href="../Css/style.css">
+
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-dark: #1b5e20;
+            --bg: #121212;
+            --text-light: #ffffff;
+            --radius: 20px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            font-family: system-ui, -apple-system, sans-serif;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* LAYOUT ESTILO INSTAGRAM / TIKTOK REELS */
+        .app-reels {
+            width: 100%;
+            max-width: 405px;
+            height: 100vh;
+            max-height: 850px;
+            background: #000;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            border-radius: var(--radius);
+        }
+
+        @media (max-width: 480px) {
+            .app-reels {
+                max-width: 100%;
+                height: 100vh;
+                max-height: 100vh;
+                border-radius: 0;
+                box-shadow: none;
+            }
+        }
+
+        /* CABEÇALHO TRANSPARENTE */
+        header.cabecalho-reels {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+        }
+
+        .voltar-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            text-decoration: none;
+            backdrop-filter: blur(5px);
+            transition: background 0.2s;
+        }
+
+        .voltar-btn:hover {
+            background-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .cabecalho-reels h1 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* CONTAINER DE REELS SCROLLÁVEL */
+        .reels-container {
+            flex: 1;
+            height: 100%;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scrollbar-width: none;
+        }
+
+        .reels-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* CADA ITEM DE REEL */
+        .reel-item {
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #111;
+        }
+
+        .reel-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        /* ÍCONE CENTRAL DE PLAY/PAUSE ANIMADO */
+        .icone-estado {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            font-size: 3.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            background: rgba(0, 0, 0, 0.4);
+            padding: 18px;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            z-index: 10;
+        }
+
+        .icone-estado.mostrar {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        /* BOTÃO DE MUTE FLUTUANTE */
+        .btn-mute {
+            position: absolute;
+            top: 75px;
+            right: 16px;
+            background: rgba(0, 0, 0, 0.5);
+            border: none;
+            color: white;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+            z-index: 20;
+        }
+
+        /* OVERLAY DE INFORMAÇÕES E BOTÕES */
+        .reel-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 16px;
+            padding-bottom: 24px;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.4), transparent);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 12px;
+            z-index: 15;
+        }
+
+        .reel-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            color: white;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+        }
+
+        .reel-autor {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .reel-autor i {
+            font-size: 1.5rem;
+        }
+
+        .reel-titulo {
+            font-size: 1rem;
+            font-weight: 800;
+        }
+
+        .reel-descricao {
+            font-size: 0.8rem;
+            line-height: 1.3;
+            opacity: 0.95;
+        }
+
+        .btn-ver-receita {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #e91e63;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            width: fit-content;
+            margin-top: 2px;
+            box-shadow: 0 2px 8px rgba(233, 30, 99, 0.4);
+            transition: background 0.2s;
+        }
+
+        .btn-ver-receita:hover {
+            background: #d81b60;
+        }
+
+        /* AÇÕES LATERAIS (CURTIR, COMPARTILHAR) */
+        .reel-acoes {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .btn-acao {
+            background: none;
+            border: none;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            font-size: 1.3rem;
+            transition: transform 0.2s;
+        }
+
+        .btn-acao i {
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+            transition: color 0.2s, transform 0.2s;
+        }
+
+        .btn-acao span {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+        }
+
+        .btn-acao.curtido i {
+            color: #e91e63;
+            transform: scale(1.2);
+        }
+
+        .btn-acao:active {
+            transform: scale(1.1);
+        }
+
+        /* MODAL DE RECEITA MELHORADA */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(3px);
+        }
+
+        .modal-overlay.ativo {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-conteudo {
+            background: #ffffff;
+            color: #2b2b2b;
+            width: 100%;
+            max-width: 405px;
+            border-radius: 24px 24px 0 0;
+            padding: 20px;
+            max-height: 75vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            transform: translateY(100%);
+            transition: transform 0.3s cubic-bezier(0.1, 1, 0.1, 1);
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.3);
+        }
+
+        .modal-overlay.ativo .modal-conteudo {
+            transform: translateY(0);
+        }
+
+        .modal-topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .modal-topo h3 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #c2185b;
+        }
+
+        .btn-fechar {
+            background: #f5f5f5;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+            transition: background 0.2s;
+        }
+
+        .btn-fechar:hover {
+            background: #e0e0e0;
+        }
+
+        .modal-bloco {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 0.85rem;
+            line-height: 1.45;
+        }
+
+        .modal-bloco h4 {
+            font-weight: 700;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-reels">
+
+        <!-- CABEÇALHO TRANSPARENTE -->
+        <header class="cabecalho-reels">
+            <a href="../telas/docuras.html" class="voltar-btn" aria-label="Voltar">
+                <i class="fa-solid fa-chevron-left"></i>
+            </a>
+            <h1>Reels de Doçuras</h1>
+            <div style="width: 38px;"></div>
+        </header>
+
+        <!-- FEED DE REELS -->
+        <div class="reels-container" id="reelsContainer">
+
+            <!-- REEL 1: BOMBOM DE UVA -->
+            <div class="reel-item">
+                <video loop playsinline onclick="controlarVideo(this)">
+                    <source src="../assets/WhatsApp Video 2026-10-27 at 13.24.28.mp4" type="video/mp4">
+                    Seu navegador não suporta vídeos.
+                </video>
+                <div class="icone-estado"><i class="fa-solid fa-play"></i></div>
+                <button class="btn-mute" onclick="alternarMute(this, event)" title="Ativar/Desativar Som">
+                    <i class="fa-solid fa-volume-xmark"></i>
+                </button>
+
+                <div class="reel-overlay">
+                    <div class="reel-info">
+                        <div class="reel-autor">
+                            <i class="fa-solid fa-user-circle" style="color: #e91e63;"></i>
+                            <span>Igor Rocha</span>
+                        </div>
+                        <h2 class="reel-titulo">Bombom de Uva Cremoso</h2>
+                        <p class="reel-descricao">O docinho mais fácil e gostoso com creme de Ninho e chocolate crocante.</p>
+                        <button class="btn-ver-receita" onclick="abrirModal(1)">
+                            <i class="fa-solid fa-utensils"></i> Ver Passo a Passo
+                        </button>
+                    </div>
+
+                    <div class="reel-acoes">
+                        <button class="btn-acao" onclick="curtir(this, event)">
+                            <i class="fa-solid fa-heart"></i>
+                            <span class="contador-curtidas">12.4k</span>
+                        </button>
+                        <button class="btn-acao" onclick="compartilhar()">
+                            <i class="fa-solid fa-share"></i>
+                            <span>Enviar</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REEL 2: COPO DE CHOCOLATE COM MARACUJÁ -->
+            <div class="reel-item">
+                <video loop playsinline onclick="controlarVideo(this)">
+                    <source src="../assets/maracuja copo.mp4" type="video/mp4">
+                    Seu navegador não suporta vídeos.
+                </video>
+                <div class="icone-estado"><i class="fa-solid fa-play"></i></div>
+                <button class="btn-mute" onclick="alternarMute(this, event)" title="Ativar/Desativar Som">
+                    <i class="fa-solid fa-volume-xmark"></i>
+                </button>
+
+                <div class="reel-overlay">
+                    <div class="reel-info">
+                        <div class="reel-autor">
+                            <i class="fa-solid fa-user-circle" style="color: #e91e63;"></i>
+                            <span>Receitas Práticas</span>
+                        </div>
+                        <h2 class="reel-titulo">Copo Comestível de Maracujá</h2>
+                        <p class="reel-descricao">Copinho de chocolate com mousse cremoso e geleia artesanal.</p>
+                        <button class="btn-ver-receita" onclick="abrirModal(2)">
+                            <i class="fa-solid fa-utensils"></i> Ver Passo a Passo
+                        </button>
+                    </div>
+
+                    <div class="reel-acoes">
+                        <button class="btn-acao" onclick="curtir(this, event)">
+                            <i class="fa-solid fa-heart"></i>
+                            <span class="contador-curtidas">18.9k</span>
+                        </button>
+                        <button class="btn-acao" onclick="compartilhar()">
+                            <i class="fa-solid fa-share"></i>
+                            <span>Enviar</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REEL 3: BOLO NA TRAVESSA DE MORANGO -->
+            <div class="reel-item">
+                <video loop playsinline onclick="controlarVideo(this)">
+                    <source src="../assets/bolo de chocolate com morango.mp4" type="video/mp4">
+                    Seu navegador não suporta vídeos.
+                </video>
+                <div class="icone-estado"><i class="fa-solid fa-play"></i></div>
+                <button class="btn-mute" onclick="alternarMute(this, event)" title="Ativar/Desativar Som">
+                    <i class="fa-solid fa-volume-xmark"></i>
+                </button>
+
+                <div class="reel-overlay">
+                    <div class="reel-info">
+                        <div class="reel-autor">
+                            <i class="fa-solid fa-user-circle" style="color: #e91e63;"></i>
+                            <span>Receitas de Travessa</span>
+                        </div>
+                        <h2 class="reel-titulo">Sobremesa na Travessa de Morango</h2>
+                        <p class="reel-descricao">Camadas generosas de bolo de chocolate, creme cremoso e morangos frescos.</p>
+                        <button class="btn-ver-receita" onclick="abrirModal(3)">
+                            <i class="fa-solid fa-utensils"></i> Ver Passo a Passo
+                        </button>
+                    </div>
+
+                    <div class="reel-acoes">
+                        <button class="btn-acao" onclick="curtir(this, event)">
+                            <i class="fa-solid fa-heart"></i>
+                            <span class="contador-curtidas">19.2k</span>
+                        </button>
+                        <button class="btn-acao" onclick="compartilhar()">
+                            <i class="fa-solid fa-share"></i>
+                            <span>Enviar</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REEL 4: BOLO NO POTE NINHO COM BRIGADEIRO E MORANGO -->
+            <div class="reel-item">
+                <video loop playsinline onclick="controlarVideo(this)">
+                    <source src="../assets/WhatsApp Video 2026-10-29 at 09.54.44 (1).mp4" type="video/mp4">
+                    Seu navegador não suporta vídeos.
+                </video>
+                <div class="icone-estado"><i class="fa-solid fa-play"></i></div>
+                <button class="btn-mute" onclick="alternarMute(this, event)" title="Ativar/Desativar Som">
+                    <i class="fa-solid fa-volume-xmark"></i>
+                </button>
+
+                <div class="reel-overlay">
+                    <div class="reel-info">
+                        <div class="reel-autor">
+                            <i class="fa-solid fa-user-circle" style="color: #e91e63;"></i>
+                            <span>Wytorya Sousa</span>
+                        </div>
+                        <h2 class="reel-titulo">Bolo no Pote Ninho com Morango</h2>
+                        <p class="reel-descricao">Massa fofinha de chocolate intercalada com recheio de leite Ninho e brigadeiro cremoso.</p>
+                        <button class="btn-ver-receita" onclick="abrirModal(4)">
+                            <i class="fa-solid fa-utensils"></i> Ver Passo a Passo
+                        </button>
+                    </div>
+
+                    <div class="reel-acoes">
+                        <button class="btn-acao" onclick="curtir(this, event)">
+                            <i class="fa-solid fa-heart"></i>
+                            <span class="contador-curtidas">24.1k</span>
+                        </button>
+                        <button class="btn-acao" onclick="compartilhar()">
+                            <i class="fa-solid fa-share"></i>
+                            <span>Enviar</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REEL 5: VULCONZINHOS -->
+            <div class="reel-item">
+                <video loop playsinline onclick="controlarVideo(this)">
+                    <source src="../assets/WhatsApp Video 2026-10-29 at 09.54.38.mp4" type="video/mp4">
+                    Seu navegador não suporta vídeos.
+                </video>
+                <div class="icone-estado"><i class="fa-solid fa-play"></i></div>
+                <button class="btn-mute" onclick="alternarMute(this, event)" title="Ativar/Desativar Som">
+                    <i class="fa-solid fa-volume-xmark"></i>
+                </button>
+
+                <div class="reel-overlay">
+                    <div class="reel-info">
+                        <div class="reel-autor">
+                            <i class="fa-solid fa-user-circle" style="color: #e91e63;"></i>
+                            <span>Wytorya Sousa</span>
+                        </div>
+                        <h2 class="reel-titulo">Vulconzinhos Gourmet</h2>
+                        <p class="reel-descricao">Mini bolinhos vulcão perfeitos para vender com coberturas variadas[cite: 3].</p>
+                        <button class="btn-ver-receita" onclick="abrirModal(5)">
+                            <i class="fa-solid fa-utensils"></i> Ver Passo a Passo
+                        </button>
+                    </div>
+
+                    <div class="reel-acoes">
+                        <button class="btn-acao" onclick="curtir(this, event)">
+                            <i class="fa-solid fa-heart"></i>
+                            <span class="contador-curtidas">15.3k</span>
+                        </button>
+                        <button class="btn-acao" onclick="compartilhar()">
+                            <i class="fa-solid fa-share"></i>
+                            <span>Enviar</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REEL 6: BOLO PUDIM NO POTE -->
+            <div class="reel-item">
+                <video loop playsinline onclick="controlarVideo(this)">
+                    <source src="../assets/WhatsApp Video 2026-10-29 at 09.52.19.mp4" type="video/mp4">
+                    Seu navegador não suporta vídeos.
+                </video>
+                <div class="icone-estado"><i class="fa-solid fa-play"></i></div>
+                <button class="btn-mute" onclick="alternarMute(this, event)" title="Ativar/Desativar Som">
+                    <i class="fa-solid fa-volume-xmark"></i>
+                </button>
+
+                <div class="reel-overlay">
+                    <div class="reel-info">
+                        <div class="reel-autor">
+                            <i class="fa-solid fa-user-circle" style="color: #e91e63;"></i>
+                            <span>Wytorya Sousa</span>
+                        </div>
+                        <h2 class="reel-titulo">Bolo Pudim no Pote</h2>
+                        <p class="reel-descricao">A combinação perfeita de bolo fofinho e pudim cremoso em camadas no potinho[cite: 4].</p>
+                        <button class="btn-ver-receita" onclick="abrirModal(6)">
+                            <i class="fa-solid fa-utensils"></i> Ver Passo a Passo
+                        </button>
+                    </div>
+
+                    <div class="reel-acoes">
+                        <button class="btn-acao" onclick="curtir(this, event)">
+                            <i class="fa-solid fa-heart"></i>
+                            <span class="contador-curtidas">21.5k</span>
+                        </button>
+                        <button class="btn-acao" onclick="compartilhar()">
+                            <i class="fa-solid fa-share"></i>
+                            <span>Enviar</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- MODAL DE RECEITAS -->
+        <div class="modal-overlay" id="modalReceita" onclick="fecharModalFora(event)">
+            <div class="modal-conteudo">
+                <div class="modal-topo">
+                    <h3 id="modalTitulo">Nome da Receita</h3>
+                    <button class="btn-fechar" onclick="fecharModal()"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="modal-bloco">
+                    <h4><i class="fa-solid fa-basket-shopping"></i> Ingredientes:</h4>
+                    <p id="modalIngredientes">Carregando...</p>
+                </div>
+                <div class="modal-bloco">
+                    <h4><i class="fa-solid fa-fire"></i> Modo de Preparo:</h4>
+                    <p id="modalPreparo">Carregando...</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const receitas = {
+            1: {
+                titulo: "Bombom de Uva Cremoso",
+                ingredientes: "1 lata de leite condensado, 4 colheres de leite em pó, 1 caixa de creme de leite, 1 colher de manteiga, 1 caixinha de uvas verdes sem semente higienizadas e 200g de chocolate meio amargo derretido.",
+                preparo: "Misture o leite condensado, leite em pó, creme de leite e manteiga na panela até dar ponto de brigadeiro. Deixe esfriar, misture as uvas, molde porções sobre papel manteiga e leve para gelar. Banhe no chocolate derretido e deixe firmar."
+            },
+            2: {
+                titulo: "Copo Comestível com Mousse de Maracujá",
+                ingredientes: "250g de chocolate fracionado ao leite, 1 leite condensado, 1 creme de leite, polpa de 1 maracujá, 2 colheres de leite em pó e geleia de maracujá para finalizar.",
+                preparo: "Derreta o chocolate e faça camadinhas dentro de copos descartáveis, levando ao congelador. Bata no liquidificador o leite condensado, creme de leite, maracujá e leite em pó. Desenforme o copo de chocolate, preencha com a mousse e cubra com a geleia."
+            },
+            3: {
+                titulo: "Sobremesa na Travessa de Morango",
+                ingredientes: "Massa de bolo de chocolate esmigalhada[cite: 1], creme branco/Ninho, morangos frescos picados e ganache de chocolate.",
+                preparo: "Monte em camadas em uma travessa de vidro: comece polvilhando a massa de chocolate, adicione os morangos picados, cubra com o creme branco, repita as camadas e finalize com ganache de chocolate e morangos no topo[cite: 1]."
+            },
+            4: {
+                titulo: "Bolo no Pote Ninho com Morango",
+                ingredientes: "Massa de chocolate (ovos, açúcar, manteiga, cacau em pó, leite, farinha de trigo, fermento), recheio de brigadeiro tradicional, recheio de leite Ninho cremoso, morangos picados e calda para umedecer[cite: 2].",
+                preparo: "Asse a massa de chocolate e esmigalhe[cite: 2]. Prepare os recheios separadamente[cite: 2]. Em potinhos, faça camadas intercaladas de massa umedecida, morangos picados, creme de Ninho e brigadeiro, decorando com granulado e morango no topo[cite: 2]."
+            },
+            5: {
+                titulo: "Vulconzinhos Gourmet",
+                ingredientes: "Massa branca para bolinhos (ovos, açúcar, manteiga, água, farinha de trigo, fermento), coberturas de leite Ninho, Nutella, brigadeiro e morangos para decorar[cite: 3].",
+                preparo: "Bata os ovos, manteiga e açúcar, adicione a água, farinha peneirada e fermento[cite: 3]. Asse em forminhas próprias para mini vulcão[cite: 3]. Desenforme, recheie o centro com as coberturas escolhidas e finalize com morangos[cite: 3]."
+            },
+            6: {
+                titulo: "Bolo Pudim no Pote",
+                ingredientes: "Massa de bolo fofinha, mini pudins prontos assados em forminhas com calda de caramelo[cite: 4], e doce de leite de mangueira/saco para montagem.",
+                preparo: "Coloque uma camada de bolo no fundo do pote, adicione o doce de leite[cite: 4] e acomode o mini pudim por cima com a calda[cite: 4], criando um visual incrível de bolo pudim em camadas[cite: 4]."
+            }
+        };
+
+        function controlarVideo(video) {
+            const icone = video.parentElement.querySelector('.icone-estado');
+            const iconeInterno = icone.querySelector('i');
+
+            if (video.paused) {
+                video.play();
+                iconeInterno.className = "fa-solid fa-play";
+            } else {
+                video.pause();
+                iconeInterno.className = "fa-solid fa-pause";
+            }
+
+            icone.classList.add('mostrar');
+            setTimeout(() => {
+                icone.classList.remove('mostrar');
+            }, 600);
+        }
+
+        function alternarMute(btn, event) {
+            event.stopPropagation();
+            const video = btn.parentElement.querySelector('video');
+            const icone = btn.querySelector('i');
+
+            video.muted = !video.muted;
+            if (video.muted) {
+                icone.className = "fa-solid fa-volume-xmark";
+            } else {
+                icone.className = "fa-solid fa-volume-high";
+            }
+        }
+
+        function curtir(btn, event) {
+            event.stopPropagation();
+            btn.classList.toggle('curtido');
+            const span = btn.querySelector('.contador-curtidas');
+            let valorAtual = parseFloat(span.textContent);
+            
+            if (btn.classList.contains('curtido')) {
+                span.textContent = (valorAtual + 0.1).toFixed(1) + 'k';
+            } else {
+                span.textContent = (valorAtual - 0.1).toFixed(1) + 'k';
+            }
+        }
+
+        function compartilhar() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Reels de Doçuras',
+                    url: window.location.href
+                });
+            } else {
+                alert('Link copiado para a área de transferência!');
+            }
+        }
+
+        function abrirModal(id) {
+            const item = receitas[id];
+            if (!item) return;
+
+            document.getElementById('modalTitulo').textContent = item.titulo;
+            document.getElementById('modalIngredientes').textContent = item.ingredientes;
+            document.getElementById('modalPreparo').textContent = item.preparo;
+            document.getElementById('modalReceita').classList.add('ativo');
+        }
+
+        function fecharModal() {
+            document.getElementById('modalReceita').classList.remove('ativo');
+        }
+
+        function fecharModalFora(e) {
+            if (e.target.id === 'modalReceita') fecharModal();
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const video = entry.target.querySelector('video');
+                const btnMute = entry.target.querySelector('.btn-mute i');
+                
+                if (entry.isIntersecting) {
+                    video.muted = true;
+                    video.play().catch(() => {});
+                    btnMute.className = "fa-solid fa-volume-xmark";
+                } else {
+                    video.pause();
+                    video.currentTime = 0;
+                }
+            });
+        }, { threshold: 0.65 });
+
+        document.querySelectorAll('.reel-item').forEach(item => {
+            observer.observe(item);
+        });
+    </script>
+
+</body>
+
+</html>

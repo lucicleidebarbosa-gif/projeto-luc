@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sacola Surpresa Misteriosa - Hortifruti</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- Google Fonts Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-light: #e8f5e9;
+            --primary-dark: #1b5e20;
+            --accent: #ff9800;
+            --bg-color: #f6f8f6;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border-color: #f0f0f0;
+            --danger: #ef4444;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+            --radius-sm: 12px;
+            --radius-md: 20px;
+        }
+
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --primary-light: #1e3a29;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #cbd5e1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-main);
+            transition: background-color 0.3s ease;
+        }
+
+        .app {
+            width: 100%;
+            max-width: 430px;
+            height: 100vh;
+            max-height: 932px;
+            background-color: var(--bg-color);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        @media (min-width: 480px) {
+            .app {
+                border-radius: 36px;
+                height: 90vh;
+            }
+        }
+
+        .app-content {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 110px;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px 12px;
+            background-color: var(--bg-color);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .btn-voltar, .btn-icon-top {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.1rem;
+            text-decoration: none;
+        }
+
+        .header h1 {
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .sacola-banner {
+            margin: 12px 20px;
+            background: linear-gradient(135deg, var(--accent) 0%, #e65100 100%);
+            border-radius: var(--radius-md);
+            padding: 18px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .sacola-banner i {
+            font-size: 2.2rem;
+            color: #ffe0b2;
+        }
+
+        /* Container do Card Misterioso */
+        .secao-misterio {
+            margin: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card-misterioso {
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            border: 2px dashed var(--accent);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .caixa-imagem-misterio {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body.dark-mode .caixa-imagem-misterio {
+            background: linear-gradient(135deg, #334155 0%, #1e293b 100%);
+        }
+
+        .caixa-imagem-misterio img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .icone-interrogacao {
+            font-size: 4.5rem;
+            color: var(--accent);
+            animation: flutuar 2s infinite ease-in-out;
+        }
+
+        @keyframes flutuar {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-8px) scale(1.05); }
+        }
+
+        .conteudo-misterio {
+            padding: 20px;
+            text-align: left;
+        }
+
+        .conteudo-misterio h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            text-align: center;
+        }
+
+        .desc-principal {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            line-height: 1.4;
+            text-align: center;
+        }
+
+        /* Caixa de Itens Inclusos */
+        .caixa-itens-inclusos {
+            display: none;
+            background-color: var(--primary-light);
+            border: 1px dashed var(--primary);
+            border-radius: var(--radius-sm);
+            padding: 12px;
+            margin-bottom: 14px;
+        }
+
+        .caixa-itens-inclusos h5 {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .caixa-itens-inclusos ul {
+            list-style: none;
+            font-size: 0.78rem;
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        .caixa-itens-inclusos ul li {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .detalhes-revelados {
+            display: none;
+            justify-content: space-between;
+            background-color: var(--bg-color);
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 16px;
+            font-size: 0.8rem;
+        }
+
+        .area-preco-revelado {
+            display: none;
+            align-items: baseline;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .preco-de {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+
+        .preco-por {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .btn-acao-misterio {
+            width: 100%;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(255, 152, 0, 0.3);
+            transition: all 0.2s;
+        }
+
+        .btn-acao-misterio:active {
+            transform: scale(0.97);
+        }
+
+        .btn-sortear-outra {
+            width: 100%;
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .btn-sortear-outra:active {
+            background-color: var(--primary-light);
+            transform: scale(0.97);
+        }
+
+        /* Menu Flutuante */
+        .menu {
+            position: absolute;
+            bottom: 12px;
+            left: 16px;
+            right: 16px;
+            height: 72px;
+            background-color: var(--card-bg);
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            border-radius: 28px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+            z-index: 20;
+        }
+
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.72rem;
+            font-weight: 500;
+            gap: 4px;
+            position: relative;
+        }
+
+        .menu-item i { font-size: 1.25rem; }
+        .menu-item.ativo { color: var(--primary); font-weight: 700; }
+
+        .badge-carrinho {
+            position: absolute;
+            top: -2px;
+            right: 18%;
+            background-color: var(--danger);
+            color: white;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 1px 5px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        /* Toast */
+        .toast {
+            position: absolute;
+            bottom: 95px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #1e293b;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 100;
+        }
+
+        .toast.visible {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="app">
+        <div class="app-content">
+            <header class="header">
+                <a href="categorias.html" class="btn-voltar" aria-label="Voltar">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+                <h1>Sacola Surpresa 🎁</h1>
+                <button class="btn-icon-top" onclick="alternarModoEscuro()" aria-label="Modo Escuro">
+                    <i class="fa-solid fa-moon" id="icone-tema"></i>
+                </button>
+            </header>
+
+            <div class="sacola-banner">
+                <i class="fa-solid fa-dice-d6"></i>
+                <div>
+                    <h3 style="font-size: 1rem;">O que virá hoje?</h3>
+                    <p style="font-size: 0.75rem;">Sorteie para descobrir qual combo surpresa de hortifrúti reservamos para você!</p>
+                </div>
+            </div>
+
+            <!-- CARD DE MISTÉRIO / REVELAÇÃO -->
+            <section class="secao-misterio">
+                <div class="card-misterioso" id="card-misterio">
+                    <div class="caixa-imagem-misterio" id="caixa-img">
+                        <i class="fa-solid fa-circle-question icone-interrogacao" id="icone-interrogacao"></i>
+                        <img id="img-revelada" src="" alt="Sacola Sorteada">
+                    </div>
+
+                    <div class="conteudo-misterio">
+                        <h3 id="titulo-misterio">Sacola Misteriosa</h3>
+                        <p class="desc-principal" id="desc-misterio">Clique no botão abaixo para testar a sorte e revelar os itens exclusivos da sua sacola!</p>
+
+                        <!-- LISTA DE ITENS INCLUSOS NA SACOLA -->
+                        <div class="caixa-itens-inclusos" id="caixa-itens">
+                            <h5><i class="fa-solid fa-basket-shopping"></i> O que vem nesta sacola:</h5>
+                            <ul id="lista-itens"></ul>
+                        </div>
+
+                        <div class="detalhes-revelados" id="detalhes-revelados">
+                            <span>Peso Aprox: <strong id="peso-misterio">--</strong></span>
+                            <span>Economia: <strong id="desconto-misterio" style="color: var(--primary);">--</strong></span>
+                        </div>
+
+                        <div class="area-preco-revelado" id="preco-area-revelado">
+                            <span class="preco-de" id="preco-antigo">--</span>
+                            <span class="preco-por" id="preco-atual">--</span>
+                        </div>
+
+                        <button class="btn-acao-misterio" id="btn-misterio" onclick="processarCliqueMisterioso()">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Revelar Minha Sacola
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Botão de Sortear Outra -->
+                <button class="btn-sortear-outra" id="btn-sortear-outra" onclick="revelarSacola()">
+                    <i class="fa-solid fa-dice"></i> Sortear Outra Sacola
+                </button>
+            </section>
+        </div>
+
+        <!-- BARRA INFERIOR -->
+        <nav class="menu">
+            <a href="index.html" class="menu-item">
+                <i class="fa-solid fa-house"></i>
+                <span>Início</span>
+            </a>
+            <a href="categorias.html" class="menu-item ativo">
+                <i class="fa-solid fa-list"></i>
+                <span>Categorias</span>
+            </a>
+            <a href="carrinho.html" class="menu-item">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Carrinho</span>
+                <span class="badge-carrinho" id="badge-carrinho">0</span>
+            </a>
+            <a href="favoritos.html" class="menu-item">
+                <i class="fa-regular fa-heart"></i>
+                <span>Favoritos</span>
+            </a>
+            <a href="perfil.html" class="menu-item">
+                <i class="fa-regular fa-user"></i>
+                <span>Perfil</span>
+            </a>
+        </nav>
+
+        <div id="toast" class="toast">
+            <i class="fa-solid fa-circle-info"></i>
+            <span id="toast-msg">Notificação</span>
+        </div>
+    </main>
+
+    <script>
+        // Banco com as fotos originais e limpas restauradas
+        const bancoSacolas = [
+            {
+                nome: "Sacola Verde & Folhas",
+                desc: "Hortaliças frescas e temperos verdes colhidos nas primeiras horas da manhã.",
+                itens: [
+                    "1 Unid. Alface Crespa Orgânica",
+                    "1 Maço de Rúcula Fresca",
+                    "1 Maço de Couve Manteiga",
+                    "1 Maço Misto (Salsa e Cebolinha)"
+                ],
+                peso: "1.2 kg",
+                desconto: "-50% OFF",
+                precoAntigo: "R$ 29,90",
+                precoAtual: 14.90,
+                img: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&q=80&w=500"
+            },
+            {
+                nome: "Sacola Fruttata da Estação",
+                desc: "Mix de frutas bem maduras prontas para consumo imediato (mamão, banana, maçã).",
+                itens: [
+                    "1 Unid. Mamão Formosa Maduro",
+                    "4 Unid. Bananas Prata",
+                    "3 Unid. Maçãs Gala Redondas",
+                    "1 Cacho de Uvas Verdes"
+                ],
+                peso: "2.5 kg",
+                desconto: "-60% OFF",
+                precoAntigo: "R$ 39,90",
+                precoAtual: 15.90,
+                img: "https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&q=80&w=500"
+            },
+            {
+                nome: "Sacola Mista Família",
+                desc: "Combo variado contendo tubérculos, raízes, batatas e hortaliças frescas.",
+                itens: [
+                    "1.0 kg de Batata Monalisa",
+                    "500g de Cenoura Selecionada",
+                    "500g de Tomate Italiano",
+                    "1 Maço de Brocolis ou Couve-Flor"
+                ],
+                peso: "3.0 kg",
+                desconto: "-45% OFF",
+                precoAntigo: "R$ 45,00",
+                precoAtual: 24.90,
+                img: "https://images.unsplash.com/photo-1597362925123-77861dcf3bc7?auto=format&fit=crop&q=80&w=500"
+            },
+            {
+                nome: "Sacola Detox & Saúde",
+                desc: "Ingredientes selecionados para sucos funcionais: couve, limão, gengibre e abacaxi.",
+                itens: [
+                    "1/2 Abacaxi Pérola Doce",
+                    "4 Unid. Limões Taiti Suculentos",
+                    "1 Raiz de Gengibre Fresco",
+                    "1 Maço de Couve Folha"
+                ],
+                peso: "1.8 kg",
+                desconto: "-55% OFF",
+                precoAntigo: "R$ 34,90",
+                precoAtual: 15.70,
+                img: "https://images.unsplash.com/photo-1550989460-0adf9ea622e2?auto=format&fit=crop&q=80&w=500"
+            },
+            {
+                nome: "Sacola Raízes da Terra",
+                desc: "Seleção especial de mandioca, inhame, batata-doce e cenoura de primeira.",
+                itens: [
+                    "1.0 kg de Mandioca Descascada",
+                    "800g de Batata-Doce Roxa",
+                    "500g de Inhame Amarelo",
+                    "500g de Cenoura"
+                ],
+                peso: "2.8 kg",
+                desconto: "-40% OFF",
+                precoAntigo: "R$ 32,00",
+                precoAtual: 19.20,
+                img: "https://images.unsplash.com/photo-1518977676601-b5ff321036b9?auto=format&fit=crop&q=80&w=500"
+            },
+            {
+                nome: "Sacola Tropical Premium",
+                desc: "Frutas exóticas e selecionadas da estação com aroma incomparável.",
+                itens: [
+                    "1 Unid. Manga Palmer Suculenta",
+                    "2 Unid. Maracujás Azedos",
+                    "1 Cacho de Uvas Roxas",
+                    "3 Unid. Cajus ou Goiabas"
+                ],
+                peso: "2.0 kg",
+                desconto: "-50% OFF",
+                precoAntigo: "R$ 48,00",
+                precoAtual: 24.00,
+                img: "https://images.unsplash.com/photo-1619566636858-adf3ef46400b?auto=format&fit=crop&q=80&w=500"
+            }
+        ];
+
+        let sacolaAtualSorteada = null;
+        let estadoRevelado = false;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const temaSalvo = localStorage.getItem('tema');
+            if (temaSalvo === 'dark') {
+                document.body.classList.add('dark-mode');
+                document.getElementById('icone-tema').className = 'fa-solid fa-sun';
+            }
+            atualizarContadorCarrinho();
+        });
+
+        function processarCliqueMisterioso() {
+            if (!estadoRevelado) {
+                revelarSacola();
+            } else {
+                adicionarSacolaSorteadaAoCarrinho();
+            }
+        }
+
+        function revelarSacola() {
+            const iconeInterrogacao = document.getElementById('icone-interrogacao');
+            const btn = document.getElementById('btn-misterio');
+            const btnSortearOutra = document.getElementById('btn-sortear-outra');
+            
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Girando a Sorte...`;
+            iconeInterrogacao.style.display = 'block';
+            document.getElementById('img-revelada').style.display = 'none';
+
+            let contadorIcones = 0;
+            const iconesTemp = ['fa-apple-whole', 'fa-carrot', 'fa-lemon', 'fa-basket-shopping', 'fa-seedling'];
+            const intervaloAnimacao = setInterval(() => {
+                iconeInterrogacao.className = `fa-solid ${iconesTemp[contadorIcones % iconesTemp.length]} icone-interrogacao`;
+                contadorIcones++;
+            }, 150);
+
+            setTimeout(() => {
+                clearInterval(intervaloAnimacao);
+
+                const indice = Math.floor(Math.random() * bancoSacolas.length);
+                sacolaAtualSorteada = bancoSacolas[indice];
+
+                // Atualiza imagem e textos
+                document.getElementById('img-revelada').src = sacolaAtualSorteada.img;
+                document.getElementById('img-revelada').style.display = 'block';
+                iconeInterrogacao.style.display = 'none';
+
+                document.getElementById('titulo-misterio').textContent = `🎉 ${sacolaAtualSorteada.nome}`;
+                document.getElementById('desc-misterio').textContent = sacolaAtualSorteada.desc;
+                document.getElementById('peso-misterio').textContent = sacolaAtualSorteada.peso;
+                document.getElementById('desconto-misterio').textContent = sacolaAtualSorteada.desconto;
+                document.getElementById('preco-antigo').textContent = sacolaAtualSorteada.precoAntigo;
+                document.getElementById('preco-atual').textContent = `R$ ${sacolaAtualSorteada.precoAtual.toFixed(2).replace('.', ',')}`;
+
+                // Lista de itens
+                const listaUl = document.getElementById('lista-itens');
+                listaUl.innerHTML = '';
+                sacolaAtualSorteada.itens.forEach(item => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `<i class="fa-solid fa-check" style="color: var(--primary);"></i> ${item}`;
+                    listaUl.appendChild(li);
+                });
+
+                document.getElementById('caixa-itens').style.display = 'block';
+                document.getElementById('detalhes-revelados').style.display = 'flex';
+                document.getElementById('preco-area-revelado').style.display = 'flex';
+                document.getElementById('card-misterio').style.borderStyle = 'solid';
+
+                btn.disabled = false;
+                btn.style.backgroundColor = 'var(--primary)';
+                btn.innerHTML = `<i class="fa-solid fa-bag-shopping"></i> Comprar Esta Sacola`;
+                
+                btnSortearOutra.style.display = 'flex';
+                estadoRevelado = true;
+                mostrarToast(`🎉 Sorteio concluído: ${sacolaAtualSorteada.nome}!`);
+            }, 1500);
+        }
+
+        function adicionarSacolaSorteadaAoCarrinho() {
+            if (!sacolaAtualSorteada) return;
+
+            let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+            let itemExistente = carrinho.find(item => item.nome === sacolaAtualSorteada.nome);
+
+            if (itemExistente) {
+                itemExistente.quantidade = (itemExistente.quantidade || 1) + 1;
+            } else {
+                carrinho.push({
+                    nome: sacolaAtualSorteada.nome,
+                    preco: sacolaAtualSorteada.precoAtual,
+                    quantidade: 1
+                });
+            }
+
+            localStorage.setItem("carrinho", JSON.stringify(carrinho));
+            atualizarContadorCarrinho();
+            mostrarToast(`${sacolaAtualSorteada.nome} adicionada ao carrinho! 🛒`);
+        }
+
+        function atualizarContadorCarrinho() {
+            let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+            let totalItens = carrinho.reduce((acc, item) => acc + (item.quantidade || 1), 0);
+            
+            const badge = document.getElementById("badge-carrinho");
+            if (badge) {
+                badge.textContent = totalItens;
+                badge.style.display = totalItens > 0 ? "block" : "none";
+            }
+        }
+
+        function alternarModoEscuro() {
+            document.body.classList.toggle('dark-mode');
+            const icone = document.getElementById('icone-tema');
+            if (document.body.classList.contains('dark-mode')) {
+                icone.className = 'fa-solid fa-sun';
+                localStorage.setItem('tema', 'dark');
+            } else {
+                icone.className = 'fa-solid fa-moon';
+                localStorage.setItem('tema', 'light');
+            }
+        }
+
+        function mostrarToast(mensagem) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = mensagem;
+            toast.classList.add('visible');
+            setTimeout(() => toast.classList.remove('visible'), 2500);
+        }
+    </script>
+</body>
+
+</html>

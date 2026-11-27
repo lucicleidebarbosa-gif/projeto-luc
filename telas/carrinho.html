@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Meu Carrinho - Hortifruti</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --verde-950: #0d2b10;
+            --verde-900: #143d18;
+            --verde-800: #1b5e20;
+            --verde-700: #2e7d32;
+            --verde-600: #388e3c;
+            --verde-100: #e8f5e9;
+            --verde-50: #f3faf3;
+            --vermelho: #e53935;
+            --texto-titulo: #162017;
+            --texto-corpo: #3c483d;
+            --texto-suave: #6c757d;
+            --borda-sutil: #e6ece6;
+            --fundo-card: #ffffff;
+            --fundo-app: #f7faf7;
+            --fundo-pagina: #e4ebe4;
+            --sombra-card: 0 6px 18px rgba(20, 40, 22, 0.045);
+            --largura-app: 480px;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at top, #edf4ed 0%, var(--fundo-pagina) 100%);
+            display: flex;
+            justify-content: center;
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            color: var(--texto-titulo);
+        }
+
+        .app {
+            width: 100%;
+            max-width: var(--largura-app);
+            min-height: 100vh;
+            background-color: var(--fundo-app);
+            padding-bottom: calc(165px + env(safe-area-inset-bottom));
+            position: relative;
+            box-shadow: 0 0 45px rgba(20, 61, 24, 0.08);
+        }
+
+        /* CABEÇALHO */
+        .carrinho-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 18px;
+            border-bottom: 1px solid var(--borda-sutil);
+            position: sticky;
+            top: 0;
+            background: rgba(247, 250, 247, 0.92);
+            backdrop-filter: blur(12px);
+            z-index: 10;
+        }
+
+        .btn-voltar {
+            background: var(--fundo-card);
+            border: 1px solid var(--borda-sutil);
+            width: 40px;
+            height: 40px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--texto-titulo);
+            text-decoration: none;
+            font-size: 0.95rem;
+            box-shadow: var(--sombra-card);
+        }
+
+        .carrinho-header h1 {
+            font-size: 1.15rem;
+            margin: 0;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .btn-limpar {
+            background: #ffebee;
+            border: none;
+            color: var(--vermelho);
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 7px 11px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .btn-limpar:disabled {
+            opacity: 0.35;
+            cursor: default;
+        }
+
+        .conteudo-pagina {
+            padding: 16px 18px 0;
+        }
+
+        /* BARRA DE FRETE GRÁTIS */
+        .frete-card {
+            background: var(--fundo-card);
+            border: 1px solid var(--borda-sutil);
+            border-radius: 16px;
+            padding: 11px 14px;
+            margin-bottom: 12px;
+            box-shadow: var(--sombra-card);
+        }
+
+        .frete-topo {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .frete-topo i {
+            color: var(--verde-700);
+            margin-right: 5px;
+        }
+
+        .frete-barra-fundo {
+            width: 100%;
+            height: 7px;
+            background: var(--verde-100);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .frete-barra-progresso {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--verde-600), var(--verde-800));
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+
+        /* ENDEREÇO DE ENTREGA */
+        .endereco-box {
+            padding: 12px 14px;
+            background: var(--fundo-card);
+            border: 1px solid var(--borda-sutil);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            box-shadow: var(--sombra-card);
+            cursor: pointer;
+        }
+
+        .endereco-icon {
+            width: 38px;
+            height: 38px;
+            background: var(--verde-100);
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--verde-700);
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .endereco-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .endereco-info span {
+            display: block;
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: var(--texto-suave);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .endereco-info strong {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--texto-titulo);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* LISTA DE PRODUTOS */
+        .lista-itens {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .item-carrinho {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+            background: var(--fundo-card);
+            border: 1px solid var(--borda-sutil);
+            border-radius: 18px;
+            box-shadow: var(--sombra-card);
+        }
+
+        .item-img {
+            width: 68px;
+            height: 68px;
+            border-radius: 14px;
+            object-fit: cover;
+            background: #f1f5f1;
+            flex-shrink: 0;
+        }
+
+        .item-detalhes {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .item-detalhes h3 {
+            margin: 0 0 3px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .item-medida {
+            font-size: 0.74rem;
+            color: var(--texto-suave);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .tag-maturacao {
+            display: inline-block;
+            font-size: 0.66rem;
+            font-weight: 700;
+            color: var(--verde-800);
+            background: var(--verde-100);
+            padding: 2px 7px;
+            border-radius: 6px;
+            margin-bottom: 4px;
+        }
+
+        .item-preco {
+            display: block;
+            font-weight: 800;
+            color: var(--verde-800);
+            font-size: 0.94rem;
+        }
+
+        /* CONTROLES DE QUANTIDADE */
+        .qtd-controle {
+            display: flex;
+            align-items: center;
+            background: var(--verde-50);
+            border: 1px solid var(--borda-sutil);
+            border-radius: 12px;
+            padding: 3px;
+            gap: 6px;
+        }
+
+        .qtd-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 9px;
+            border: none;
+            background: #ffffff;
+            color: var(--texto-titulo);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 800;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
+        }
+
+        .qtd-btn.mais {
+            background: var(--verde-700);
+            color: #ffffff;
+        }
+
+        .qtd-numero {
+            font-size: 0.86rem;
+            font-weight: 800;
+            min-width: 18px;
+            text-align: center;
+        }
+
+        /* CUPOM */
+        .cupom-secao {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .cupom-secao input {
+            flex: 1;
+            padding: 12px 14px;
+            border: 1.5px solid var(--borda-sutil);
+            border-radius: 14px;
+            background: var(--fundo-card);
+            font-family: inherit;
+            font-size: 0.86rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            outline: none;
+        }
+
+        .cupom-secao button {
+            padding: 0 18px;
+            background: var(--verde-100);
+            color: var(--verde-900);
+            border: none;
+            border-radius: 14px;
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .cupom-secao button.aplicado {
+            background: var(--verde-700);
+            color: #ffffff;
+        }
+
+        /* RESUMO DO PEDIDO */
+        .resumo-secao {
+            padding: 18px;
+            background: var(--fundo-card);
+            border: 1px solid var(--borda-sutil);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: var(--sombra-card);
+        }
+
+        .resumo-linha {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.88rem;
+            color: var(--texto-corpo);
+        }
+
+        .resumo-linha.total {
+            border-top: 1px dashed #d5dfd5;
+            padding-top: 12px;
+            margin-top: 2px;
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--texto-titulo);
+        }
+
+        .resumo-linha.desconto {
+            color: var(--verde-700);
+            font-weight: 700;
+        }
+
+        /* BOTÃO FIXO DE CHECKOUT */
+        .checkout-bar {
+            position: fixed;
+            bottom: calc(82px + env(safe-area-inset-bottom));
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 36px);
+            max-width: calc(var(--largura-app) - 36px);
+            z-index: 100;
+        }
+
+        .btn-checkout {
+            width: 100%;
+            background: linear-gradient(135deg, var(--verde-900), var(--verde-700));
+            color: #ffffff;
+            border: none;
+            padding: 15px 18px;
+            border-radius: 16px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 800;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(20, 61, 24, 0.28);
+        }
+
+        /* MENU INFERIOR */
+        .menu {
+            position: fixed;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 24px);
+            max-width: calc(var(--largura-app) - 24px);
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 10px 8px 14px;
+            border-radius: 26px;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+            border: 1px solid #f0f2f0;
+            z-index: 1000;
+        }
+
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            color: #6c757d;
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 500;
+            position: relative;
+            padding: 4px 10px;
+        }
+
+        .menu-item i {
+            font-size: 1.25rem;
+        }
+
+        .menu-item.ativo {
+            color: #2e7d32;
+            font-weight: 700;
+        }
+
+        .menu-item.ativo::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background-color: #2e7d32;
+        }
+
+        /* ESTADO VAZIO */
+        .carrinho-vazio {
+            text-align: center;
+            padding: 50px 20px;
+            background: var(--fundo-card);
+            border: 1px dashed var(--borda-sutil);
+            border-radius: 22px;
+            display: none;
+        }
+
+        .carrinho-vazio i {
+            font-size: 3.2rem;
+            color: #c8d6c9;
+            margin-bottom: 14px;
+        }
+
+        .carrinho-vazio h2 {
+            margin: 0 0 6px;
+            font-size: 1.15rem;
+            font-weight: 800;
+        }
+
+        .btn-explorar {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 16px;
+            padding: 12px 20px;
+            background: var(--verde-700);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 14px;
+            font-size: 0.86rem;
+            font-weight: 700;
+        }
+
+        /* MODAL ENDEREÇO */
+        .overlay-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(13, 43, 16, 0.45);
+            backdrop-filter: blur(4px);
+            z-index: 1100;
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .overlay-modal.aberto {
+            display: flex;
+        }
+
+        .bottom-sheet {
+            width: 100%;
+            max-width: var(--largura-app);
+            background: #ffffff;
+            border-top-left-radius: 28px;
+            border-top-right-radius: 28px;
+            padding: 14px 20px calc(24px + env(safe-area-inset-bottom));
+        }
+
+        .sheet-alca {
+            width: 40px;
+            height: 4px;
+            background: #dce3dc;
+            border-radius: 999px;
+            margin: 0 auto 16px;
+        }
+
+        .opcao-endereco {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border: 1.5px solid var(--borda-sutil);
+            border-radius: 14px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .opcao-endereco.ativo {
+            border-color: var(--verde-700);
+            background: var(--verde-50);
+        }
+
+        /* TOAST */
+        .toast-feedback {
+            position: fixed;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-16px);
+            background-color: var(--texto-titulo);
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 999px;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            z-index: 9999;
+            opacity: 0;
+            transition: all 0.25s ease;
+        }
+
+        .toast-feedback.visivel {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+    <main class="app">
+        <!-- CABEÇALHO -->
+        <header class="carrinho-header">
+            <a href="inicial.html" class="btn-voltar" aria-label="Voltar para início">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+            <h1>Meu Carrinho</h1>
+            <button type="button" class="btn-limpar" id="btn-limpar" onclick="limparCarrinho()">Limpar</button>
+        </header>
+
+        <div class="conteudo-pagina">
+            <!-- BARRA DE FRETE GRÁTIS -->
+            <section class="frete-card" id="frete-card" aria-label="Progresso de frete grátis">
+                <div class="frete-topo">
+                    <span id="frete-mensagem"><i class="fa-solid fa-truck-fast"></i> Faltam <strong>R$ 60,00</strong> para <strong>Frete Grátis!</strong></span>
+                    <span id="frete-porcentagem" style="color: var(--verde-700);">0%</span>
+                </div>
+                <div class="frete-barra-fundo">
+                    <div class="frete-barra-progresso" id="frete-barra"></div>
+                </div>
+            </section>
+
+            <!-- ENDEREÇO DE ENTREGA -->
+            <div class="endereco-box" id="btn-endereco" role="button" tabindex="0">
+                <div class="endereco-icon">
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div class="endereco-info">
+                    <span>Entregar em</span>
+                    <strong id="texto-endereco">Rua das Flores, 123 - Centro</strong>
+                </div>
+                <i class="fa-solid fa-chevron-right" style="color: #8fa090; font-size: 0.8rem;"></i>
+            </div>
+
+            <!-- LISTA DE PRODUTOS -->
+            <div class="lista-itens" id="lista-itens"></div>
+
+            <!-- ESTADO VAZIO -->
+            <div class="carrinho-vazio" id="carrinho-vazio">
+                <i class="fa-solid fa-basket-shopping"></i>
+                <h2>Seu carrinho está vazio</h2>
+                <p style="color: var(--texto-suave); font-size: 0.88rem; margin: 0;">Adicione frutas e verduras fresquinhas para começar.</p>
+                <a href="inicial.html" class="btn-explorar">
+                    <i class="fa-solid fa-store"></i> Explorar produtos
+                </a>
+            </div>
+
+            <!-- CUPOM DE DESCONTO -->
+            <div class="cupom-secao" id="cupom-secao">
+                <input type="text" id="cupom-input" placeholder="Cupom (ex: FRESCO15 ou HORTI10)">
+                <button type="button" id="btn-cupom" onclick="aplicarCupom()">Aplicar</button>
+            </div>
+
+            <!-- RESUMO DO PEDIDO -->
+            <div class="resumo-secao" id="resumo-secao">
+                <div class="resumo-linha">
+                    <span>Subtotal</span>
+                    <span id="subtotal">R$ 0,00</span>
+                </div>
+                <div class="resumo-linha">
+                    <span>Taxa de Entrega</span>
+                    <span id="frete">R$ 5,00</span>
+                </div>
+                <div class="resumo-linha desconto" id="linha-desconto" style="display: none;">
+                    <span id="label-desconto">Desconto</span>
+                    <span id="desconto">-R$ 0,00</span>
+                </div>
+                <div class="resumo-linha total">
+                    <span>Total</span>
+                    <span id="total">R$ 0,00</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- BARRA FIXA DE CHECKOUT -->
+        <div class="checkout-bar" id="checkout-bar">
+            <button type="button" class="btn-checkout" onclick="irParaCheckout()">
+                <span>Finalizar Pedido</span>
+                <span id="btn-total">R$ 0,00 <i class="fa-solid fa-arrow-right" style="margin-left: 8px;"></i></span>
+            </button>
+        </div>
+
+        <!-- MENU INFERIOR -->
+        <nav class="menu" aria-label="Navegação principal">
+            <a href="inicial.html" class="menu-item">
+                <i class="fa-solid fa-house"></i>
+                <span>Início</span>
+            </a>
+            <a href="categorias.html" class="menu-item">
+                <i class="fa-solid fa-list"></i>
+                <span>Categorias</span>
+            </a>
+            <a href="carrinho.html" class="menu-item ativo" aria-current="page">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Carrinho</span>
+            </a>
+            <a href="favoritos.html" class="menu-item">
+                <i class="fa-regular fa-heart"></i>
+                <span>Favoritos</span>
+            </a>
+            <a href="perfil.html" class="menu-item">
+                <i class="fa-regular fa-user"></i>
+                <span>Perfil</span>
+            </a>
+        </nav>
+    </main>
+
+    <!-- MODAL DE ENDEREÇO -->
+    <div class="overlay-modal" id="modal-endereco" aria-hidden="true">
+        <div class="bottom-sheet" role="dialog" aria-labelledby="titulo-modal-endereco">
+            <div class="sheet-alca"></div>
+            <h3 id="titulo-modal-endereco" style="margin: 0 0 14px; font-size: 1.15rem; font-weight: 800;">Onde entregar?</h3>
+            <div class="opcao-endereco ativo" data-endereco="Rua das Flores, 123 - Centro">
+                <i class="fa-solid fa-house" style="color: var(--verde-700);"></i>
+                <div>
+                    <strong style="display: block; font-size: 0.88rem;">Casa</strong>
+                    <small style="color: var(--texto-suave);">Rua das Flores, 123 - Centro</small>
+                </div>
+            </div>
+            <div class="opcao-endereco" data-endereco="Av. Frei Serafim, 1500">
+                <i class="fa-solid fa-briefcase" style="color: var(--verde-700);"></i>
+                <div>
+                    <strong style="display: block; font-size: 0.88rem;">Trabalho</strong>
+                    <small style="color: var(--texto-suave);">Av. Frei Serafim, 1500</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const META_FRETE_GRATIS = 60.00;
+        const TAXA_FRETE_PADRAO = 5.00;
+        let percentualDesconto = 0;
+        let nomeCupomAtivo = "";
+
+        function lerCarrinho() {
+            try {
+                const dados = JSON.parse(localStorage.getItem("carrinho"));
+                if (!Array.isArray(dados)) return [];
+                return dados
+                    .filter((item) => item && item.nome)
+                    .map((item) => ({
+                        id: item.id || item.nome.toLowerCase().replace(/\s+/g, "-"),
+                        nome: String(item.nome),
+                        preco: Number(item.preco) || 0,
+                        quantidade: Math.max(1, Number(item.quantidade) || 1),
+                        imagem: item.imagem || "../assets/images (5).jpg",
+                        unidade: item.unidade || "unidade",
+                        maturacao: item.maturacao || null
+                    }));
+            } catch {
+                return [];
+            }
+        }
+
+        let carrinho = lerCarrinho();
+
+        function formatarPreco(valor) {
+            return Number(valor).toLocaleString("pt-BR", {
+                style: "currency",
+                currency: "BRL"
+            });
+        }
+
+        function salvarCarrinho() {
+            localStorage.setItem("carrinho", JSON.stringify(carrinho));
+        }
+
+        let toastTimer = null;
+        function mostrarToast(mensagem) {
+            document.getElementById("toast-feedback")?.remove();
+            clearTimeout(toastTimer);
+
+            const toast = document.createElement("div");
+            toast.id = "toast-feedback";
+            toast.className = "toast-feedback";
+            toast.innerHTML = `<i class="fa-solid fa-check-circle" style="color: #4caf50;"></i><span>${mensagem}</span>`;
+            document.body.appendChild(toast);
+
+            requestAnimationFrame(() => toast.classList.add("visivel"));
+            toastTimer = setTimeout(() => {
+                toast.classList.remove("visivel");
+                setTimeout(() => toast.remove(), 250);
+            }, 2000);
+        }
+
+        function mostrarCarrinho() {
+            carrinho = lerCarrinho();
+            const lista = document.getElementById("lista-itens");
+            const carrinhoVazio = document.getElementById("carrinho-vazio");
+            const btnLimpar = document.getElementById("btn-limpar");
+            lista.innerHTML = "";
+
+            if (carrinho.length === 0) {
+                lista.style.display = "none";
+                carrinhoVazio.style.display = "block";
+                document.getElementById("frete-card").style.display = "none";
+                document.getElementById("cupom-secao").style.display = "none";
+                document.getElementById("resumo-secao").style.display = "none";
+                document.getElementById("checkout-bar").style.display = "none";
+                btnLimpar.disabled = true;
+                atualizarValores();
+                return;
+            }
+
+            lista.style.display = "flex";
+            carrinhoVazio.style.display = "none";
+            document.getElementById("frete-card").style.display = "block";
+            document.getElementById("cupom-secao").style.display = "flex";
+            document.getElementById("resumo-secao").style.display = "flex";
+            document.getElementById("checkout-bar").style.display = "block";
+            btnLimpar.disabled = false;
+
+            carrinho.forEach((produto, index) => {
+                const item = document.createElement("div");
+                item.className = "item-carrinho";
+                item.innerHTML = `
+                    <img src="${produto.imagem}" alt="${produto.nome}" class="item-img">
+                    <div class="item-detalhes">
+                        <h3>${produto.nome}</h3>
+                        <span class="item-medida">Por ${produto.unidade}</span>
+                        ${produto.maturacao ? `<span class="tag-maturacao">${produto.maturacao}</span>` : ""}
+                        <span class="item-preco">${formatarPreco(produto.preco * produto.quantidade)}</span>
+                    </div>
+                    <div class="qtd-controle">
+                        <button type="button" class="qtd-btn" onclick="alterarQtd(${index}, -1)" aria-label="Diminuir">-</button>
+                        <span class="qtd-numero">${produto.quantidade}</span>
+                        <button type="button" class="qtd-btn mais" onclick="alterarQtd(${index}, 1)" aria-label="Aumentar">+</button>
+                    </div>
+                `;
+                lista.appendChild(item);
+            });
+
+            atualizarValores();
+        }
+
+        function alterarQtd(index, delta) {
+            if (!carrinho[index]) return;
+            const nomeProduto = carrinho[index].nome;
+            carrinho[index].quantidade += delta;
+
+            if (carrinho[index].quantidade <= 0) {
+                carrinho.splice(index, 1);
+                mostrarToast(`${nomeProduto} removido.`);
+            }
+
+            salvarCarrinho();
+            mostrarCarrinho();
+        }
+
+        function atualizarValores() {
+            const subtotal = carrinho.reduce((acc, p) => acc + p.preco * p.quantidade, 0);
+
+            const falta = Math.max(0, META_FRETE_GRATIS - subtotal);
+            const pct = Math.min(100, Math.round((subtotal / META_FRETE_GRATIS) * 100));
+            document.getElementById("frete-barra").style.width = `${pct}%`;
+            document.getElementById("frete-porcentagem").textContent = `${pct}%`;
+            document.getElementById("frete-mensagem").innerHTML = falta === 0
+                ? `<i class="fa-solid fa-circle-check"></i> Parabéns! Você ganhou <strong>Frete Grátis!</strong> 🎉`
+                : `<i class="fa-solid fa-truck-fast"></i> Faltam <strong>${formatarPreco(falta)}</strong> para <strong>Frete Grátis!</strong>`;
+
+            if (carrinho.length === 0) {
+                document.getElementById("subtotal").innerText = "R$ 0,00";
+                document.getElementById("total").innerText = "R$ 0,00";
+                document.getElementById("btn-total").innerHTML = `R$ 0,00 <i class="fa-solid fa-arrow-right" style="margin-left: 8px;"></i>`;
+                return;
+            }
+
+            const freteAtual = subtotal >= META_FRETE_GRATIS ? 0 : TAXA_FRETE_PADRAO;
+            const valorDesconto = subtotal * percentualDesconto;
+
+            if (percentualDesconto > 0) {
+                document.getElementById("linha-desconto").style.display = "flex";
+                document.getElementById("label-desconto").innerText = `Desconto (${nomeCupomAtivo} - ${Math.round(percentualDesconto * 100)}%)`;
+                document.getElementById("desconto").innerText = "-" + formatarPreco(valorDesconto);
+            } else {
+                document.getElementById("linha-desconto").style.display = "none";
+            }
+
+            const total = Math.max(0, subtotal + freteAtual - valorDesconto);
+
+            document.getElementById("subtotal").innerText = formatarPreco(subtotal);
+            document.getElementById("frete").innerText = freteAtual === 0 ? "GRÁTIS" : formatarPreco(freteAtual);
+            document.getElementById("frete").style.color = freteAtual === 0 ? "var(--verde-700)" : "inherit";
+            document.getElementById("frete").style.fontWeight = freteAtual === 0 ? "800" : "400";
+
+            document.getElementById("total").innerText = formatarPreco(total);
+            document.getElementById("btn-total").innerHTML = `${formatarPreco(total)} <i class="fa-solid fa-arrow-right" style="margin-left: 8px;"></i>`;
+        }
+
+        function aplicarCupom(silencioso = false) {
+            const input = document.getElementById("cupom-input");
+            const btn = document.getElementById("btn-cupom");
+            const cupom = input.value.trim().toUpperCase();
+
+            if (cupom === "FRESCO15") {
+                percentualDesconto = 0.15;
+                nomeCupomAtivo = "FRESCO15";
+                btn.textContent = "Aplicado ✓";
+                btn.classList.add("aplicado");
+                if (!silencioso) mostrarToast("Cupom FRESCO15 (15% OFF) aplicado!");
+                atualizarValores();
+            } else if (cupom === "HORTI10") {
+                percentualDesconto = 0.10;
+                nomeCupomAtivo = "HORTI10";
+                btn.textContent = "Aplicado ✓";
+                btn.classList.add("aplicado");
+                if (!silencioso) mostrarToast("Cupom HORTI10 (10% OFF) aplicado!");
+                atualizarValores();
+            } else {
+                if (!silencioso) mostrarToast("Cupom inválido. Use FRESCO15 ou HORTI10");
+            }
+        }
+
+        function limparCarrinho() {
+            if (carrinho.length === 0) return;
+            carrinho = [];
+            salvarCarrinho();
+            mostrarCarrinho();
+            mostrarToast("Carrinho esvaziado.");
+        }
+
+        function irParaCheckout() {
+            const carrinhoLocal = lerCarrinho();
+            if (carrinhoLocal.length === 0) {
+                mostrarToast("Seu carrinho está vazio.");
+                return;
+            }
+
+            localStorage.setItem("produtosParaAvaliar", JSON.stringify(carrinhoLocal));
+            window.location.href = "checkout.html";
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            const endSalvo = localStorage.getItem("endereco_entrega");
+            if (endSalvo) {
+                document.getElementById("texto-endereco").textContent = endSalvo;
+            }
+
+            const cupomSalvo = localStorage.getItem("cupom_ativo");
+            if (cupomSalvo) {
+                document.getElementById("cupom-input").value = cupomSalvo;
+                aplicarCupom(true);
+            }
+
+            const modalEndereco = document.getElementById("modal-endereco");
+            document.getElementById("btn-endereco").addEventListener("click", () => modalEndereco.classList.add("aberto"));
+            modalEndereco.addEventListener("click", (e) => {
+                if (e.target === modalEndereco) return modalEndereco.classList.remove("aberto");
+                const op = e.target.closest(".opcao-endereco");
+                if (op) {
+                    document.querySelectorAll(".opcao-endereco").forEach((el) => el.classList.remove("ativo"));
+                    op.classList.add("ativo");
+                    document.getElementById("texto-endereco").textContent = op.dataset.endereco;
+                    localStorage.setItem("endereco_entrega", op.dataset.endereco);
+                    modalEndereco.classList.remove("aberto");
+                    mostrarToast("Endereço atualizado!");
+                }
+            });
+
+            mostrarCarrinho();
+        });
+
+        window.addEventListener("pageshow", mostrarCarrinho);
+        window.addEventListener("storage", (e) => {
+            if (e.key === "carrinho") mostrarCarrinho();
+        });
+    </script>
+</body>
+
+</html>

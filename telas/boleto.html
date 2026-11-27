@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hortifruti - Boleto Bancário</title>
+    
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-dark: #1b5e20;
+            --primary-light: #e8f5e9;
+            --bg: #f8f9fa;
+            --text: #2b2b2b;
+            --sub: #777;
+            --border: #dddddd;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg);
+            font-family: system-ui, -apple-system, sans-serif;
+            color: var(--text);
+        }
+
+        .app {
+            max-width: 480px;
+            min-height: 100vh;
+            margin: auto;
+            background: white;
+            padding-bottom: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        /* CABEÇALHO */
+        .header-interna {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .btn-voltar {
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 50%;
+            background: #f5f5f5;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 1rem;
+        }
+
+        .header-interna h1 {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* CONTEÚDO PRINCIPAL DO BOLETO */
+        .secao-conteudo {
+            padding: 24px;
+        }
+
+        .info-card {
+            background: var(--primary-light);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .info-card i {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .info-card h2 {
+            font-size: 1.1rem;
+            color: var(--primary-dark);
+            margin-bottom: 4px;
+        }
+
+        .info-card p {
+            font-size: 0.85rem;
+            color: var(--sub);
+        }
+
+        /* RESUMO DE VALORES */
+        .resumo-boleto {
+            background: #fafafa;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+
+        .linha-resumo {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: var(--sub);
+        }
+
+        .linha-resumo:last-child {
+            margin-bottom: 0;
+            padding-top: 8px;
+            border-top: 1px dashed var(--border);
+            color: var(--text);
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .linha-resumo strong {
+            color: var(--text);
+        }
+
+        .preco-destaque {
+            color: var(--primary);
+        }
+
+        /* CAMPO DO CÓDIGO DE BARRAS */
+        .grupo-campo {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 20px;
+        }
+
+        .grupo-campo label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .input-copia {
+            display: flex;
+            gap: 8px;
+        }
+
+        .input-copia input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-family: monospace;
+            background: #fff;
+            color: var(--text);
+            outline: none;
+        }
+
+        .btn-copiar {
+            padding: 0 16px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s, color 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-copiar:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* BOTÕES DE AÇÃO */
+        .acoes-boleto {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .btn-baixar {
+            width: 100%;
+            padding: 14px;
+            background: #fff;
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .btn-baixar:hover {
+            background: #f1f1f1;
+        }
+
+        .btn-confirmar-geracao {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            background: var(--primary);
+            color: white;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-confirmar-geracao:hover {
+            background: var(--primary-dark);
+        }
+
+        /* OUTRAS FORMAS DE PAGAMENTO */
+        .secao-outros-metodos {
+            padding: 0 24px 24px;
+        }
+
+        .secao-outros-metodos h2 {
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+
+        .metodos-lista {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .metodo-item {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .metodo-item:hover {
+            background: var(--primary-light);
+            border-color: var(--primary);
+        }
+
+        .metodo-item input {
+            accent-color: var(--primary);
+        }
+
+        .metodo-conteudo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .metodo-conteudo i {
+            color: var(--primary);
+            font-size: 1.1rem;
+            width: 20px;
+        }
+
+        /* TELA DE PEDIDO GERADO (Sucesso) */
+        .pedido-confirmado {
+            display: none;
+            text-align: center;
+            padding: 50px 24px;
+        }
+
+        .pedido-confirmado .icone {
+            width: 80px;
+            height: 80px;
+            margin: auto;
+            border-radius: 50%;
+            background: var(--primary-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .pedido-confirmado h2 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+
+        .pedido-confirmado p {
+            color: var(--sub);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .pedido-confirmado strong {
+            color: var(--text);
+        }
+
+        /* GRUPO DE BOTÕES NA TELA DE SUCESSO */
+        .acoes-confirmacao {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .btn-acompanhar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 15px;
+            background: var(--primary);
+            color: white;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: background 0.2s;
+            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.2);
+        }
+
+        .btn-acompanhar:hover {
+            background: var(--primary-dark);
+        }
+
+        .voltar-inicio {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            background: transparent;
+            color: var(--sub);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+
+        .voltar-inicio:hover {
+            background: #f5f5f5;
+            color: var(--text);
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="app">
+
+        <!-- CONTEÚDO DO BOLETO (Ocultado ao finalizar) -->
+        <div id="boleto-conteudo">
+            <!-- CABEÇALHO DA TELA -->
+            <header class="header-interna">
+                <a href="carrinho.html" class="btn-voltar" aria-label="Voltar para o carrinho">
+                    <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                </a>
+                <h1>Pagamento por Boleto</h1>
+                <div style="width: 24px;"></div>
+            </header>
+
+            <div class="secao-conteudo">
+                
+                <div class="info-card">
+                    <i class="fa-solid fa-barcode"></i>
+                    <h2>Boleto Bancário</h2>
+                    <p>O pedido será confirmado após a compensação (até 3 dias úteis).</p>
+                </div>
+
+                <!-- RESUMO -->
+                <div class="resumo-boleto">
+                    <div class="linha-resumo">
+                        <span>Vencimento:</span>
+                        <strong id="data-vencimento">17/10/2026</strong>
+                    </div>
+                    <div class="linha-resumo">
+                        <span>Valor Total:</span>
+                        <strong class="preco-destaque" id="valor-total-exibido">R$ 0,00</strong>
+                    </div>
+                </div>
+
+                <!-- LINHA DIGITÁVEL -->
+                <div class="grupo-campo">
+                    <label for="linha-digitavel">Linha Digitável / Código de Barras</label>
+                    <div class="input-copia">
+                        <input type="text" id="linha-digitavel" value="34191.09008 61713.917307 71317.300008 1 98670000008450" readonly>
+                        <button type="button" class="btn-copiar" id="btn-copiar" onclick="copiarCodigo()">
+                            <i class="fa-regular fa-copy" id="icone-copia"></i>
+                            <span id="texto-copia">Copiar</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- AÇÕES -->
+                <div class="acoes-boleto">
+                    <button type="button" class="btn-baixar" onclick="baixarBoletoPDF()">
+                        <i class="fa-solid fa-file-pdf" style="color: #e53935;"></i>
+                        Baixar Boleto em PDF
+                    </button>
+                    <button type="button" class="btn-confirmar-geracao" onclick="concluirBoleto()">
+                        Já salvei o boleto / Concluir Pedido
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- OUTRAS FORMAS DE PAGAMENTO -->
+            <section class="secao-outros-metodos">
+                <h2>Outras formas de pagamento</h2>
+                
+                <div class="metodos-lista">
+                    <label class="metodo-item">
+                        <input type="radio" name="metodo_pagamento" value="pix">
+                        <div class="metodo-conteudo">
+                            <i class="fa-brands fa-pix"></i>
+                            <span>Pix (Aprovação imediata)</span>
+                        </div>
+                    </label>
+
+                    <label class="metodo-item">
+                        <input type="radio" name="metodo_pagamento" value="cartao">
+                        <div class="metodo-conteudo">
+                            <i class="fa-solid fa-credit-card"></i>
+                            <span>Cartão de Crédito</span>
+                        </div>
+                    </label>
+                </div>
+            </section>
+        </div>
+
+        <!-- TELA DE PEDIDO GERADO (Sucesso) -->
+        <section class="pedido-confirmado" id="pedido-confirmado">
+            <div class="icone">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h2>Pedido Realizado com Sucesso! 🎉</h2>
+            <p>
+                Seu boleto foi gerado. Lembre-se de efetuar o pagamento até a data de vencimento para garantir os seus produtos fresquinhos.
+            </p>
+            <p>
+                <strong>Número do pedido: #<span id="numero-pedido"></span></strong>
+            </p>
+            
+            <!-- BOTÕES DE AÇÃO NA TELA DE SUCESSO -->
+            <div class="acoes-confirmacao">
+                <a href="meus-pedidos.html" class="btn-acompanhar">
+                    <i class="fa-solid fa-truck-ramped"></i> Acompanhar Pedido
+                </a>
+                <a href="index.html" class="voltar-inicio">
+                    Voltar para o início
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- SCRIPT DE INTERATIVIDADE -->
+    <script>
+        // Carrega o valor total salvo no localStorage (vindo do checkout)
+        window.addEventListener("DOMContentLoaded", () => {
+            const valorSalvo = localStorage.getItem("valorPagamento");
+            if (valorSalvo) {
+                const valorNumerico = parseFloat(valorSalvo);
+                document.getElementById("valor-total-exibido").textContent = valorNumerico.toLocaleString("pt-BR", {
+                    style: "currency",
+                    currency: "BRL"
+                });
+            } else {
+                document.getElementById("valor-total-exibido").textContent = "R$ 84,50";
+            }
+        });
+
+        // Função para copiar a linha digitável
+        function copiarCodigo() {
+            const inputCodigo = document.getElementById("linha-digitavel");
+            const textoCopia = document.getElementById("texto-copia");
+            const iconeCopia = document.getElementById("icone-copia");
+
+            inputCodigo.select();
+            inputCodigo.setSelectionRange(0, 99999);
+            navigator.clipboard.writeText(inputCodigo.value);
+
+            textoCopia.textContent = "Copiado!";
+            iconeCopia.className = "fa-solid fa-check";
+
+            setTimeout(() => {
+                textoCopia.textContent = "Copiar";
+                iconeCopia.className = "fa-regular fa-copy";
+            }, 3000);
+        }
+
+        // Simulação de download do PDF
+        function baixarBoletoPDF() {
+            alert("O download do boleto em PDF foi iniciado com sucesso!");
+        }
+
+        // Alternar para outras formas de pagamento
+        const radiosMetodos = document.querySelectorAll('input[name="metodo_pagamento"]');
+        radiosMetodos.forEach(radio => {
+            radio.addEventListener("change", (e) => {
+                if (e.target.value === "pix") {
+                    window.location.href = "pix.html";
+                } else if (e.target.value === "cartao") {
+                    window.location.href = "cartao.html";
+                }
+            });
+        });
+
+        // Concluir pedido com boleto
+        function concluirBoleto() {
+            let carrinho = JSON.parse(localStorage.getItem("carrinhoPagamento")) || JSON.parse(localStorage.getItem("carrinho")) || [];
+            let valorTotal = parseFloat(localStorage.getItem("valorPagamento")) || 20.00;
+            const numeroPedido = Math.floor(100000 + Math.random() * 900000);
+
+            // Cria o objeto do novo pedido
+            const novoPedido = {
+                numero: String(numeroPedido),
+                data: "Hoje às " + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                status: "andamento",
+                pagamento: "Boleto Bancário",
+                itens: carrinho,
+                total: valorTotal
+            };
+
+            // Salva na lista de múltiplos pedidos do usuário
+            let meusPedidos = JSON.parse(localStorage.getItem("meusPedidos")) || [];
+            meusPedidos.unshift(novoPedido);
+            localStorage.setItem("meusPedidos", JSON.stringify(meusPedidos));
+
+            // Limpa dados temporários do carrinho/pagamento
+            localStorage.removeItem("carrinho");
+            localStorage.removeItem("carrinhoPagamento");
+            localStorage.removeItem("valorPagamento");
+
+            // Atualiza a interface
+            document.getElementById("numero-pedido").textContent = numeroPedido;
+            document.getElementById("boleto-conteudo").style.display = "none";
+            document.getElementById("pedido-confirmado").style.display = "block";
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+    </script>
+</body>
+
+</html>

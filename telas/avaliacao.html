@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="h-full bg-slate-50">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avaliações de Clientes - HortiFrescor</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        fresh: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased text-slate-800 bg-slate-50 min-h-full flex flex-col justify-between">
+
+    <!-- APP CONTAINER MOBILE (480px max) -->
+    <div class="max-w-[480px] w-full mx-auto bg-white min-h-screen shadow-md flex flex-col justify-between relative pb-28">
+
+        <!-- CABEÇALHO DA PÁGINA -->
+        <header class="bg-white border-b border-slate-200 sticky top-0 z-30 px-4 py-3.5 flex items-center justify-between">
+            <a href="categorias.html" class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-700 hover:bg-slate-200 transition-colors">
+                <i class="fa-solid fa-chevron-left"></i>
+            </a>
+            <h1 class="font-bold text-slate-900 text-base">Avaliações da Comunidade</h1>
+            <div class="w-10"></div>
+        </header>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="p-4 space-y-4 flex-grow">
+
+            <!-- BANNER DA ÁREA DO UTILIZADOR -->
+            <section class="bg-gradient-to-r from-fresh-600 to-emerald-700 text-white rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3">
+                <div class="space-y-1">
+                    <span class="text-[10px] uppercase font-extrabold tracking-wider bg-white/20 px-2 py-0.5 rounded-full inline-block">Área do Cliente</span>
+                    <h2 class="font-bold text-sm leading-tight">Quer ver as suas próprias avaliações?</h2>
+                    <p class="text-[11px] text-fresh-100 opacity-90">Consulte o histórico de notas e feedbacks enviados.</p>
+                </div>
+                <a href="suas-avaliacoes.html" class="bg-white text-fresh-800 hover:bg-fresh-50 font-bold text-xs px-3.5 py-2.5 rounded-xl shadow-md transition-transform active:scale-95 flex items-center gap-1.5 flex-shrink-0">
+                    <i class="fa-solid fa-user-pen"></i>
+                    <span>Ver Minhas</span>
+                </a>
+            </section>
+
+            <!-- CARD DE RESUMO DAS NOTAS -->
+            <section class="bg-fresh-50 border border-fresh-200 rounded-2xl p-4 flex items-center justify-between gap-4">
+                <div class="text-center px-2">
+                    <span class="text-4xl font-extrabold text-fresh-800 block">4.9</span>
+                    <div class="text-amber-400 text-xs my-1">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <span class="text-[11px] font-semibold text-slate-500">230 avaliações</span>
+                </div>
+
+                <div class="flex-1 space-y-1.5 text-xs">
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 font-semibold text-slate-600">5</span>
+                        <div class="flex-1 bg-slate-200 h-2 rounded-full overflow-hidden">
+                            <div class="bg-fresh-600 h-full w-[92%]"></div>
+                        </div>
+                        <span class="text-[10px] text-slate-400">92%</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 font-semibold text-slate-600">4</span>
+                        <div class="flex-1 bg-slate-200 h-2 rounded-full overflow-hidden">
+                            <div class="bg-fresh-500 h-full w-[5%]"></div>
+                        </div>
+                        <span class="text-[10px] text-slate-400">5%</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 font-semibold text-slate-600">3</span>
+                        <div class="flex-1 bg-slate-200 h-2 rounded-full overflow-hidden">
+                            <div class="bg-amber-400 h-full w-[3%]"></div>
+                        </div>
+                        <span class="text-[10px] text-slate-400">3%</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 font-semibold text-slate-600">2</span>
+                        <div class="flex-1 bg-slate-200 h-2 rounded-full overflow-hidden">
+                            <div class="bg-rose-400 h-full w-[0%]"></div>
+                        </div>
+                        <span class="text-[10px] text-slate-400">0%</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 font-semibold text-slate-600">1</span>
+                        <div class="flex-1 bg-slate-200 h-2 rounded-full overflow-hidden">
+                            <div class="bg-rose-500 h-full w-[0%]"></div>
+                        </div>
+                        <span class="text-[10px] text-slate-400">0%</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FILTROS DE AVALIAÇÃO -->
+            <section class="flex gap-2 overflow-x-auto hide-scrollbar -mx-4 px-4 py-1">
+                <button onclick="filtrar('todas', this)" class="btn-filtro px-3.5 py-1.5 rounded-full text-xs font-bold bg-fresh-600 text-white shadow-sm flex-shrink-0">
+                    Todas (<span id="count-todas">100</span>)
+                </button>
+                <button onclick="filtrar('com-foto', this)" class="btn-filtro px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 flex-shrink-0 flex items-center gap-1">
+                    <i class="fa-solid fa-camera text-slate-400"></i> Com Fotos (<span id="count-fotos">35</span>)
+                </button>
+                <button onclick="filtrar('5-estrelas', this)" class="btn-filtro px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 flex-shrink-0 flex items-center gap-1">
+                    <i class="fa-solid fa-star text-amber-400"></i> 5 Estrelas
+                </button>
+            </section>
+
+            <!-- CONTAINER DOS COMENTÁRIOS -->
+            <section class="space-y-3" id="container-avaliacoes">
+                <!-- Renderizado via JS -->
+            </section>
+
+            <!-- BOTÃO CARREGAR MAIS -->
+            <div class="text-center pt-2 pb-4">
+                <button id="btn-carregar-mais" onclick="carregarMaisComentarios()" class="w-full py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition-colors flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                    <span>Carregar mais comentários</span>
+                </button>
+            </div>
+
+        </main>
+
+        <!-- MENU INFERIOR PADRONIZADO E ARREDONDADO -->
+        <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 max-w-[480px] w-full bg-white border-t border-slate-200 rounded-t-3xl shadow-lg flex justify-around py-3 z-40">
+            <a href="inicial.html" class="flex flex-col items-center gap-1 text-slate-400 hover:text-fresh-600 text-[11px]">
+                <i class="fa-solid fa-house text-base"></i>
+                <span>Início</span>
+            </a>
+            <a href="categorias.html" class="flex flex-col items-center gap-1 text-slate-400 hover:text-fresh-600 text-[11px]">
+                <i class="fa-solid fa-list text-base"></i>
+                <span>Categorias</span>
+            </a>
+            <a href="carrinho.html" class="flex flex-col items-center gap-1 text-slate-400 hover:text-fresh-600 text-[11px]">
+                <i class="fa-solid fa-cart-shopping text-base"></i>
+                <span>Carrinho</span>
+            </a>
+            <a href="favoritos.html" class="flex flex-col items-center gap-1 text-slate-400 hover:text-fresh-600 text-[11px]">
+                <i class="fa-regular fa-heart text-base"></i>
+                <span>Favoritos</span>
+            </a>
+            <a href="perfil.html" class="flex flex-col items-center gap-1 text-slate-400 hover:text-fresh-600 text-[11px]">
+                <i class="fa-regular fa-user text-base"></i>
+                <span>Perfil</span>
+            </a>
+        </nav>
+
+    </div>
+
+    <!-- SCRIPT COM FOTOS MAPEADAS POR CONTEXTO E 100 COMENTÁRIOS -->
+    <script>
+        const nomes = ["Mariana", "Rodrigo", "Camila", "Fernanda", "João", "Beatriz", "Lucas", "Patrícia", "Gabriel", "Aline", "Carlos", "Juliana", "Marcelo", "Vanessa", "Thiago", "Renata", "Bruno", "Daniela", "Eduardo", "Larissa", "Rafael", "Amanda", "Felipe", "Tatiane", "Gustavo"];
+        const sobrenomes = ["Costa", "Santos", "Andrade", "Lima", "Alencar", "Ribeiro", "Mendes", "Souza", "Oliveira", "Ferreira", "Martins", "Barbosa", "Cardoso", "Rocha", "Nascimento", "Dias", "Moreira", "Teixeira", "Gomes", "Carvalho"];
+        
+        // Imagens específicas por tipo de legenda/contexto
+        const fotosContexto = {
+            morangos: "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=300&q=80",
+            laranjas: "https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=300&q=80",
+            melancia: "https://images.unsplash.com/photo-1587049352847-4a222e784d38?auto=format&fit=crop&w=300&q=80",
+            verduras: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=300&q=80",
+            tomates: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=300&q=80",
+            uvas: "https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=300&q=80"
+        };
+
+        const modelosAvaliacoes = [
+            { texto: "As frutas vieram perfeitas! As laranjas estavam super suculentas e o morango bem docinho.", tags: ["Fresquinho 🍃", "Doce/Maduro 🍊"], tipoFoto: "laranjas" },
+            { texto: "Primeira vez comprando no HortiFrescor e fiquei impressionado! Os vegetais vieram limpíssimos.", tags: ["Sem machucados ✨", "Embalagem segura 📦"], tipoFoto: "verduras" },
+            { texto: "Pedi um combo de frutas variadas e uma melancia. A melancia veio super vermelhinha e doce!", tags: ["Bom tamanho 📏", "Muito rápido ⚡"], tipoFoto: "melancia" },
+            { texto: "Produtos de excelente qualidade e preços justos. Apenas um dos alfaces veio um pouco amassado.", tags: ["Ótimo preço 💰", "Cuidado no transporte 🛍️"], tipoFoto: "verduras" },
+            { texto: "Pedi mamão, banana e abacaxi. Todos no ponto exato para consumo imediato como solicitei.", tags: ["Doce/Maduro 🍊", "Embalagem segura 📦"], tipoFoto: "uvas" },
+            { texto: "Ameeei as maçãs fuji e a caixa de morango! Veio tudo novinho e sem nenhum machucado.", tags: ["Produtos bem frescos 🌱", "Seguiu instruções 🔔"], tipoFoto: "morangos" },
+            { texto: "Entregaram em menos de 30 minutos na minha porta. Excelente serviço e horta confiável!", tags: ["Muito rápido ⚡"], tipoFoto: null },
+            { texto: "Os temperos verdes vieram cheirosos, frescos e inteiros. Recomendo demais a todos!", tags: ["Higienizado ✨", "Sem machucados ✨"], tipoFoto: "verduras" },
+            { texto: "Tudo certo com os legumes e tomates para a sopa da semana. Comprarei novamente.", tags: ["Dentro do prazo ⚡"], tipoFoto: "tomates" },
+            { texto: "Comprei uvas sem semente e mangas. Muito doces, saborosas e perfeitamente selecionadas!", tags: ["Frutas selecionadas 🍎"], tipoFoto: "uvas" }
+        ];
+
+        const avaliacoesBase = [];
+
+        // Gera 100 avaliações garantindo que as fotos acompanham a legenda
+        for (let i = 1; i <= 100; i++) {
+            const nome = nomes[i % nomes.length];
+            const sobrenome = sobrenomes[(i * 3) % sobrenomes.length];
+            const modelo = modelosAvaliacoes[i % modelosAvaliacoes.length];
+            const nota = (i % 8 === 0) ? 4 : 5;
+            
+            // Define se tem foto (cerca de 35% das avaliações têm foto baseada no contexto)
+            let fotoUrl = null;
+            if (i % 3 === 0 && modelo.tipoFoto) {
+                fotoUrl = fotosContexto[modelo.tipoFoto];
+            }
+
+            avaliacoesBase.push({
+                nome: `${nome} ${sobrenome}`,
+                iniciais: `${nome[0]}${sobrenome[0]}`,
+                cor: i % 2 === 0 ? "bg-fresh-100 text-fresh-800 border-fresh-200" : "bg-amber-100 text-amber-800 border-amber-200",
+                data: `Há ${Math.floor(i / 4) + 1} dias`,
+                nota: nota,
+                tags: modelo.tags,
+                texto: modelo.texto,
+                foto: fotoUrl,
+                resposta: i === 3 ? "Muito obrigado pelo feedback, ficamos radiantes em saber! 💚" : null
+            });
+        }
+
+        let exibiAte = 10;
+        let filtroAtual = 'todas';
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderizarAvaliacoes();
+            document.getElementById("count-todas").textContent = avaliacoesBase.length;
+            document.getElementById("count-fotos").textContent = avaliacoesBase.filter(a => a.foto !== null).length;
+        });
+
+        function renderizarAvaliacoes() {
+            const container = document.getElementById("container-avaliacoes");
+            container.innerHTML = "";
+
+            let listaFiltrada = avaliacoesBase.filter(a => {
+                if (filtroAtual === 'com-foto') return a.foto !== null;
+                if (filtroAtual === '5-estrelas') return a.nota === 5;
+                return true;
+            });
+
+            const itensParaExibir = listaFiltrada.slice(0, exibiAte);
+
+            itensParaExibir.forEach(avaliacao => {
+                const card = document.createElement("div");
+                card.className = "border border-slate-200/80 rounded-2xl p-4 bg-white shadow-sm space-y-3";
+
+                let estrelas = "";
+                for (let i = 1; i <= 5; i++) {
+                    estrelas += i <= avaliacao.nota ? '<i class="fa-solid fa-star"></i>' : '<i class="fa-regular fa-star text-slate-300"></i>';
+                }
+
+                let tagsHtml = "";
+                avaliacao.tags.forEach(t => {
+                    tagsHtml += `<span class="px-2 py-0.5 text-[10px] font-medium bg-fresh-50 text-fresh-700 rounded-md border border-fresh-200">${t}</span>`;
+                });
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-full ${avaliacao.cor} font-bold flex items-center justify-center text-sm border">${avaliacao.iniciais}</div>
+                            <div>
+                                <div class="flex items-center gap-1.5">
+                                    <h3 class="text-xs font-bold text-slate-900">${avaliacao.nome}</h3>
+                                    <span class="text-[10px] font-semibold text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded-md"><i class="fa-solid fa-circle-check"></i> Verificado</span>
+                                </div>
+                                <span class="text-[10px] text-slate-400">${avaliacao.data}</span>
+                            </div>
+                        </div>
+                        <div class="text-amber-400 text-xs">${estrelas}</div>
+                    </div>
+                    ${tagsHtml ? `<div class="flex flex-wrap gap-1.5">${tagsHtml}</div>` : ''}
+                    <p class="text-xs text-slate-600 leading-relaxed">"${avaliacao.texto}"</p>
+                    ${avaliacao.foto ? `<div class="flex gap-2 pt-1"><img src="${avaliacao.foto}" alt="Fotografia do produto avaliado" class="w-16 h-16 rounded-xl object-cover border border-slate-200 shadow-sm"></div>` : ''}
+                    ${avaliacao.resposta ? `<div class="bg-slate-50 border border-slate-200/60 rounded-xl p-3 text-xs space-y-1"><span class="font-bold text-fresh-800 flex items-center gap-1 text-[11px]"><i class="fa-solid fa-store"></i> Resposta do HortiFrescor</span><p class="text-slate-600 text-[11px]">${avaliacao.resposta}</p></div>` : ''}
+                `;
+                container.appendChild(card);
+            });
+
+            const btnCarregar = document.getElementById("btn-carregar-mais");
+            if (exibiAte >= listaFiltrada.length) {
+                btnCarregar.classList.add("hidden");
+            } else {
+                btnCarregar.classList.remove("hidden");
+            }
+        }
+
+        function carregarMaisComentarios() {
+            exibiAte += 10;
+            renderizarAvaliacoes();
+        }
+
+        function filtrar(tipo, btn) {
+            filtroAtual = tipo;
+            exibiAte = 10;
+            document.querySelectorAll(".btn-filtro").forEach(b => {
+                b.className = "btn-filtro px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 flex-shrink-0";
+            });
+            btn.className = "btn-filtro px-3.5 py-1.5 rounded-full text-xs font-bold bg-fresh-600 text-white shadow-sm flex-shrink-0";
+            renderizarAvaliacoes();
+        }
+    </script>
+</body>
+
+</html>

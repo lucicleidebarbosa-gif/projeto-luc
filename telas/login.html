@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Login - BioHorta</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --verde-950: #0d2b10;
+            --verde-900: #143d18;
+            --verde-800: #1b5e20;
+            --verde-700: #2e7d32;
+            --verde-600: #388e3c;
+            --verde-100: #e8f5e9;
+            --verde-50: #f3faf3;
+            --vermelho: #e53935;
+            --texto-titulo: #162017;
+            --texto-corpo: #3c483d;
+            --texto-suave: #6c757d;
+            --borda-sutil: #e6ece6;
+            --fundo-card: #ffffff;
+            --fundo-app: #f7faf7;
+            --fundo-pagina: #e4ebe4;
+            --sombra-card: 0 8px 24px rgba(20, 40, 22, 0.05);
+            --largura-app: 480px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #edf4ed 0%, var(--fundo-pagina) 100%);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            color: var(--texto-titulo);
+        }
+
+        .app {
+            width: 100%;
+            max-width: var(--largura-app);
+            min-height: 100vh;
+            background: linear-gradient(180deg, #ffffff 0%, var(--fundo-app) 100%);
+            padding: 20px 22px calc(30px + env(safe-area-inset-bottom));
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 0 45px rgba(20, 61, 24, 0.08);
+            position: relative;
+        }
+
+        /* TOPO */
+        .topo-navegacao {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .btn-voltar {
+            width: 40px;
+            height: 40px;
+            border-radius: 13px;
+            border: 1px solid var(--borda-sutil);
+            background: var(--fundo-card);
+            color: var(--texto-titulo);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 12px rgba(20, 40, 22, 0.04);
+            transition: transform 0.15s ease;
+        }
+
+        .btn-voltar:active {
+            transform: scale(0.95);
+        }
+
+        .marca-mini {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 800;
+            font-size: 1.05rem;
+            color: var(--verde-950);
+        }
+
+        .marca-mini i {
+            color: var(--verde-700);
+        }
+
+        /* CORPO DO LOGIN */
+        .login-container {
+            margin: auto 0;
+            padding: 20px 0;
+        }
+
+        .cabecalho-login {
+            margin-bottom: 24px;
+        }
+
+        .selo-icone {
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            background: var(--verde-100);
+            color: var(--verde-800);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            margin-bottom: 14px;
+        }
+
+        .cabecalho-login h1 {
+            font-size: 1.65rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--texto-titulo);
+            margin-bottom: 6px;
+        }
+
+        .cabecalho-login p {
+            font-size: 0.92rem;
+            color: var(--texto-suave);
+            font-weight: 500;
+        }
+
+        .login-box {
+            background: var(--fundo-card);
+            border: 1px solid var(--borda-sutil);
+            border-radius: 24px;
+            padding: 22px 20px;
+            box-shadow: var(--sombra-card);
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            margin-bottom: 16px;
+        }
+
+        .input-group label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--texto-corpo);
+        }
+
+        .campo-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .campo-wrapper i.icone-esq {
+            position: absolute;
+            left: 14px;
+            color: var(--verde-700);
+            font-size: 0.95rem;
+            pointer-events: none;
+        }
+
+        .campo-wrapper input {
+            width: 100%;
+            padding: 13px 42px 13px 40px;
+            border: 1.5px solid var(--borda-sutil);
+            border-radius: 14px;
+            background: var(--fundo-app);
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--texto-titulo);
+            outline: none;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .campo-wrapper input:focus {
+            border-color: var(--verde-700);
+            background: #ffffff;
+        }
+
+        .campo-wrapper input::placeholder {
+            color: var(--texto-suave);
+            font-weight: 500;
+        }
+
+        .btn-ver-senha {
+            position: absolute;
+            right: 12px;
+            background: none;
+            border: none;
+            color: var(--texto-suave);
+            cursor: pointer;
+            font-size: 0.95rem;
+            padding: 4px;
+        }
+
+        .opcoes-linha {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            font-size: 0.8rem;
+        }
+
+        .lembrar-label {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--texto-corpo);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .lembrar-label input {
+            accent-color: var(--verde-700);
+            width: 16px;
+            height: 16px;
+        }
+
+        .link-esqueci {
+            color: var(--verde-700);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .btn-entrar {
+            width: 100%;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 15px;
+            background: linear-gradient(135deg, var(--verde-900), var(--verde-700));
+            color: #ffffff;
+            font-size: 0.96rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 8px 20px rgba(20, 61, 24, 0.22);
+            transition: transform 0.15s ease;
+        }
+
+        .btn-entrar:active {
+            transform: scale(0.98);
+        }
+
+        #message {
+            margin-top: 12px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-align: center;
+            min-height: 18px;
+        }
+
+        #message.erro {
+            color: var(--vermelho);
+        }
+
+        #message.sucesso {
+            color: var(--verde-700);
+        }
+
+        .divisor {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 18px 0 14px;
+            color: var(--texto-suave);
+            font-size: 0.76rem;
+            font-weight: 600;
+        }
+
+        .divisor::before,
+        .divisor::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--borda-sutil);
+        }
+
+        .btn-visitante {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 14px;
+            border: 1.5px solid var(--borda-sutil);
+            background: var(--fundo-app);
+            color: var(--texto-corpo);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .register {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.86rem;
+            color: var(--texto-suave);
+            font-weight: 500;
+        }
+
+        .register a {
+            color: var(--verde-700);
+            font-weight: 800;
+            text-decoration: none;
+            margin-left: 4px;
+        }
+
+        /* MODAL CRIAR CONTA */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(13, 43, 16, 0.5);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .modal-overlay.ativo {
+            display: flex;
+        }
+
+        .modal-sheet {
+            background: #ffffff;
+            width: 100%;
+            max-width: var(--largura-app);
+            border-top-left-radius: 28px;
+            border-top-right-radius: 28px;
+            padding: 16px 22px calc(26px + env(safe-area-inset-bottom));
+            animation: subir 0.25s ease;
+        }
+
+        @keyframes subir {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .sheet-alca {
+            width: 40px;
+            height: 4px;
+            background: #dce3dc;
+            border-radius: 999px;
+            margin: 0 auto 14px;
+        }
+
+        .modal-topo {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .modal-topo h2 {
+            font-size: 1.15rem;
+            font-weight: 800;
+        }
+
+        .btn-fechar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: var(--fundo-app);
+            color: var(--texto-suave);
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="app">
+
+        <!-- TOPO -->
+        <header class="topo-navegacao">
+            <a href="index.html" class="btn-voltar" aria-label="Voltar para início">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            </a>
+            <div class="marca-mini">
+                <i class="fa-solid fa-seedling" aria-hidden="true"></i>
+                <span>BioHorta</span>
+            </div>
+            <div style="width: 40px;"></div>
+        </header>
+
+        <!-- LOGIN -->
+        <div class="login-container">
+            <div class="cabecalho-login">
+                <div class="selo-icone">
+                    <i class="fa-solid fa-leaf" aria-hidden="true"></i>
+                </div>
+                <h1>Bem-vindo</h1>
+                <p>Entre na sua conta para acompanhar pedidos e cestas.</p>
+            </div>
+
+            <div class="login-box">
+                <form id="loginForm" novalidate>
+                    <div class="input-group">
+                        <label for="email">E-mail</label>
+                        <div class="campo-wrapper">
+                            <i class="fa-regular fa-envelope icone-esq" aria-hidden="true"></i>
+                            <input
+                                type="email"
+                                id="email"
+                                placeholder="Digite seu e-mail"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="password">Senha</label>
+                        <div class="campo-wrapper">
+                            <i class="fa-solid fa-lock icone-esq" aria-hidden="true"></i>
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="Digite sua senha"
+                                required
+                            >
+                            <button
+                                type="button"
+                                class="btn-ver-senha"
+                                onclick="alternarSenha('password', this)"
+                                aria-label="Mostrar ou ocultar senha"
+                            >
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="opcoes-linha">
+                        <label class="lembrar-label">
+                            <input type="checkbox" id="lembrar" checked>
+                            <span>Lembrar de mim</span>
+                        </label>
+                        <a href="#" class="link-esqueci" onclick="recuperarSenha(event)">Esqueci a senha</a>
+                    </div>
+
+                    <button type="submit" class="btn-entrar">
+                        <span>Entrar</span>
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </button>
+
+                    <p id="message" role="status"></p>
+                </form>
+
+                <div class="divisor">ou</div>
+
+                <a href="./inicial.html" class="btn-visitante">
+                    <i class="fa-solid fa-store" aria-hidden="true"></i>
+                    <span>Entrar direto na loja</span>
+                </a>
+            </div>
+
+            <div class="register">
+                Ainda não tem uma conta?
+                <a href="#" onclick="abrirModalCadastro(event)">Criar conta</a>
+            </div>
+        </div>
+
+        <div style="height: 8px;"></div>
+
+    </main>
+
+    <!-- MODAL DE CADASTRO RÁPIDO -->
+    <div class="modal-overlay" id="modalCadastro" onclick="fecharModalFora(event)">
+        <div class="modal-sheet">
+            <div class="sheet-alca"></div>
+            <div class="modal-topo">
+                <h2>Criar nova conta</h2>
+                <button type="button" class="btn-fechar" onclick="fecharModalCadastro()" aria-label="Fechar">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="cadastroForm">
+                <div class="input-group">
+                    <label for="cadNome">Nome completo</label>
+                    <div class="campo-wrapper">
+                        <i class="fa-regular fa-user icone-esq"></i>
+                        <input type="text" id="cadNome" placeholder="Ex: Ana Clara Silva" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="cadEmail">E-mail</label>
+                    <div class="campo-wrapper">
+                        <i class="fa-regular fa-envelope icone-esq"></i>
+                        <input type="email" id="cadEmail" placeholder="seuemail@exemplo.com" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="cadSenha">Senha</label>
+                    <div class="campo-wrapper">
+                        <i class="fa-solid fa-lock icone-esq"></i>
+                        <input type="password" id="cadSenha" placeholder="Mínimo 4 caracteres" minlength="4" required>
+                        <button type="button" class="btn-ver-senha" onclick="alternarSenha('cadSenha', this)">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-entrar">
+                    <span>Cadastrar e entrar</span>
+                    <i class="fa-solid fa-check"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function alternarSenha(inputId, botao) {
+            const input = document.getElementById(inputId);
+            const icone = botao.querySelector("i");
+            if (input.type === "password") {
+                input.type = "text";
+                icone.classList.replace("fa-eye", "fa-eye-slash");
+            } else {
+                input.type = "password";
+                icone.classList.replace("fa-eye-slash", "fa-eye");
+            }
+        }
+
+        function recuperarSenha(event) {
+            event.preventDefault();
+            const email = document.getElementById("email").value.trim();
+            const msg = document.getElementById("message");
+            msg.className = "sucesso";
+            msg.textContent = email
+                ? `Enviamos um link de recuperação para ${email}.`
+                : "Digite seu e-mail acima e clique novamente para recuperar.";
+        }
+
+        document.getElementById("loginForm").addEventListener("submit", function (event) {
+            event.preventDefault();
+            const email = document.getElementById("email").value.trim();
+            const senha = document.getElementById("password").value.trim();
+            const msg = document.getElementById("message");
+
+            if (!email || !email.includes("@")) {
+                msg.className = "erro";
+                msg.textContent = "Por favor, digite um e-mail válido.";
+                return;
+            }
+
+            if (senha.length < 4) {
+                msg.className = "erro";
+                msg.textContent = "A senha deve ter pelo menos 4 caracteres.";
+                return;
+            }
+
+            const nomeBase = email.split("@")[0].replace(/[._]/g, " ");
+            const nomeFormatado = nomeBase.replace(/\b\w/g, (l) => l.toUpperCase());
+
+            localStorage.setItem("usuario_biohorta", JSON.stringify({
+                nome: nomeFormatado,
+                email: email
+            }));
+
+            msg.className = "sucesso";
+            msg.textContent = "Login realizado! Redirecionando...";
+
+            setTimeout(() => {
+                window.location.href = "./inicial.html";
+            }, 600);
+        });
+
+        function abrirModalCadastro(event) {
+            event.preventDefault();
+            document.getElementById("modalCadastro").classList.add("ativo");
+        }
+
+        function fecharModalCadastro() {
+            document.getElementById("modalCadastro").classList.remove("ativo");
+        }
+
+        function fecharModalFora(event) {
+            if (event.target.id === "modalCadastro") {
+                fecharModalCadastro();
+            }
+        }
+
+        document.getElementById("cadastroForm").addEventListener("submit", function (event) {
+            event.preventDefault();
+            const nome = document.getElementById("cadNome").value.trim();
+            const email = document.getElementById("cadEmail").value.trim();
+
+            if (!nome || !email) return;
+
+            localStorage.setItem("usuario_biohorta", JSON.stringify({
+                nome: nome,
+                email: email
+            }));
+
+            fecharModalCadastro();
+            const msg = document.getElementById("message");
+            msg.className = "sucesso";
+            msg.textContent = `Conta criada para ${nome}! Entrando...`;
+
+            setTimeout(() => {
+                window.location.href = "./inicial.html";
+            }, 700);
+        });
+    </script>
+
+</body>
+
+</html>

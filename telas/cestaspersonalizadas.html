@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Monte sua Cesta - Hortifruti</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --verde-950: #0d2b10;
+            --verde-900: #143d18;
+            --verde-800: #1b5e20;
+            --verde-700: #2e7d32;
+            --verde-600: #388e3c;
+            --verde-100: #e8f5e9;
+            --verde-50: #f3faf3;
+            --laranja: #ff9800;
+            --vermelho: #e53935;
+            --texto-titulo: #162017;
+            --texto-corpo: #3c483d;
+            --texto-suave: #6c757d;
+            --borda-sutil: #e6ece6;
+            --fundo-card: #ffffff;
+            --fundo-app: #f7faf7;
+            --fundo-pagina: #e4ebe4;
+            --sombra-card: 0 6px 18px rgba(20, 40, 22, 0.045);
+            --largura-app: 480px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #edf4ed 0%, var(--fundo-pagina) 100%);
+            display: flex;
+            justify-content: center;
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            color: var(--texto-titulo);
+        }
+
+        .app {
+            width: 100%;
+            max-width: var(--largura-app);
+            min-height: 100vh;
+            background-color: var(--fundo-app);
+            padding-bottom: calc(170px + env(safe-area-inset-bottom));
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: 0 0 45px rgba(20, 61, 24, 0.08);
+        }
+
+        /* CABEÇALHO FIXO */
+        header.cabecalho-fixo {
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            background: rgba(247, 250, 247, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--borda-sutil);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 18px;
+        }
+
+        .cabecalho-fixo a.voltar-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 13px;
+            border: 1px solid var(--borda-sutil);
+            background-color: var(--fundo-card);
+            color: var(--texto-titulo);
+            text-decoration: none;
+            font-size: 0.95rem;
+            box-shadow: var(--sombra-card);
+            transition: transform 0.15s;
+        }
+
+        .cabecalho-fixo a.voltar-btn:active {
+            transform: scale(0.95);
+        }
+
+        .cabecalho-fixo h1 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--texto-titulo);
+        }
+
+        /* CONTEÚDO PRINCIPAL */
+        .conteudo-principal {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .secao-titulo {
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--texto-titulo);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .secao-titulo .esq {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .secao-titulo .esq i {
+            color: var(--verde-700);
+        }
+
+        .btn-limpar {
+            background: #ffebee;
+            border: none;
+            color: var(--vermelho);
+            font-family: inherit;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 9px;
+            transition: background 0.2s;
+        }
+
+        .btn-limpar:hover {
+            background: #ffcdd2;
+        }
+
+        /* OPÇÕES DE TAMANHO DA CESTA */
+        .tamanhos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .tamanho-card {
+            border: 1.5px solid var(--borda-sutil);
+            border-radius: 18px;
+            padding: 14px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: var(--fundo-card);
+            box-shadow: var(--sombra-card);
+            position: relative;
+        }
+
+        .tamanho-card.selecionado {
+            border-color: var(--verde-700);
+            background: var(--verde-50);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(46, 125, 50, 0.14);
+        }
+
+        .badge-popular {
+            position: absolute;
+            top: -9px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--verde-700);
+            color: #ffffff;
+            font-size: 0.62rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .tamanho-card h4 {
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: var(--texto-titulo);
+            margin-bottom: 3px;
+        }
+
+        .tamanho-card span {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--texto-suave);
+            display: block;
+        }
+
+        .tamanho-card strong {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--verde-800);
+            margin-top: 6px;
+            display: block;
+        }
+
+        /* FREQUÊNCIA / ASSINATURA */
+        .frequencia-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .freq-card {
+            background: var(--fundo-card);
+            border: 1.5px solid var(--borda-sutil);
+            border-radius: 16px;
+            padding: 12px;
+            cursor: pointer;
+            box-shadow: var(--sombra-card);
+            transition: all 0.2s;
+        }
+
+        .freq-card.selecionado {
+            border-color: var(--verde-700);
+            background: var(--verde-50);
+        }
+
+        .freq-topo {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 3px;
+        }
+
+        .freq-topo strong {
+            font-size: 0.84rem;
+            font-weight: 800;
+        }
+
+        .tag-desconto {
+            background: var(--verde-100);
+            color: var(--verde-800);
+            font-size: 0.66rem;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 7px;
+        }
+
+        .freq-card span {
+            font-size: 0.73rem;
+            color: var(--texto-suave);
+            display: block;
+        }
+
+        /* SUGESTÕES PRONTAS (1 CLIQUE) */
+        .sugestoes-scroll {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding-bottom: 2px;
+        }
+
+        .sugestoes-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .btn-sugestao {
+            background: var(--fundo-card);
+            border: 1.5px dashed #b7d7b9;
+            border-radius: 14px;
+            padding: 9px 13px;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--verde-900);
+            cursor: pointer;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            box-shadow: var(--sombra-card);
+            transition: all 0.2s;
+        }
+
+        .btn-sugestao:hover {
+            background: var(--verde-50);
+            border-style: solid;
+            border-color: var(--verde-700);
+        }
+
+        /* BARRA DE PROGRESSO */
+        .progresso-container {
+            width: 100%;
+            height: 7px;
+            background: var(--verde-100);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 6px;
+        }
+
+        .progresso-barra {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--verde-800), var(--verde-600));
+            border-radius: 999px;
+            transition: width 0.3s ease, background 0.3s;
+        }
+
+        .progresso-barra.alerta {
+            background: var(--laranja);
+        }
+
+        /* CAMPO DE BUSCA */
+        .busca-box {
+            position: relative;
+            margin: 14px 0 10px;
+        }
+
+        .busca-box input {
+            width: 100%;
+            padding: 11px 14px 11px 40px;
+            border: 1.5px solid var(--borda-sutil);
+            border-radius: 15px;
+            font-family: inherit;
+            font-size: 0.86rem;
+            font-weight: 600;
+            background: var(--fundo-card);
+            color: var(--texto-titulo);
+            outline: none;
+            box-shadow: var(--sombra-card);
+            transition: border-color 0.2s;
+        }
+
+        .busca-box input:focus {
+            border-color: var(--verde-700);
+        }
+
+        .busca-box i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--verde-700);
+            font-size: 0.92rem;
+        }
+
+        /* ABAS DE CATEGORIAS */
+        .abas-categorias {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding-bottom: 2px;
+        }
+
+        .abas-categorias::-webkit-scrollbar {
+            display: none;
+        }
+
+        .aba-btn {
+            background: var(--fundo-card);
+            border: 1px solid var(--borda-sutil);
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--texto-suave);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .aba-btn.ativo {
+            background: var(--verde-700);
+            color: #ffffff;
+            border-color: var(--verde-700);
+        }
+
+        /* LISTA DE ITENS */
+        .itens-lista {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .item-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--fundo-card);
+            border: 1.5px solid var(--borda-sutil);
+            border-radius: 17px;
+            padding: 10px 14px;
+            box-shadow: var(--sombra-card);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .item-card.marcado {
+            border-color: var(--verde-700);
+            background: var(--verde-50);
+        }
+
+        .item-card.desabilitado {
+            opacity: 0.45;
+            background: #f5f7f5;
+            cursor: not-allowed;
+        }
+
+        .item-info-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .item-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 13px;
+            object-fit: cover;
+            background: #f1f5f1;
+            flex-shrink: 0;
+        }
+
+        .item-detalhes h3 {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--texto-titulo);
+            margin-bottom: 2px;
+        }
+
+        .item-detalhes span {
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--texto-suave);
+        }
+
+        /* CHECKBOX CUSTOMIZADO */
+        .checkbox-box {
+            width: 26px;
+            height: 26px;
+            border: 2px solid #cbd5cb;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            color: transparent;
+            background: #ffffff;
+            flex-shrink: 0;
+        }
+
+        .item-card.marcado .checkbox-box {
+            background: var(--verde-700);
+            border-color: var(--verde-700);
+            color: #ffffff;
+        }
+
+        /* CARTÃO DE RECADO / OBSERVAÇÃO */
+        .card-recado {
+            background: var(--fundo-card);
+            border: 1px solid var(--borda-sutil);
+            border-radius: 18px;
+            padding: 14px;
+            box-shadow: var(--sombra-card);
+        }
+
+        .card-recado textarea {
+            width: 100%;
+            border: 1.5px solid var(--borda-sutil);
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 0.84rem;
+            color: var(--texto-titulo);
+            background: var(--fundo-app);
+            resize: none;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .card-recado textarea:focus {
+            border-color: var(--verde-700);
+            background: #ffffff;
+        }
+
+        /* BOTÃO FLUTUANTE DE RESUMO DA CESTA */
+        .btn-ver-resumo {
+            position: fixed;
+            bottom: 158px;
+            right: max(18px, calc(50% - var(--largura-app)/2 + 18px));
+            background: var(--laranja);
+            color: #ffffff;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.8rem;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(255, 152, 0, 0.38);
+            display: none;
+            align-items: center;
+            gap: 6px;
+            z-index: 120;
+            animation: bounceIn 0.25s ease;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.85); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* MODAL / GAVETA DE RESUMO */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(13, 43, 16, 0.45);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .modal-overlay.ativo {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #ffffff;
+            width: 100%;
+            max-width: var(--largura-app);
+            border-top-left-radius: 28px;
+            border-top-right-radius: 28px;
+            padding: 14px 20px calc(24px + env(safe-area-inset-bottom));
+            max-height: 72vh;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            animation: slideUp 0.28s ease;
+        }
+
+        .sheet-alca {
+            width: 40px;
+            height: 4px;
+            background: #dce3dc;
+            border-radius: 999px;
+            margin: 0 auto 4px;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--borda-sutil);
+            padding-bottom: 12px;
+        }
+
+        .modal-header h3 {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--texto-titulo);
+        }
+
+        .btn-fechar-modal {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--fundo-app);
+            border: none;
+            font-size: 0.95rem;
+            color: var(--texto-suave);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-itens-lista {
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 45vh;
+        }
+
+        .modal-item-resumo {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--fundo-app);
+            padding: 10px 14px;
+            border-radius: 13px;
+            font-size: 0.84rem;
+        }
+
+        .modal-item-resumo button {
+            background: #ffebee;
+            border: none;
+            color: var(--vermelho);
+            font-family: inherit;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.76rem;
+        }
+
+        /* BARRA FIXA INFERIOR */
+        .cesta-footer-bar {
+            position: fixed;
+            bottom: 84px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 28px);
+            max-width: calc(var(--largura-app) - 28px);
+            background: #ffffff;
+            padding: 12px 16px;
+            box-shadow: 0 8px 26px rgba(20, 40, 22, 0.12);
+            border: 1px solid var(--borda-sutil);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 990;
+        }
+
+        .cesta-total-info span {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--texto-suave);
+            display: block;
+        }
+
+        .cesta-total-info strong {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--verde-800);
+        }
+
+        .btn-adicionar-cesta {
+            background: linear-gradient(135deg, var(--verde-900), var(--verde-700));
+            color: #ffffff;
+            border: none;
+            padding: 13px 18px;
+            border-radius: 14px;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.86rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 6px 18px rgba(20, 61, 24, 0.24);
+            transition: transform 0.15s;
+        }
+
+        .btn-adicionar-cesta:active {
+            transform: scale(0.97);
+        }
+
+        /* TOAST */
+        .toast {
+            position: fixed;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-16px);
+            background: var(--texto-titulo);
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.25s ease;
+            z-index: 3000;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toast.ativo {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* MENU INFERIOR FLUTUANTE PADRONIZADO */
+        .menu {
+            position: fixed;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 24px);
+            max-width: calc(var(--largura-app) - 24px);
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 10px 8px 14px;
+            border-radius: 26px;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+            border: 1px solid #f0f2f0;
+            z-index: 1000;
+        }
+
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            color: var(--texto-suave);
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 500;
+            position: relative;
+            padding: 4px 10px;
+        }
+
+        .menu-item i {
+            font-size: 1.25rem;
+        }
+
+        .menu-item.ativo {
+            color: var(--verde-700);
+            font-weight: 700;
+        }
+
+        .badge-carrinho {
+            position: absolute;
+            top: 0;
+            right: 6px;
+            background: var(--vermelho);
+            color: #ffffff;
+            font-size: 0.65rem;
+            font-weight: 800;
+            min-width: 17px;
+            height: 17px;
+            padding: 0 4px;
+            border-radius: 999px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="app">
+
+        <!-- CABEÇALHO FIXO -->
+        <header class="cabecalho-fixo">
+            <a href="inicial.html" class="voltar-btn" aria-label="Voltar para o início">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+            <h1>Monte sua Cesta</h1>
+            <div style="width: 40px;"></div>
+        </header>
+
+        <!-- CONTEÚDO -->
+        <section class="conteudo-principal">
+
+            <!-- 1. TAMANHO DA CESTA -->
+            <div>
+                <div class="secao-titulo">
+                    <div class="esq"><i class="fa-solid fa-basket-shopping"></i> 1. Escolha o Tamanho</div>
+                </div>
+                <div class="tamanhos-grid">
+                    <div class="tamanho-card" id="tamanho-p" onclick="mudarTamanho('P', 24.90, 5)">
+                        <h4>Pequena</h4>
+                        <span>Até 5 itens</span>
+                        <strong>R$ 24,90</strong>
+                    </div>
+                    <div class="tamanho-card selecionado" id="tamanho-m" onclick="mudarTamanho('M', 39.90, 8)">
+                        <span class="badge-popular">Mais pedida</span>
+                        <h4>Média</h4>
+                        <span>Até 8 itens</span>
+                        <strong>R$ 39,90</strong>
+                    </div>
+                    <div class="tamanho-card" id="tamanho-g" onclick="mudarTamanho('G', 59.90, 12)">
+                        <h4>Grande</h4>
+                        <span>Até 12 itens</span>
+                        <strong>R$ 59,90</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. FREQUÊNCIA DE ENTREGA -->
+            <div>
+                <div class="secao-titulo">
+                    <div class="esq"><i class="fa-solid fa-rotate"></i> 2. Frequência</div>
+                </div>
+                <div class="frequencia-grid">
+                    <div class="freq-card selecionado" id="freq-avulsa" onclick="mudarFrequencia('avulsa')">
+                        <div class="freq-topo">
+                            <strong>Compra Única</strong>
+                        </div>
+                        <span>Entrega avulsa hoje</span>
+                    </div>
+                    <div class="freq-card" id="freq-semanal" onclick="mudarFrequencia('semanal')">
+                        <div class="freq-topo">
+                            <strong>Semanal</strong>
+                            <span class="tag-desconto">-10% OFF</span>
+                        </div>
+                        <span>Toda semana fresquinha</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. SUGESTÕES PRONTAS EM 1 CLIQUE -->
+            <div>
+                <div class="secao-titulo">
+                    <div class="esq"><i class="fa-solid fa-wand-magic-sparkles"></i> Sugestões Prontas</div>
+                </div>
+                <div class="sugestoes-scroll">
+                    <button type="button" class="btn-sugestao" onclick="aplicarSugestao('detox')">
+                        <i class="fa-solid fa-blender" style="color: #2e7d32;"></i> Detox &amp; Sucos
+                    </button>
+                    <button type="button" class="btn-sugestao" onclick="aplicarSugestao('salada')">
+                        <i class="fa-solid fa-bowl-food" style="color: #388e3c;"></i> Salada Completa
+                    </button>
+                    <button type="button" class="btn-sugestao" onclick="aplicarSugestao('cafe')">
+                        <i class="fa-solid fa-sun" style="color: #ff9800;"></i> Café da Manhã
+                    </button>
+                    <button type="button" class="btn-sugestao" onclick="aplicarSugestao('temperos')">
+                        <i class="fa-solid fa-pepper-hot" style="color: #e65100;"></i> Tempero da Semana
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4. SELEÇÃO DE ITENS -->
+            <div>
+                <div class="secao-titulo">
+                    <div class="esq"><i class="fa-solid fa-seedling"></i> 3. Escolha os Itens (<span id="contador-selecionados">0</span>/<span id="limite-maximo">8</span>)</div>
+                    <button type="button" class="btn-limpar" onclick="limparSelecao()">Limpar tudo</button>
+                </div>
+
+                <!-- BARRA DE PROGRESSO -->
+                <div class="progresso-container">
+                    <div class="progresso-barra" id="progresso-barra"></div>
+                </div>
+
+                <!-- CAMPO DE BUSCA -->
+                <div class="busca-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="input-busca" placeholder="Buscar fruta, legume, tempero..." oninput="renderizarLista()">
+                </div>
+
+                <!-- ABAS DE CATEGORIAS -->
+                <div class="abas-categorias">
+                    <button type="button" class="aba-btn ativo" onclick="filtrarCategoria('Todas', this)">Todas</button>
+                    <button type="button" class="aba-btn" onclick="filtrarCategoria('Frutas', this)">Frutas</button>
+                    <button type="button" class="aba-btn" onclick="filtrarCategoria('Legumes', this)">Legumes</button>
+                    <button type="button" class="aba-btn" onclick="filtrarCategoria('Hortaliças', this)">Hortaliças</button>
+                    <button type="button" class="aba-btn" onclick="filtrarCategoria('Temperos', this)">Temperos</button>
+                    <button type="button" class="aba-btn" onclick="filtrarCategoria('Especiais', this)">Orgânicos &amp; Extras</button>
+                </div>
+            </div>
+
+            <!-- LISTA DE PRODUTOS -->
+            <div class="itens-lista" id="container-itens"></div>
+
+            <!-- 5. CARTÃO DE RECADO / PREFERÊNCIAS -->
+            <div class="card-recado">
+                <div class="secao-titulo" style="margin-bottom: 8px;">
+                    <div class="esq"><i class="fa-regular fa-note-sticky"></i> 4. Preferências ou Cartão Presente</div>
+                </div>
+                <textarea id="observacao-cesta" rows="2" maxlength="140" placeholder="Ex: Abacate mais firme para semana, ou mensagem de presente..."></textarea>
+            </div>
+
+        </section>
+
+        <!-- BOTÃO FLUTUANTE PARA VER RESUMO -->
+        <button type="button" class="btn-ver-resumo" id="btn-ver-resumo" onclick="abrirModalResumo()">
+            <i class="fa-solid fa-eye"></i> Ver Cesta (<span id="badge-resumo">0</span>)
+        </button>
+
+        <!-- MODAL / GAVETA DE RESUMO -->
+        <div class="modal-overlay" id="modal-resumo" onclick="fecharModalFora(event)">
+            <div class="modal-content">
+                <div class="sheet-alca"></div>
+                <div class="modal-header">
+                    <h3>Itens Selecionados (<span id="modal-contador">0</span>/<span id="modal-limite">8</span>)</h3>
+                    <button type="button" class="btn-fechar-modal" onclick="fecharModalResumo()"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="modal-itens-lista" id="modal-container-itens"></div>
+            </div>
+        </div>
+
+        <!-- BARRA FIXA INFERIOR -->
+        <div class="cesta-footer-bar">
+            <div class="cesta-total-info">
+                <span id="label-preco-cesta">Total da Cesta</span>
+                <strong id="preco-total-cesta">R$ 39,90</strong>
+            </div>
+            <button type="button" class="btn-adicionar-cesta" onclick="adicionarCestaAoCarrinho()">
+                <i class="fa-solid fa-cart-shopping"></i> Adicionar ao Carrinho
+            </button>
+        </div>
+
+        <!-- TOAST -->
+        <div class="toast" id="toast-notificacao">
+            <i class="fa-solid fa-check-circle" style="color: #4caf50;"></i>
+            <span id="toast-texto">Cesta personalizada adicionada!</span>
+        </div>
+
+        <!-- MENU INFERIOR -->
+        <nav class="menu" aria-label="Navegação principal">
+            <a href="inicial.html" class="menu-item">
+                <i class="fa-solid fa-house" aria-hidden="true"></i>
+                <span>Início</span>
+            </a>
+            <a href="categorias.html" class="menu-item ativo">
+                <i class="fa-solid fa-list" aria-hidden="true"></i>
+                <span>Categorias</span>
+            </a>
+            <a href="carrinho.html" class="menu-item">
+                <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+                <span>Carrinho</span>
+                <span class="badge-carrinho" id="badge-carrinho">0</span>
+            </a>
+            <a href="favoritos.html" class="menu-item">
+                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                <span>Favoritos</span>
+            </a>
+            <a href="perfil.html" class="menu-item">
+                <i class="fa-regular fa-user" aria-hidden="true"></i>
+                <span>Perfil</span>
+            </a>
+        </nav>
+
+    </main>
+
+    <script>
+        const dadosDisponiveis = [
+            // FRUTAS
+            { id: 201, nome: "Abacate Hass", categoria: "Frutas", medida: "Unidade 300g", imagem: "../assets/abacate.jpg" },
+            { id: 206, nome: "Uva Verde Doce", categoria: "Frutas", medida: "Bandeja 500g", imagem: "../assets/frutas01-5p0z1ekzsa.webp" },
+            { id: 207, nome: "Banana Nanica", categoria: "Frutas", medida: "Cacho 1kg", imagem: "../assets/abacate.jpg" },
+            { id: 211, nome: "Maçã Gala", categoria: "Frutas", medida: "Pacote 500g", imagem: "../assets/frutas01-5p0z1ekzsa.webp" },
+            { id: 212, nome: "Limão Tahiti", categoria: "Frutas", medida: "Rede 500g", imagem: "../assets/abacate.jpg" },
+            { id: 213, nome: "Morango Orgânico", categoria: "Frutas", medida: "Bandeja 250g", imagem: "../assets/frutas01-5p0z1ekzsa.webp" },
+            { id: 214, nome: "Manga Palmer", categoria: "Frutas", medida: "Unidade 450g", imagem: "../assets/abacate.jpg" },
+            { id: 215, nome: "Mamão Papaia", categoria: "Frutas", medida: "Unidade 400g", imagem: "../assets/frutas01-5p0z1ekzsa.webp" },
+            // LEGUMES
+            { id: 202, nome: "Beterraba Fresca", categoria: "Legumes", medida: "Bandeja 500g", imagem: "../assets/beterraba.jpg" },
+            { id: 204, nome: "Cenoura Selecionada", categoria: "Legumes", medida: "Pacote 500g", imagem: "../assets/cenoura.jpg" },
+            { id: 208, nome: "Tomate Italiano", categoria: "Legumes", medida: "Bandeja 500g", imagem: "../assets/cenoura.jpg" },
+            { id: 209, nome: "Cebola Baiana", categoria: "Legumes", medida: "Pacote 1kg", imagem: "../assets/beterraba.jpg" },
+            { id: 216, nome: "Batata-Doce Roxa", categoria: "Legumes", medida: "Pacote 700g", imagem: "../assets/beterraba.jpg" },
+            { id: 217, nome: "Abobrinha Italiana", categoria: "Legumes", medida: "Unidade 350g", imagem: "../assets/brocolis.jpg" },
+            { id: 218, nome: "Pepino Japonês", categoria: "Legumes", medida: "2 Unidades", imagem: "../assets/brocolis.jpg" },
+            // HORTALIÇAS
+            { id: 203, nome: "Brócolis Ninja", categoria: "Hortaliças", medida: "Unidade 400g", imagem: "../assets/brocolis.jpg" },
+            { id: 205, nome: "Alface Crespa Orgânica", categoria: "Hortaliças", medida: "Pé Unitário", imagem: "../assets/images (5).jpg" },
+            { id: 210, nome: "Couve Manteiga", categoria: "Hortaliças", medida: "Maço 200g", imagem: "../assets/brocolis.jpg" },
+            { id: 219, nome: "Rúcula Hidropônica", categoria: "Hortaliças", medida: "Maço 180g", imagem: "../assets/images (5).jpg" },
+            // TEMPEROS
+            { id: 220, nome: "Coentro e Cebolinha", categoria: "Temperos", medida: "Maço Duplo", imagem: "../assets/images (5).jpg" },
+            { id: 221, nome: "Manjericão Fresco", categoria: "Temperos", medida: "Vaso / Maço", imagem: "../assets/brocolis.jpg" },
+            { id: 222, nome: "Alho Roxo Nobre", categoria: "Temperos", medida: "Pacote 200g", imagem: "../assets/beterraba.jpg" },
+            { id: 223, nome: "Gengibre Fresco", categoria: "Temperos", medida: "Bandeja 200g", imagem: "../assets/cenoura.jpg" },
+            // ORGÂNICOS & EXTRAS
+            { id: 224, nome: "Ovos Caipiras Vermelhos", categoria: "Especiais", medida: "Cartela 6 un", imagem: "../assets/frutas01-5p0z1ekzsa.webp" },
+            { id: 225, nome: "Mel Silvestre Puro", categoria: "Especiais", medida: "Bisnaga 250g", imagem: "../assets/abacate.jpg" }
+        ];
+
+        const combosSugeridos = {
+            detox: [210, 212, 223, 211, 218, 202, 204, 219],
+            salada: [205, 208, 218, 204, 202, 219, 209, 212],
+            cafe: [207, 215, 213, 206, 224, 225, 214, 201],
+            temperos: [220, 221, 222, 223, 208, 209, 212, 217]
+        };
+
+        let tamanhoAtual = { nome: "Média", precoBase: 39.90, limite: 8 };
+        let frequenciaAtual = "avulsa";
+        let itensSelecionados = [];
+        let categoriaAtiva = "Todas";
+
+        function formatarPreco(valor) {
+            return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+        }
+
+        function obterPrecoFinal() {
+            return frequenciaAtual === "semanal"
+                ? Number((tamanhoAtual.precoBase * 0.9).toFixed(2))
+                : tamanhoAtual.precoBase;
+        }
+
+        function atualizarPrecoExibido() {
+            const precoFinal = obterPrecoFinal();
+            document.getElementById("preco-total-cesta").textContent = formatarPreco(precoFinal);
+            document.getElementById("label-preco-cesta").textContent =
+                frequenciaAtual === "semanal" ? "Assinatura Semanal (-10%)" : "Total da Cesta";
+        }
+
+        function atualizarContadorCarrinho() {
+            const carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+            const totalItens = carrinho.reduce((acc, item) => acc + (Number(item.quantidade) || 1), 0);
+            const badge = document.getElementById("badge-carrinho");
+            if (badge) {
+                if (totalItens > 0) {
+                    badge.textContent = totalItens;
+                    badge.style.display = "flex";
+                } else {
+                    badge.style.display = "none";
+                }
+            }
+        }
+
+        function mudarTamanho(tamanho, preco, limite) {
+            tamanhoAtual = {
+                nome: tamanho === "P" ? "Pequena" : tamanho === "M" ? "Média" : "Grande",
+                precoBase: preco,
+                limite
+            };
+
+            document.querySelectorAll(".tamanho-card").forEach((el) => el.classList.remove("selecionado"));
+            document.getElementById(`tamanho-${tamanho.toLowerCase()}`).classList.add("selecionado");
+
+            document.getElementById("limite-maximo").textContent = limite;
+            atualizarPrecoExibido();
+
+            if (itensSelecionados.length > limite) {
+                itensSelecionados = itensSelecionados.slice(0, limite);
+            }
+            renderizarLista();
+            atualizarContador();
+        }
+
+        function mudarFrequencia(tipo) {
+            frequenciaAtual = tipo;
+            document.querySelectorAll(".freq-card").forEach((el) => el.classList.remove("selecionado"));
+            document.getElementById(`freq-${tipo}`).classList.add("selecionado");
+            atualizarPrecoExibido();
+        }
+
+        function aplicarSugestao(chave) {
+            const ids = combosSugeridos[chave] || [];
+            const selecionados = ids
+                .slice(0, tamanhoAtual.limite)
+                .map((id) => dadosDisponiveis.find((p) => p.id === id))
+                .filter(Boolean);
+
+            itensSelecionados = selecionados;
+            atualizarContador();
+            renderizarLista();
+            mostrarToast(`Sugestão aplicada (${itensSelecionados.length}/${tamanhoAtual.limite} itens)!`);
+        }
+
+        function renderizarLista() {
+            const container = document.getElementById("container-itens");
+            container.innerHTML = "";
+
+            const termoBusca = document.getElementById("input-busca").value.toLowerCase().trim();
+
+            const filtrados = dadosDisponiveis.filter((item) => {
+                const bateCategoria = categoriaAtiva === "Todas" || item.categoria === categoriaAtiva;
+                const bateBusca = item.nome.toLowerCase().includes(termoBusca) || item.categoria.toLowerCase().includes(termoBusca);
+                return bateCategoria && bateBusca;
+            });
+
+            if (filtrados.length === 0) {
+                container.innerHTML = `<p style="text-align:center; color:var(--texto-suave); font-size:0.86rem; padding: 24px;">Nenhum item encontrado.</p>`;
+                return;
+            }
+
+            filtrados.forEach((item) => {
+                const estaMarcado = itensSelecionados.some((i) => i.id === item.id);
+                const atingiuLimite = itensSelecionados.length >= tamanhoAtual.limite && !estaMarcado;
+
+                const card = document.createElement("div");
+                card.className = `item-card ${estaMarcado ? "marcado" : ""} ${atingiuLimite ? "desabilitado" : ""}`;
+                card.onclick = () => toggleItem(item.id);
+                card.innerHTML = `
+                    <div class="item-info-box">
+                        <img src="${item.imagem}" alt="${item.nome}" class="item-img" onerror="this.src='../assets/images (5).jpg'">
+                        <div class="item-detalhes">
+                            <h3>${item.nome}</h3>
+                            <span>${item.medida} • ${item.categoria}</span>
+                        </div>
+                    </div>
+                    <div class="checkbox-box" aria-checked="${estaMarcado}" role="checkbox">
+                        <i class="fa-solid fa-check" style="font-size: 0.78rem;"></i>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function filtrarCategoria(cat, elemento) {
+            categoriaAtiva = cat;
+            document.querySelectorAll(".aba-btn").forEach((b) => b.classList.remove("ativo"));
+            elemento.classList.add("ativo");
+            renderizarLista();
+        }
+
+        function toggleItem(id) {
+            const item = dadosDisponiveis.find((i) => i.id === id);
+            if (!item) return;
+
+            const jaExiste = itensSelecionados.some((i) => i.id === id);
+
+            if (!jaExiste) {
+                if (itensSelecionados.length >= tamanhoAtual.limite) {
+                    mostrarToast(`Limite de ${tamanhoAtual.limite} itens atingido para a cesta ${tamanhoAtual.nome}.`);
+                    return;
+                }
+                itensSelecionados.push(item);
+            } else {
+                itensSelecionados = itensSelecionados.filter((i) => i.id !== id);
+            }
+
+            atualizarContador();
+            renderizarLista();
+        }
+
+        function removerItemModal(id) {
+            itensSelecionados = itensSelecionados.filter((i) => i.id !== id);
+            atualizarContador();
+            renderizarLista();
+            atualizarModalLista();
+        }
+
+        function limparSelecao() {
+            itensSelecionados = [];
+            atualizarContador();
+            renderizarLista();
+            fecharModalResumo();
+        }
+
+        function atualizarContador() {
+            const qtd = itensSelecionados.length;
+            document.getElementById("contador-selecionados").textContent = qtd;
+            document.getElementById("badge-resumo").textContent = qtd;
+
+            const btnResumo = document.getElementById("btn-ver-resumo");
+            if (qtd > 0) {
+                btnResumo.style.display = "flex";
+            } else {
+                btnResumo.style.display = "none";
+                fecharModalResumo();
+            }
+
+            const percentual = (qtd / tamanhoAtual.limite) * 100;
+            const barra = document.getElementById("progresso-barra");
+            barra.style.width = `${percentual}%`;
+
+            if (qtd >= tamanhoAtual.limite) {
+                barra.classList.add("alerta");
+            } else {
+                barra.classList.remove("alerta");
+            }
+
+            atualizarModalLista();
+        }
+
+        function abrirModalResumo() {
+            atualizarModalLista();
+            document.getElementById("modal-resumo").classList.add("ativo");
+        }
+
+        function fecharModalResumo() {
+            document.getElementById("modal-resumo").classList.remove("ativo");
+        }
+
+        function fecharModalFora(event) {
+            if (event.target.id === "modal-resumo") {
+                fecharModalResumo();
+            }
+        }
+
+        function atualizarModalLista() {
+            document.getElementById("modal-contador").textContent = itensSelecionados.length;
+            document.getElementById("modal-limite").textContent = tamanhoAtual.limite;
+
+            const containerModal = document.getElementById("modal-container-itens");
+            containerModal.innerHTML = "";
+
+            if (itensSelecionados.length === 0) {
+                containerModal.innerHTML = `<p style="text-align:center; color:var(--texto-suave); font-size:0.85rem; padding: 16px;">Nenhum item selecionado na cesta.</p>`;
+                return;
+            }
+
+            itensSelecionados.forEach((item) => {
+                const div = document.createElement("div");
+                div.className = "modal-item-resumo";
+                div.innerHTML = `
+                    <span><strong>${item.nome}</strong> • ${item.medida}</span>
+                    <button type="button" onclick="removerItemModal(${item.id})"><i class="fa-solid fa-trash-can"></i> Remover</button>
+                `;
+                containerModal.appendChild(div);
+            });
+        }
+
+        let toastTimer = null;
+        function mostrarToast(mensagem) {
+            const toast = document.getElementById("toast-notificacao");
+            const texto = document.getElementById("toast-texto");
+            clearTimeout(toastTimer);
+            texto.textContent = mensagem;
+            toast.classList.add("ativo");
+            toastTimer = setTimeout(() => {
+                toast.classList.remove("ativo");
+            }, 2200);
+        }
+
+        function adicionarCestaAoCarrinho() {
+            if (itensSelecionados.length === 0) {
+                mostrarToast("Selecione pelo menos um item para montar sua cesta.");
+                return;
+            }
+
+            const carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+            const nomesItens = itensSelecionados.map((i) => i.nome).join(", ");
+            const obs = document.getElementById("observacao-cesta").value.trim();
+            const tipoPlano = frequenciaAtual === "semanal" ? " • Assinatura Semanal" : "";
+            const textoObs = obs ? ` | Obs: ${obs}` : "";
+            const idCestaCustom = 7000 + Math.floor(Math.random() * 1000);
+
+            carrinho.push({
+                id: idCestaCustom,
+                nome: `Cesta ${tamanhoAtual.nome}${tipoPlano}: ${nomesItens}${textoObs}`,
+                preco: obterPrecoFinal(),
+                quantidade: 1,
+                unidade: "cesta",
+                imagem: "../assets/frutas01-5p0z1ekzsa.webp"
+            });
+
+            localStorage.setItem("carrinho", JSON.stringify(carrinho));
+            atualizarContadorCarrinho();
+
+            mostrarToast("Cesta personalizada adicionada ao carrinho!");
+            setTimeout(() => {
+                window.location.href = "carrinho.html";
+            }, 1200);
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            renderizarLista();
+            atualizarContador();
+            atualizarContadorCarrinho();
+            atualizarPrecoExibido();
+        });
+
+        window.addEventListener("pageshow", atualizarContadorCarrinho);
+    </script>
+
+</body>
+
+</html>

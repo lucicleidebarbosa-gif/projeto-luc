@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>HortiFrescor - Opções do Perfil</title>
+
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-accent: #0095f6;
+            --bg: #ffffff;
+            --card-bg: #fafafa;
+            --text: #262626;
+            --sub: #8e8e8e;
+            --border: #dbdbdb;
+            --danger: #ed4956;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: #fafafa;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .app {
+            width: 100%;
+            max-width: 430px;
+            min-height: 100vh;
+            background: var(--bg);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.08);
+        }
+
+        /* CABEÇALHO */
+        .header-opcoes {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 10;
+        }
+
+        .header-titulo {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .btn-voltar {
+            color: var(--text);
+            font-size: 1.2rem;
+            text-decoration: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* RESUMO DO CRIADOR */
+        .criador-resumo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 20px 16px;
+            border-bottom: 1px solid var(--border);
+            background: #ffffff;
+        }
+
+        .avatar-resumo {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+            padding: 2px;
+        }
+
+        .info-resumo h2 {
+            font-size: 1rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .badge-verificado {
+            color: var(--primary-accent);
+            font-size: 0.85rem;
+        }
+
+        .info-resumo span {
+            font-size: 0.82rem;
+            color: var(--sub);
+        }
+
+        /* LISTA DE OPÇÕES */
+        .lista-opcoes {
+            display: flex;
+            flex-direction: column;
+            padding: 8px 0;
+        }
+
+        .opcao-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+            border-bottom: 1px solid #f0f0f0;
+            background: none;
+            border-left: none;
+            border-right: none;
+            border-top: none;
+            width: 100%;
+            text-align: left;
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: var(--text);
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .opcao-item:active {
+            background: #f7f7f7;
+        }
+
+        .opcao-esquerda {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .opcao-esquerda i {
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+            color: var(--text);
+        }
+
+        .opcao-item.perigo {
+            color: var(--danger);
+        }
+
+        .opcao-item.perigo i {
+            color: var(--danger);
+        }
+
+        /* SWITCH / TOGGLE BUTTON */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .3s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(20px);
+        }
+
+        /* MENU INFERIOR */
+        .menu-insta {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 430px;
+            height: 56px;
+            background: #ffffff;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .menu-item {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 1.25rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 20%;
+            height: 100%;
+        }
+
+        .menu-item.ativo {
+            color: var(--primary);
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="app">
+
+        <!-- CABEÇALHO -->
+        <header class="header-opcoes">
+            <a id="btnVoltarPerfil" href="perfil-criador.html" class="btn-voltar" aria-label="Voltar">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+            <span class="header-titulo">Opções</span>
+            <div style="width: 24px;" aria-hidden="true"></div>
+        </header>
+
+        <!-- RESUMO DO CRIADOR -->
+        <div class="criador-resumo">
+            <img id="criadorAvatar" src="" class="avatar-resumo" alt="Avatar">
+            <div class="info-resumo">
+                <h2 id="criadorNome"><span><i class="fa-solid fa-circle-check badge-verificado"></i></span></h2>
+                <span id="criadorUsername">@iana_nutri</span>
+            </div>
+        </div>
+
+        <!-- LISTA DE OPÇÕES -->
+        <div class="lista-opcoes">
+
+            <!-- NOTIFICAÇÕES -->
+            <div class="opcao-item">
+                <div class="opcao-esquerda">
+                    <i class="fa-regular fa-bell"></i>
+                    <span>Ativar Notificações</span>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="toggleNotificacoes" checked onchange="alternarNotificacoes(this)">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <!-- PARTILHAR PERFIL -->
+            <button class="opcao-item" onclick="partilharPerfil()">
+                <div class="opcao-esquerda">
+                    <i class="fa-regular fa-share-from-square"></i>
+                    <span>Partilhar Perfil</span>
+                </div>
+                <i class="fa-solid fa-chevron-right" style="font-size: 0.8rem; color: var(--sub);"></i>
+            </button>
+
+            <!-- MENSAGEM DIRETA -->
+            <button class="opcao-item" onclick="irParaChat()">
+                <div class="opcao-esquerda">
+                    <i class="fa-regular fa-paper-plane"></i>
+                    <span>Enviar Mensagem</span>
+                </div>
+                <i class="fa-solid fa-chevron-right" style="font-size: 0.8rem; color: var(--sub);"></i>
+            </button>
+
+            <!-- SILENCIAR -->
+            <button class="opcao-item" onclick="silenciarCriador()">
+                <div class="opcao-esquerda">
+                    <i class="fa-regular fa-eye-slash"></i>
+                    <span>Silenciar Publicações</span>
+                </div>
+                <i class="fa-solid fa-chevron-right" style="font-size: 0.8rem; color: var(--sub);"></i>
+            </button>
+
+            <!-- BLOQUEAR -->
+            <button class="opcao-item perigo" onclick="bloquearCriador()">
+                <div class="opcao-esquerda">
+                    <i class="fa-solid fa-ban"></i>
+                    <span>Bloquear Perfil</span>
+                </div>
+                <i class="fa-solid fa-chevron-right" style="font-size: 0.8rem; color: var(--sub);"></i>
+            </button>
+
+            <!-- DENUNCIAR -->
+            <button class="opcao-item perigo" onclick="denunciarCriador()">
+                <div class="opcao-esquerda">
+                    <i class="fa-regular fa-flag"></i>
+                    <span>Denunciar Conta</span>
+                </div>
+                <i class="fa-solid fa-chevron-right" style="font-size: 0.8rem; color: var(--sub);"></i>
+            </button>
+
+        </div>
+
+        <!-- MENU INFERIOR -->
+        <nav class="menu-insta" aria-label="Navegação">
+            <a href="inicial.html" class="menu-item"><i class="fa-solid fa-house"></i></a>
+            <a href="categorias.html" class="menu-item"><i class="fa-solid fa-magnifying-glass"></i></a>
+            <a href="reels.html" class="menu-item"><i class="fa-solid fa-clapperboard"></i></a>
+            <a href="carrinho.html" class="menu-item"><i class="fa-solid fa-cart-shopping"></i></a>
+            <a href="perfil.html" class="menu-item"><i class="fa-regular fa-user"></i></a>
+        </nav>
+
+    </main>
+
+    <script>
+        // Dados dos Criadores
+        const dadosCriadores = {
+            "iana": {
+                username: "@iana_nutri",
+                nome: "Iana Nutrição",
+                avatar: "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=200"
+            },
+            "carlos": {
+                username: "@chef_carlos_horti",
+                nome: "Chef Carlos",
+                avatar: "https://images.unsplash.com/photo-1556157382-97eda2d62296?w=200"
+            },
+            "ana": {
+                username: "@nutri_ana_fit",
+                nome: "Ana Nutri",
+                avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200"
+            }
+        };
+
+        // Captura Parâmetros da URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const criadorId = urlParams.get('criador') || 'iana';
+        const criador = dadosCriadores[criadorId] || dadosCriadores['iana'];
+
+        // Preenche o resumo do criador
+        document.getElementById("criadorAvatar").src = criador.avatar;
+        document.getElementById("criadorNome").innerHTML = `${criador.nome} <i class="fa-solid fa-circle-check badge-verificado"></i>`;
+        document.getElementById("criadorUsername").textContent = criador.username;
+
+        // Atualiza link de retorno
+        document.getElementById("btnVoltarPerfil").href = `perfil-criador.html?criador=${criadorId}`;
+
+        // Ações interativas
+        function alternarNotificacoes(checkbox) {
+            const estado = checkbox.checked ? "ativadas" : "desativadas";
+            alert(`Notificações de ${criador.nome} foram ${estado}. 🔔`);
+        }
+
+        function partilharPerfil() {
+            const linkPerfil = window.location.origin + `/perfil-criador.html?criador=${criadorId}`;
+            navigator.clipboard.writeText(linkPerfil).then(() => {
+                alert(`Link do perfil de ${criador.nome} copiado para a área de transferência! 📋`);
+            }).catch(() => {
+                alert(`Perfil de ${criador.nome}: ${linkPerfil}`);
+            });
+        }
+
+        function irParaChat() {
+            window.location.href = `chat.html?criador=${criadorId}`;
+        }
+
+        function silenciarCriador() {
+            alert(`As publicações de ${criador.nome} foram silenciadas com sucesso.`);
+        }
+
+        function bloquearCriador() {
+            if (confirm(`Tem a certeza que deseja bloquear ${criador.nome}?`)) {
+                alert(`Perfil de ${criador.nome} bloqueado.`);
+                window.location.href = 'reels.html';
+            }
+        }
+
+        function denunciarCriador() {
+            alert(`Obrigado por nos ajudar a manter a comunidade segura. A sua denúncia sobre ${criador.nome} foi enviada para análise.`);
+        }
+    </script>
+
+</body>
+
+</html>

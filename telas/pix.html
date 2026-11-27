@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Pagamento via Pix - Hortifruti</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --verde-950: #0d2b10;
+            --verde-900: #143d18;
+            --verde-800: #1b5e20;
+            --verde-700: #2e7d32;
+            --verde-600: #388e3c;
+            --verde-100: #e8f5e9;
+            --verde-50: #f3faf3;
+            --pix: #32bcad;
+            --pix-escuro: #249b8e;
+            --pix-suave: #e0f7f4;
+            --texto-titulo: #162017;
+            --texto-corpo: #3c483d;
+            --texto-suave: #6c757d;
+            --borda-sutil: #e6ece6;
+            --fundo-card: #ffffff;
+            --fundo-app: #f7faf7;
+            --fundo-pagina: #e4ebe4;
+            --sombra-card: 0 6px 18px rgba(20, 40, 22, 0.045);
+            --largura-app: 480px;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at top, #edf4ed 0%, var(--fundo-pagina) 100%);
+            display: flex;
+            justify-content: center;
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            color: var(--texto-titulo);
+        }
+
+        .app {
+            width: 100%;
+            max-width: var(--largura-app);
+            min-height: 100vh;
+            background-color: var(--fundo-app);
+            padding-bottom: calc(105px + env(safe-area-inset-bottom));
+            position: relative;
+            box-shadow: 0 0 45px rgba(20, 61, 24, 0.08);
+        }
+
+        /* HEADER */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 18px;
+            border-bottom: 1px solid var(--borda-sutil);
+            position: sticky;
+            top: 0;
+            background: rgba(247, 250, 247, 0.92);
+            backdrop-filter: blur(12px);
+            z-index: 10;
+        }
+
+        .btn-voltar {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--borda-sutil);
+            border-radius: 13px;
+            background: var(--fundo-card);
+            color: var(--texto-titulo);
+            cursor: pointer;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--sombra-card);
+            transition: transform 0.15s;
+        }
+
+        .btn-voltar:active {
+            transform: scale(0.95);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .badge-timer {
+            font-size: 0.74rem;
+            font-weight: 800;
+            color: var(--pix-escuro);
+            background: var(--pix-suave);
+            padding: 6px 10px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* CONTEÚDO */
+        .conteudo {
+            padding: 20px 18px 0;
+            text-align: center;
+        }
+
+        .pix-icon {
+            width: 68px;
+            height: 68px;
+            margin: 2px auto 12px;
+            border-radius: 22px;
+            background: var(--pix-suave);
+            color: var(--pix);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 8px 20px rgba(50, 188, 173, 0.18);
+        }
+
+        .conteudo h2 {
+            margin: 0 0 6px;
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .descricao {
+            margin: 0 auto 18px;
+            color: var(--texto-suave);
+            font-size: 0.86rem;
+            line-height: 1.45;
+            max-width: 320px;
+        }
+
+        /* VALOR */
+        .valor-box {
+            background: var(--fundo-card);
+            border: 1px solid var(--borda-sutil);
+            border-radius: 18px;
+            padding: 15px;
+            margin-bottom: 18px;
+            box-shadow: var(--sombra-card);
+        }
+
+        .valor-box span {
+            display: block;
+            color: var(--texto-suave);
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .valor-box strong {
+            display: block;
+            margin-top: 4px;
+            color: var(--verde-800);
+            font-size: 1.65rem;
+            font-weight: 800;
+        }
+
+        /* QR CODE */
+        .qr-card {
+            background: var(--fundo-card);
+            border: 1px solid var(--borda-sutil);
+            border-radius: 22px;
+            padding: 18px;
+            margin-bottom: 16px;
+            box-shadow: var(--sombra-card);
+        }
+
+        .qr-box {
+            width: 210px;
+            height: 210px;
+            margin: 0 auto;
+            padding: 12px;
+            border: 2px dashed #cde5e2;
+            border-radius: 18px;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qr-code {
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: repeat(15, 1fr);
+            grid-template-rows: repeat(15, 1fr);
+            gap: 2px;
+            background: #ffffff;
+        }
+
+        .qr-cell {
+            background: transparent;
+            border-radius: 1px;
+        }
+
+        .qr-cell.preto {
+            background: #162017;
+        }
+
+        /* AVISO */
+        .aviso {
+            background: #fff8e1;
+            border: 1px solid #ffe082;
+            color: #795548;
+            padding: 11px 14px;
+            border-radius: 14px;
+            font-size: 0.76rem;
+            line-height: 1.4;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            text-align: left;
+        }
+
+        /* COPIA E COLA */
+        .codigo-titulo {
+            text-align: left;
+            font-weight: 800;
+            font-size: 0.86rem;
+            margin-bottom: 8px;
+            color: var(--texto-titulo);
+        }
+
+        .codigo-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px;
+            border: 1.5px solid var(--borda-sutil);
+            border-radius: 15px;
+            background: var(--fundo-card);
+            box-shadow: var(--sombra-card);
+        }
+
+        .codigo {
+            flex: 1;
+            min-width: 0;
+            padding: 10px;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: var(--texto-corpo);
+            font-family: 'Courier New', monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .btn-copiar {
+            border: none;
+            background: var(--pix);
+            color: #ffffff;
+            padding: 11px 15px;
+            border-radius: 11px;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s;
+        }
+
+        .btn-copiar:hover {
+            background: var(--pix-escuro);
+        }
+
+        /* BARRA FIXA DE CONFIRMAÇÃO */
+        .barra-pago {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: var(--largura-app);
+            padding: 12px 18px calc(14px + env(safe-area-inset-bottom));
+            background: rgba(247, 250, 247, 0.92);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid var(--borda-sutil);
+            z-index: 90;
+        }
+
+        .btn-pago {
+            width: 100%;
+            padding: 15px 18px;
+            border: none;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--verde-900), var(--verde-700));
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 0.96rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 10px 24px rgba(20, 61, 24, 0.28);
+            transition: transform 0.15s;
+        }
+
+        .btn-pago:active {
+            transform: scale(0.98);
+        }
+
+        /* SUCESSO */
+        .sucesso {
+            display: none;
+            padding: 48px 22px;
+            text-align: center;
+        }
+
+        .sucesso-icone {
+            width: 82px;
+            height: 82px;
+            margin: auto;
+            border-radius: 50%;
+            background: var(--verde-100);
+            color: var(--verde-700);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.4rem;
+            box-shadow: 0 10px 25px rgba(46, 125, 50, 0.18);
+        }
+
+        .sucesso h2 {
+            margin: 20px 0 8px;
+            font-size: 1.4rem;
+            font-weight: 800;
+        }
+
+        .sucesso p {
+            color: var(--texto-suave);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin: 0 0 14px;
+        }
+
+        .badge-pedido {
+            display: inline-block;
+            background: var(--fundo-card);
+            border: 1px solid var(--borda-sutil);
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--verde-900);
+        }
+
+        .acoes-confirmacao {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            margin-top: 22px;
+        }
+
+        .btn-rastreio {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 15px;
+            background: #ff9800;
+            color: #ffffff;
+            border-radius: 16px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.92rem;
+            box-shadow: 0 6px 16px rgba(255, 152, 0, 0.28);
+        }
+
+        .btn-acompanhar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--verde-900), var(--verde-700));
+            color: #ffffff;
+            border-radius: 16px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.92rem;
+            box-shadow: 0 8px 20px rgba(20, 61, 24, 0.22);
+        }
+
+        .btn-inicio {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px;
+            background: var(--fundo-card);
+            color: var(--texto-titulo);
+            border: 1.5px solid var(--borda-sutil);
+            border-radius: 16px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        /* TOAST */
+        .toast-feedback {
+            position: fixed;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-16px);
+            background-color: var(--texto-titulo);
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 999px;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            z-index: 9999;
+            opacity: 0;
+            transition: all 0.25s ease;
+        }
+
+        .toast-feedback.visivel {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+<main class="app">
+
+    <!-- CABEÇALHO -->
+    <header class="header">
+        <button class="btn-voltar" type="button" onclick="voltarCheckout()" aria-label="Voltar para finalizar pedido">
+            <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <h1>Pagamento via Pix</h1>
+        <span class="badge-timer"><i class="fa-regular fa-clock"></i> <span id="timer-pix">15:00</span></span>
+    </header>
+
+    <!-- PAGAMENTO -->
+    <section class="conteudo" id="pagamento">
+        <div class="pix-icon">
+            <i class="fa-brands fa-pix"></i>
+        </div>
+
+        <h2>Pague com Pix</h2>
+
+        <p class="descricao">
+            Escaneie o QR Code no app do seu banco ou copie o código abaixo para aprovação imediata.
+        </p>
+
+        <!-- VALOR -->
+        <div class="valor-box">
+            <span>Valor a pagar</span>
+            <strong id="valor-pix">R$ 0,00</strong>
+        </div>
+
+        <!-- QR CODE -->
+        <div class="qr-card">
+            <div class="qr-box">
+                <div class="qr-code" id="qr-code"></div>
+            </div>
+        </div>
+
+        <div class="aviso">
+            <i class="fa-solid fa-circle-info" style="font-size: 1rem;"></i>
+        
+        
+
+        <!-- CÓDIGO -->
+        <div class="codigo-titulo">
+            Pix Copia e Cola
+        </div>
+
+        <div class="codigo-box">
+            <input type="text" id="codigo-pix" class="codigo" readonly>
+            <button type="button" class="btn-copiar" id="btn-copiar" onclick="copiarPix()">
+                <i class="fa-regular fa-copy"></i>
+                Copiar
+            </button>
+        </div>
+
+        <!-- BARRA FIXA DE CONFIRMAÇÃO -->
+        <div class="barra-pago">
+            <button type="button" class="btn-pago" onclick="confirmarPagamento()">
+                <i class="fa-solid fa-check"></i>
+                Já fiz o pagamento
+            </button>
+        </div>
+    </section>
+
+    <!-- SUCESSO -->
+    <section class="sucesso" id="sucesso">
+        <div class="sucesso-icone">
+            <i class="fa-solid fa-check"></i>
+        </div>
+
+        <h2>Pedido confirmado! 🎉</h2>
+
+        <p>
+            Seu pagamento via Pix foi identificado com sucesso. Já começamos a separar suas frutas e verduras!
+        </p>
+
+        <div class="badge-pedido">
+            Pedido #<span id="numero-pedido"></span>
+        </div>
+
+        <div class="acoes-confirmacao">
+            <a href="rastreio-ao-vivo.html" class="btn-rastreio">
+                <i class="fa-solid fa-bicycle"></i> Acompanhar Rastreio ao Vivo
+            </a>
+            <a href="meus-pedidos.html" class="btn-acompanhar">
+                <i class="fa-solid fa-receipt"></i> Ver Meus Pedidos
+            </a>
+            <a href="inicial.html" class="btn-inicio">
+                <i class="fa-solid fa-house"></i> Voltar para o início
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<script>
+    const carrinho = JSON.parse(localStorage.getItem("carrinhoPagamento")) || JSON.parse(localStorage.getItem("carrinho")) || [];
+    const taxaEntrega = 5;
+
+    function calcularTotal() {
+        const valorSalvo = parseFloat(localStorage.getItem("valorPagamento"));
+        if (!isNaN(valorSalvo) && valorSalvo > 0) {
+            return valorSalvo;
+        }
+        const subtotal = carrinho.reduce((acc, p) => acc + (Number(p.preco) || 0) * (Number(p.quantidade) || 1), 0);
+        const frete = subtotal >= 60 ? 0 : taxaEntrega;
+        return subtotal + frete;
+    }
+
+    function formatarPreco(valor) {
+        return Number(valor).toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        });
+    }
+
+    let toastTimer = null;
+    function mostrarToast(mensagem) {
+        document.getElementById("toast-feedback")?.remove();
+        clearTimeout(toastTimer);
+
+        const toast = document.createElement("div");
+        toast.id = "toast-feedback";
+        toast.className = "toast-feedback";
+        toast.innerHTML = `<i class="fa-solid fa-check-circle" style="color: #4caf50;"></i><span>${mensagem}</span>`;
+        document.body.appendChild(toast);
+
+        requestAnimationFrame(() => toast.classList.add("visivel"));
+        toastTimer = setTimeout(() => {
+            toast.classList.remove("visivel");
+            setTimeout(() => toast.remove(), 250);
+        }, 2000);
+    }
+
+    function gerarCodigoPix() {
+        const total = calcularTotal();
+        const valor = total.toFixed(2);
+        return (
+            "00020126580014BR.GOV.BCB.PIX" +
+            "0136hortifruti@pix.com" +
+            "52040000" +
+            "5303986" +
+            "540" +
+            valor.length.toString().padStart(2, "0") +
+            valor +
+            "5802BR" +
+            "5913HORTIFRUTI" +
+            "6008TERESINA" +
+            "62070503***" +
+            "6304ABCD"
+        );
+    }
+
+    function criarQRCode() {
+        const qr = document.getElementById("qr-code");
+        qr.innerHTML = "";
+
+        const padrao = [
+            "111111100101111",
+            "100000101101001",
+            "101110100001101",
+            "101110101101101",
+            "101110100111101",
+            "100000101010001",
+            "111111101010111",
+            "000000001101000",
+            "110101111001101",
+            "101100001111011",
+            "011011101001100",
+            "110001010110111",
+            "101111101001001",
+            "100000111101111",
+            "111111101010101"
+        ];
+
+        padrao.forEach((linha) => {
+            [...linha].forEach((valor) => {
+                const celula = document.createElement("div");
+                celula.className = "qr-cell";
+                if (valor === "1") {
+                    celula.classList.add("preto");
+                }
+                qr.appendChild(celula);
+            });
+        });
+    }
+
+    function carregarPagamento() {
+        const total = calcularTotal();
+        document.getElementById("valor-pix").textContent = formatarPreco(total);
+        document.getElementById("codigo-pix").value = gerarCodigoPix();
+        criarQRCode();
+    }
+
+    async function copiarPix() {
+        const campo = document.getElementById("codigo-pix");
+        const botao = document.getElementById("btn-copiar");
+
+        try {
+            await navigator.clipboard.writeText(campo.value);
+        } catch {
+            campo.select();
+            document.execCommand("copy");
+        }
+
+        botao.innerHTML = '<i class="fa-solid fa-check"></i> Copiado!';
+        mostrarToast("Código Pix copiado!");
+        setTimeout(() => {
+            botao.innerHTML = '<i class="fa-regular fa-copy"></i> Copiar';
+        }, 1800);
+    }
+
+    function iniciarTimer() {
+        let segundos = 15 * 60;
+        const el = document.getElementById("timer-pix");
+        setInterval(() => {
+            if (segundos <= 0) return;
+            segundos--;
+            const min = String(Math.floor(segundos / 60)).padStart(2, "0");
+            const seg = String(segundos % 60).padStart(2, "0");
+            el.textContent = `${min}:${seg}`;
+        }, 1000);
+    }
+
+    function confirmarPagamento() {
+        if (carrinho.length === 0 && !localStorage.getItem("valorPagamento")) {
+            mostrarToast("Seu carrinho está vazio.");
+            return;
+        }
+
+        const numeroPedido = Math.floor(100000 + Math.random() * 900000);
+        const valorTotal = calcularTotal();
+        const horaAtual = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+
+        const novoPedido = {
+            numero: String(numeroPedido),
+            data: `Hoje às ${horaAtual}`,
+            status: "andamento",
+            pagamento: "Pix",
+            itens: carrinho,
+            total: valorTotal
+        };
+
+        const meusPedidos = JSON.parse(localStorage.getItem("meusPedidos")) || [];
+        meusPedidos.unshift(novoPedido);
+        localStorage.setItem("meusPedidos", JSON.stringify(meusPedidos));
+
+        localStorage.setItem("ultimo_pedido", JSON.stringify({
+            id: String(numeroPedido),
+            date: "Hoje, recém-entregue",
+            store: "HortiFrescor Unidade Jardins",
+            total: formatarPreco(valorTotal),
+            items: carrinho,
+            pagamento: "Pix",
+            parcelas: "À vista"
+        }));
+
+        localStorage.setItem("numeroPedido", numeroPedido);
+        localStorage.removeItem("carrinho");
+        localStorage.removeItem("carrinhoPagamento");
+        localStorage.removeItem("valorPagamento");
+
+        document.getElementById("numero-pedido").textContent = numeroPedido;
+        document.getElementById("pagamento").style.display = "none";
+        document.getElementById("sucesso").style.display = "block";
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function voltarCheckout() {
+        window.location.href = "checkout.html";
+    }
+
+    carregarPagamento();
+    iniciarTimer();
+</script>
+
+</body>
+
+</html>

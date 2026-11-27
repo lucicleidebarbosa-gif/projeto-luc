@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clube VIP - Hortifruti</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- Google Fonts Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-light: #e8f5e9;
+            --primary-dark: #1b5e20;
+            --accent: #ff9800;
+            --gold: #ffd700;
+            --gold-dark: #b59500;
+            --bg-color: #f6f8f6;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border-color: #f0f0f0;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+            --radius-sm: 12px;
+            --radius-md: 20px;
+            --radius-lg: 28px;
+        }
+
+        /* Modo Escuro */
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --primary-light: #1e3a29;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #cbd5e1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-main);
+            transition: background-color 0.3s ease;
+        }
+
+        /* Container do App */
+        .app {
+            width: 100%;
+            max-width: 430px;
+            height: 100vh;
+            max-height: 932px;
+            background-color: var(--bg-color);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border-radius: 0;
+            overflow: hidden;
+            transition: background-color 0.3s ease;
+        }
+
+        @media (min-width: 480px) {
+            .app {
+                border-radius: 36px;
+                height: 90vh;
+            }
+        }
+
+        /* Conteúdo Rolável */
+        .app-content {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 110px;
+        }
+
+        .app-content::-webkit-scrollbar {
+            width: 4px;
+        }
+        .app-content::-webkit-scrollbar-thumb {
+            background-color: #94a3b8;
+            border-radius: 4px;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px 12px;
+            background-color: var(--bg-color);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .btn-voltar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .btn-voltar:active {
+            transform: scale(0.92);
+            background-color: var(--primary-light);
+        }
+
+        .header h1 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .btn-icon-top {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        /* Banner Destaque VIP Card */
+        .vip-destaque-card {
+            margin: 12px 20px;
+            background: linear-gradient(135deg, #0d3b11 0%, #1b5e20 50%, #2e7d32 100%);
+            border-radius: var(--radius-md);
+            padding: 24px 20px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(27, 94, 32, 0.3);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .vip-destaque-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255,215,0,0.15) 0%, transparent 70%);
+            transform: rotate(45deg);
+        }
+
+        .vip-coroa-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        .vip-destaque-card i.fa-crown {
+            font-size: 3rem;
+            color: var(--gold);
+            filter: drop-shadow(0 4px 10px rgba(255, 215, 0, 0.4));
+            animation: pulseCrown 2s infinite ease-in-out;
+        }
+
+        @keyframes pulseCrown {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        .vip-destaque-card h2 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 2px;
+            letter-spacing: 0.3px;
+        }
+
+        .vip-destaque-card p {
+            font-size: 0.8rem;
+            opacity: 0.85;
+            margin-bottom: 16px;
+        }
+
+        .vip-pontos-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(8px);
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        /* Barra de Progresso de Nível */
+        .progresso-container {
+            margin-top: 18px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 12px 14px;
+            border-radius: var(--radius-sm);
+        }
+
+        .progresso-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.73rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            opacity: 0.9;
+        }
+
+        .barra-fundo {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .barra-preenchimento {
+            height: 100%;
+            width: 50%;
+            background: linear-gradient(90deg, var(--gold) 0%, #fff 100%);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        /* Seções Gerais */
+        .secao {
+            margin: 22px 20px 0;
+        }
+
+        .titulo-secao {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            margin-left: 6px;
+        }
+
+        /* Níveis VIP Horizontal */
+        .niveis-grid {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 6px;
+        }
+
+        .niveis-grid::-webkit-scrollbar { display: none; }
+
+        .nivel-card {
+            min-width: 105px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 12px 10px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            flex-shrink: 0;
+            opacity: 0.6;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .nivel-card.ativo {
+            opacity: 1;
+            border: 2px solid var(--primary);
+            background: var(--primary-light);
+        }
+
+        .nivel-card i {
+            font-size: 1.4rem;
+            margin-bottom: 6px;
+            color: var(--text-muted);
+        }
+
+        .nivel-card.ativo i { color: var(--primary); }
+
+        .nivel-card h5 {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .nivel-card span {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+        }
+
+        /* Lista de Benefícios (100% Funcionais) */
+        .beneficios-grupo {
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .beneficio-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 14px 16px;
+            border: none;
+            border-bottom: 1px solid var(--border-color);
+            background: transparent;
+            cursor: pointer;
+            text-align: left;
+            transition: background-color 0.2s;
+        }
+
+        .beneficio-item:last-child {
+            border-bottom: none;
+        }
+
+        .beneficio-item:hover, .beneficio-item:active {
+            background-color: var(--primary-light);
+        }
+
+        .beneficio-conteudo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .beneficio-icone {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background-color: var(--primary-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .beneficio-texto h4 {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .beneficio-texto p {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .beneficio-seta {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Recompensas de Resgate */
+        .recompensa-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s ease;
+        }
+
+        .recompensa-info h5 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .recompensa-info p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* Botão de resgate funcional com os pontos */
+        .btn-resgatar {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 9px 15px;
+            border-radius: var(--radius-sm);
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(46, 125, 50, 0.2);
+        }
+
+        .btn-resgatar:active {
+            background-color: var(--primary-dark);
+            transform: scale(0.94);
+        }
+
+        .btn-resgatar:disabled {
+            background-color: #cbd5e1;
+            color: #94a3b8;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        /* Histórico Recente */
+        .historico-lista {
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            padding: 6px 16px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .historico-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .historico-item:last-child { border-bottom: none; }
+
+        .historico-detalhes h6 {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .historico-detalhes span {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        .historico-pontos {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* BARRA DE NAVEGAÇÃO FLUTUANTE */
+        .menu {
+            position: absolute;
+            bottom: 12px;
+            left: 16px;
+            right: 16px;
+            height: 72px;
+            background-color: var(--card-bg);
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            border-radius: 28px;
+            border: 1px solid var(--border-color);
+            padding: 0 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+            z-index: 20;
+        }
+
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.72rem;
+            font-weight: 500;
+            gap: 4px;
+            cursor: pointer;
+            width: 20%;
+            position: relative;
+            transition: color 0.2s;
+        }
+
+        .menu-item i { font-size: 1.25rem; }
+
+        .menu-item.ativo {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .menu-item.ativo::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            width: 5px;
+            height: 5px;
+            background-color: var(--primary);
+            border-radius: 50%;
+        }
+
+        .badge-carrinho {
+            position: absolute;
+            top: -2px;
+            right: 18%;
+            background-color: #ef4444;
+            color: white;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 1px 5px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        /* Toast Component */
+        .toast {
+            position: absolute;
+            bottom: 95px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #1e293b;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: var(--shadow-md);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 100;
+            pointer-events: none;
+            width: max-content;
+            max-width: 90%;
+        }
+
+        .toast.visible {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="app">
+        <!-- ÁREA DE CONTEÚDO ROLÁVEL -->
+        <div class="app-content">
+            <!-- HEADER -->
+            <header class="header">
+                <a href="perfil.html" class="btn-voltar" aria-label="Voltar para o perfil" onclick="irVoltar(event)">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+
+                <h1>Clube VIP 🌿</h1>
+
+                <button class="btn-icon-top" aria-label="Modo escuro" onclick="alternarModoEscuro()">
+                    <i class="fa-solid fa-moon" id="icone-tema"></i>
+                </button>
+            </header>
+
+            <!-- BANNER DESTAQUE VIP -->
+            <div class="vip-destaque-card">
+                <div class="vip-coroa-wrapper">
+                    <i class="fa-solid fa-crown"></i>
+                </div>
+                <h2>Nível Diamante Verde</h2>
+                <p>Membro exclusivo desde Outubro de 2025</p>
+                
+                <div class="vip-pontos-badge" onclick="clicarBeneficio('Você possui 150 pontos acumulados!')" style="cursor: pointer;">
+                    <i class="fa-solid fa-star" style="color: var(--gold);"></i> 
+                    <span id="saldo-pontos-texto">150 Pontos Acumulados</span>
+                </div>
+
+                <!-- Barra de Progresso para Próximo Nível -->
+                <div class="progresso-container">
+                    <div class="progresso-info">
+                        <span>Próximo nível: VIP Supremo</span>
+                        <span id="progresso-texto">150 / 300 pts</span>
+                    </div>
+                    <div class="barra-fundo">
+                        <div class="barra-preenchimento" id="barra-progresso"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NÍVEIS DO CLUBE -->
+            <section class="secao">
+                <h3 class="titulo-secao">Níveis do Clube</h3>
+                <div class="niveis-grid">
+                    <div class="nivel-card" onclick="clicarNivel('Nível Bronze (0 - 50 pts)')">
+                        <i class="fa-solid fa-seedling"></i>
+                        <h5>Bronze</h5>
+                        <span>0 - 50 pts</span>
+                    </div>
+                    <div class="nivel-card" onclick="clicarNivel('Nível Prata (51 - 100 pts)')">
+                        <i class="fa-solid fa-leaf"></i>
+                        <h5>Prata</h5>
+                        <span>51 - 100 pts</span>
+                    </div>
+                    <div class="nivel-card ativo" onclick="clicarNivel('Nível Diamante (Atual)')">
+                        <i class="fa-solid fa-crown"></i>
+                        <h5>Diamante</h5>
+                        <span>101 - 300 pts</span>
+                    </div>
+                    <div class="nivel-card" onclick="clicarNivel('Nível Supremo (300+ pts)')">
+                        <i class="fa-solid fa-gem"></i>
+                        <h5>Supremo</h5>
+                        <span>300+ pts</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BENEFÍCIOS ATIVOS (100% FUNCIONAIS) -->
+            <section class="secao">
+                <h3 class="titulo-secao">Seus Benefícios Ativos</h3>
+                <div class="beneficios-grupo">
+                    
+                    <button type="button" class="beneficio-item" onclick="clicarBeneficio('Frete Grátis ativado para suas compras acima de R$ 50!')">
+                        <div class="beneficio-conteudo">
+                            <div class="beneficio-icone">
+                                <i class="fa-solid fa-truck-fast"></i>
+                            </div>
+                            <div class="beneficio-texto">
+                                <h4>Frete Grátis Ilimitado</h4>
+                                <p>Em todas as compras acima de R$ 50,00</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right beneficio-seta"></i>
+                    </button>
+
+                    <button type="button" class="beneficio-item" onclick="clicarBeneficio('Cashback de 10% aplicado automaticamente!')">
+                        <div class="beneficio-conteudo">
+                            <div class="beneficio-icone">
+                                <i class="fa-solid fa-percent"></i>
+                            </div>
+                            <div class="beneficio-texto">
+                                <h4>10% de Cashback</h4>
+                                <p>Retorno em saldo para hortaliças e frutas</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right beneficio-seta"></i>
+                    </button>
+
+                    <button type="button" class="beneficio-item" onclick="clicarBeneficio('Redirecionando para o suporte prioritário no WhatsApp...')">
+                        <div class="beneficio-conteudo">
+                            <div class="beneficio-icone">
+                                <i class="fa-solid fa-headset"></i>
+                            </div>
+                            <div class="beneficio-texto">
+                                <h4>Suporte Prioritário VIP</h4>
+                                <p>Atendimento exclusivo sem filas via WhatsApp</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right beneficio-seta"></i>
+                    </button>
+
+                    <button type="button" class="beneficio-item" onclick="clicarBeneficio('Brinde surpresa garantido no seu próximo pedido!')">
+                        <div class="beneficio-conteudo">
+                            <div class="beneficio-icone">
+                                <i class="fa-solid fa-gift"></i>
+                            </div>
+                            <div class="beneficio-texto">
+                                <h4>Mimos & Amostras Grátis</h4>
+                                <p>Brindes surpresa em compras semanais</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right beneficio-seta"></i>
+                    </button>
+
+                </div>
+            </section>
+
+            <!-- RESGATE DE PONTOS (FUNCIONAM DENTRO DA MESMA TELA) -->
+            <section class="secao">
+                <h3 class="titulo-secao">Resgatar Recompensas</h3>
+
+                <div class="recompensa-card">
+                    <div class="recompensa-info">
+                        <h5>Cupom de R$ 15 de Desconto</h5>
+                        <p>Válido para qualquer produto do hortifrúti</p>
+                    </div>
+                    <button class="btn-resgatar" id="btn-resgate-15" onclick="resgatarRecompensa(100, 'Cupom de R$ 15 resgatado com sucesso! 🎟️')">100 Pontos</button>
+                </div>
+
+                <div class="recompensa-card">
+                    <div class="recompensa-info">
+                        <h5>Cesta Surpresa de Frutas</h5>
+                        <p>Entrega grátis junto ao seu próximo pedido</p>
+                    </div>
+                    <button class="btn-resgatar" id="btn-resgate-cesta" onclick="resgatarRecompensa(200, 'Cesta Surpresa resgatada com sucesso! 🧺')">200 Pontos</button>
+                </div>
+            </section>
+
+            <!-- HISTÓRICO DE EXTRATO DE PONTOS -->
+            <section class="secao">
+                <h3 class="titulo-secao">Últimas Pontuações</h3>
+                <div class="historico-lista">
+                    <div class="historico-item" onclick="clicarNivel('Detalhes da Compra #8492')" style="cursor: pointer;">
+                        <div class="historico-detalhes">
+                            <h6>Compra #8492 - Sacola Surpresa</h6>
+                            <span>28 de Outubro, 2026</span>
+                        </div>
+                        <span class="historico-pontos">+35 pts</span>
+                    </div>
+                    <div class="historico-item" onclick="clicarNivel('Detalhes da Avaliação de Pedido')" style="cursor: pointer;">
+                        <div class="historico-detalhes">
+                            <h6>Avaliação de Pedido</h6>
+                            <span>22 de Outubro, 2026</span>
+                        </div>
+                        <span class="historico-pontos">+15 pts</span>
+                    </div>
+                    <div class="historico-item" onclick="clicarNivel('Detalhes da Feira Semanal #8102')" style="cursor: pointer;">
+                        <div class="historico-detalhes">
+                            <h6>Compra #8102 - Feira Semanal</h6>
+                            <span>15 de Outubro, 2026</span>
+                        </div>
+                        <span class="historico-pontos">+100 pts</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- BARRA DE NAVEGAÇÃO FLUTUANTE -->
+        <nav class="menu">
+            <a href="inicial.html" class="menu-item">
+                <i class="fa-solid fa-house"></i>
+                <span>Início</span>
+            </a>
+            <a href="categorias.html" class="menu-item">
+                <i class="fa-solid fa-list"></i>
+                <span>Categorias</span>
+            </a>
+            <a href="carrinho.html" class="menu-item">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Carrinho</span>
+                <span class="badge-carrinho" id="badge-carrinho">0</span>
+            </a>
+            <a href="favoritos.html" class="menu-item">
+                <i class="fa-regular fa-heart"></i>
+                <span>Favoritos</span>
+            </a>
+            <a href="perfil.html" class="menu-item ativo">
+                <i class="fa-solid fa-user"></i>
+                <span>Perfil</span>
+            </a>
+        </nav>
+
+        <!-- TOAST DE NOTIFICAÇÃO -->
+        <div id="toast" class="toast">
+            <i class="fa-solid fa-circle-info"></i>
+            <span id="toast-msg">Mensagem rápida</span>
+        </div>
+
+    </main>
+
+    <script>
+        let pontosAtuais = 150;
+
+        // Carrega tema salvo e estado dos pontos ao iniciar
+        document.addEventListener('DOMContentLoaded', () => {
+            const temaSalvo = localStorage.getItem('tema');
+            if (temaSalvo === 'dark') {
+                document.body.classList.add('dark-mode');
+                const icone = document.getElementById('icone-tema');
+                if (icone) icone.className = 'fa-solid fa-sun';
+            }
+
+            // Recupera pontos salvos do localStorage
+            const pontosSalvos = localStorage.getItem('pontos_vip');
+            if (pontosSalvos !== null) {
+                pontosAtuais = parseInt(pontosSalvos, 10);
+            } else {
+                localStorage.setItem('pontos_vip', pontosAtuais);
+            }
+
+            atualizarInterfacePontos();
+            atualizarContadorCarrinho();
+        });
+
+        // Atualiza a interface dos pontos e valida o saldo para resgates
+        function atualizarInterfacePontos() {
+            const textoPontos = document.getElementById('saldo-pontos-texto');
+            const textoProgresso = document.getElementById('progresso-texto');
+            const barraProgresso = document.getElementById('barra-progresso');
+
+            if (textoPontos) textoPontos.textContent = `${pontosAtuais} Pontos Acumulados`;
+            if (textoProgresso) textoProgresso.textContent = `${pontosAtuais} / 300 pts`;
+
+            if (barraProgresso) {
+                const percentual = Math.min((pontosAtuais / 300) * 100, 100);
+                barraProgresso.style.width = `${percentual}%`;
+            }
+
+            // Atualiza botões de resgate com base nos pontos disponíveis
+            const btn15 = document.getElementById('btn-resgate-15');
+            const btnCesta = document.getElementById('btn-resgate-cesta');
+
+            if (btn15) {
+                if (pontosAtuais < 100) {
+                    btn15.disabled = true;
+                    btn15.textContent = 'Indisponível';
+                } else {
+                    btn15.disabled = false;
+                    btn15.textContent = '100 Pontos';
+                }
+            }
+
+            if (btnCesta) {
+                if (pontosAtuais < 200) {
+                    btnCesta.disabled = true;
+                    btnCesta.textContent = 'Indisponível';
+                } else {
+                    btnCesta.disabled = false;
+                    btnCesta.textContent = '200 Pontos';
+                }
+            }
+        }
+
+        // Lógica para resgatar recompensas e abater os pontos na mesma tela
+        function resgatarRecompensa(custo, mensagemSucesso) {
+            if (pontosAtuais >= custo) {
+                pontosAtuais -= custo;
+                localStorage.setItem('pontos_vip', pontosAtuais);
+                atualizarInterfacePontos();
+                mostrarToast(mensagemSucesso);
+            } else {
+                mostrarToast('Pontos insuficientes para este resgate! ❌');
+            }
+        }
+
+        // Função ao clicar nos benefícios
+        function clicarBeneficio(mensagem) {
+            mostrarToast(mensagem);
+        }
+
+        // Função ao clicar nos níveis ou histórico
+        function clicarNivel(mensagem) {
+            mostrarToast(mensagem);
+        }
+
+        // Função para voltar de forma inteligente
+        function irVoltar(event) {
+            if (window.history.length > 1 && document.referrer.includes(window.location.host)) {
+                event.preventDefault();
+                window.history.back();
+            } else {
+                window.location.href = 'perfil.html';
+            }
+        }
+
+        // Atualiza o contador de itens do carrinho na barra inferior
+        function atualizarContadorCarrinho() {
+            let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+            let totalItens = carrinho.reduce((acc, item) => acc + (item.quantidade || 1), 0);
+            
+            const badge = document.getElementById("badge-carrinho");
+            if (badge) {
+                badge.textContent = totalItens;
+                badge.style.display = totalItens > 0 ? "block" : "none";
+            }
+        }
+
+        // Exibe o Toast de notificações na tela
+        let toastTimeout;
+        function mostrarToast(mensagem) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            
+            if (!toast || !toastMsg) return;
+
+            toastMsg.textContent = mensagem;
+            toast.classList.add('visible');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('visible');
+            }, 2500);
+        }
+
+        // Alterna e persiste o Modo Escuro
+        function alternarModoEscuro() {
+            document.body.classList.toggle('dark-mode');
+            const icone = document.getElementById('icone-tema');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                if (icone) icone.className = 'fa-solid fa-sun';
+                localStorage.setItem('tema', 'dark');
+                mostrarToast('Modo escuro ativado 🌙');
+            } else {
+                if (icone) icone.className = 'fa-solid fa-moon';
+                localStorage.setItem('tema', 'light');
+                mostrarToast('Modo claro ativado ☀️');
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doçuras e Guloseimas - Hortifruti</title>
+
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- Link para o CSS global -->
+    <link rel="stylesheet" href="../Css/style.css">
+
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-dark: #1b5e20;
+            --primary-light: #e8f5e9;
+            --accent: #ff9800;
+            --danger: #e53935;
+            --bg: #f8f9fa;
+            --text: #2b2b2b;
+            --sub: #777;
+            --border: #eeeeee;
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg);
+            font-family: system-ui, -apple-system, sans-serif;
+            color: var(--text);
+        }
+
+        .app {
+            max-width: 480px;
+            min-height: 100vh;
+            margin: auto;
+            background: white;
+            padding-bottom: 100px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* CABEÇALHO FIXO */
+        header.cabecalho-fixo {
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 20px;
+            height: 70px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+
+        .cabecalho-fixo a.voltar-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background-color: #f5f5f5;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: background 0.2s;
+        }
+
+        .cabecalho-fixo a.voltar-btn:hover {
+            background-color: #e0e0e0;
+        }
+
+        .cabecalho-fixo h1 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        /* CONTEÚDO PRINCIPAL */
+        .conteudo-principal {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* BANNER DE DESTAQUE */
+        .banner-doces {
+            background: linear-gradient(135deg, #ad1457, #e91e63);
+            color: white;
+            padding: 20px;
+            border-radius: var(--radius);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.25);
+        }
+
+        .banner-doces h2 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .banner-doces p {
+            font-size: 0.85rem;
+            opacity: 0.95;
+            line-height: 1.4;
+        }
+
+        /* BOTÃO DE REELS DE DOCES */
+        .btn-reels-doces {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #f06292, #ec407a);
+            color: white;
+            padding: 14px 18px;
+            border-radius: var(--radius);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 12px rgba(236, 64, 122, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-reels-doces:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(236, 64, 122, 0.4);
+        }
+
+        .btn-reels-doces .reels-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-reels-doces i.fa-clapperboard {
+            font-size: 1.3rem;
+        }
+
+        .btn-reels-doces .fa-chevron-right {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        /* BOTÃO DA SACOLA DE DOCES SORTIDOS */
+        .btn-sacola-sortidos {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #ffb300, #ff8f00);
+            color: white;
+            padding: 14px 18px;
+            border-radius: var(--radius);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 12px rgba(255, 143, 0, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-sacola-sortidos:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(255, 143, 0, 0.4);
+        }
+
+        .btn-sacola-sortidos .sacola-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-sacola-sortidos i.fa-bag-shopping {
+            font-size: 1.3rem;
+        }
+
+        .btn-sacola-sortidos .fa-chevron-right {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        /* CARTÃO DE CADA DOCE */
+        .cartao-produto {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            display: flex;
+            flex-direction: row;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .cartao-produto:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+        }
+
+        .produto-imagem-box {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            flex-shrink: 0;
+            background: #f1f3f5;
+            cursor: pointer;
+        }
+
+        .produto-imagem-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .indicador-clique {
+            position: absolute;
+            bottom: 6px;
+            left: 6px;
+            right: 6px;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            font-size: 0.62rem;
+            text-align: center;
+            padding: 2px 4px;
+            border-radius: 6px;
+            backdrop-filter: blur(2px);
+        }
+
+        .produto-info {
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+            gap: 6px;
+        }
+
+        .produto-info h3 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.2;
+        }
+
+        .produto-medida {
+            font-size: 0.75rem;
+            color: var(--sub);
+        }
+
+        .rodape-produto {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 4px;
+        }
+
+        .preco-atual {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #c2185b;
+        }
+
+        .btn-adicionar {
+            background-color: #fce4ec;
+            color: #c2185b;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .btn-adicionar:hover {
+            background-color: #e91e63;
+            color: white;
+        }
+
+        /* MODAL DE DETALHES */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            padding: 20px;
+        }
+
+        .modal-overlay.ativo {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-conteudo {
+            background: white;
+            width: 100%;
+            max-width: 400px;
+            border-radius: var(--radius);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .modal-overlay.ativo .modal-conteudo {
+            transform: translateY(0);
+        }
+
+        .modal-topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 12px;
+        }
+
+        .modal-topo h3 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #c2185b;
+        }
+
+        .btn-fechar-modal {
+            background: #f5f5f5;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+
+        .btn-fechar-modal:hover {
+            background: #e0e0e0;
+        }
+
+        .modal-corpo {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-size: 0.85rem;
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        .modal-secao-titulo {
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 2px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tag-caloria-modal {
+            background: #ffebee;
+            color: #c62828;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            width: fit-content;
+        }
+
+        /* TOAST DE FEEDBACK */
+        .toast {
+            position: fixed;
+            bottom: 90px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #2b2b2b;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 3000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .toast.ativo {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* MENU INFERIOR */
+        .menu {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            background: white;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            z-index: 1500;
+        }
+
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: var(--sub);
+            text-decoration: none;
+            font-size: 0.75rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: color 0.2s;
+            position: relative;
+        }
+
+        .menu-item i {
+            font-size: 1.2rem;
+        }
+
+        .menu-item:hover, .menu-item.ativo {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .badge-carrinho {
+            position: absolute;
+            top: -2px;
+            right: 12px;
+            background: var(--danger);
+            color: white;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 1px 5px;
+            border-radius: 10px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="app">
+
+        <!-- CABEÇALHO FIXO -->
+        <header class="cabecalho-fixo">
+            <a href="categorias.html" class="voltar-btn" aria-label="Voltar">
+                <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+            </a>
+            <h1>Doçuras & Guloseimas</h1>
+            <div style="width: 38px;" aria-hidden="true"></div>
+        </header>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <div class="conteudo-principal">
+
+            <!-- BANNER -->
+            <div class="banner-doces">
+                <h2><i class="fa-solid fa-cookie-bite"></i> O Mundo das Doçuras</h2>
+                <p>Toque na foto de qualquer guloseima para ver os ingredientes, o modo de preparo e as calorias!</p>
+            </div>
+
+            <!-- BOTÃO DE REELS DE DOCES -->
+            <a href="reels-doces.html" class="btn-reels-doces">
+                <div class="reels-info">
+                    <i class="fa-solid fa-clapperboard"></i>
+                    <span>Ver Reels de Receitas & Doçuras</span>
+                </div>
+                <i class="fa-solid fa-chevron-right"></i>
+            </a>
+
+            <!-- BOTÃO DA SACOLA DE DOCES -->
+            <a href="sacola-doces.html" class="btn-sacola-sortidos">
+                <div class="sacola-info">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span>Monte sua Sacola de Doces Sortidos</span>
+                </div>
+                <i class="fa-solid fa-chevron-right"></i>
+            </a>
+
+            <!-- LISTA DE PRODUTOS DINÂMICA -->
+            <div id="container-doces" style="display: flex; flex-direction: column; gap: 16px;">
+                <!-- Injetado via JavaScript -->
+            </div>
+
+        </div>
+
+        <!-- MODAL DE DETALHES -->
+        <div class="modal-overlay" id="modal-detalhes" onclick="fecharModalFora(event)">
+            <div class="modal-conteudo">
+                <div class="modal-topo">
+                    <h3 id="modal-titulo">Nome do Doce</h3>
+                    <button class="btn-fechar-modal" onclick="fecharModal()"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="modal-corpo">
+                    <div class="tag-caloria-modal">
+                        <i class="fa-solid fa-fire"></i> <span id="modal-calorias">0 kcal</span>
+                    </div>
+                    <div>
+                        <span class="modal-secao-titulo"><i class="fa-solid fa-basket-shopping"></i> Ingredientes Principais:</span>
+                        <p id="modal-ingredientes">Lista de ingredientes...</p>
+                    </div>
+                    <div>
+                        <span class="modal-secao-titulo"><i class="fa-solid fa-utensils"></i> Modo de Preparo / Como é feito:</span>
+                        <p id="modal-preparo">Modo de preparo...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TOAST DE NOTIFICAÇÃO -->
+        <div class="toast" id="toast-notificacao" role="alert" aria-live="polite">Doçura adicionada ao carrinho!</div>
+
+        <!-- MENU INFERIOR -->
+        <nav class="menu" aria-label="Navegação principal">
+            <a href="inicial.html" class="menu-item" id="nav-inicio">
+                <i class="fa-solid fa-house" aria-hidden="true"></i>
+                <span>Início</span>
+            </a>
+
+            <a href="categorias.html" class="menu-item ativo" id="nav-categorias">
+                <i class="fa-solid fa-list" aria-hidden="true"></i>
+                <span>Categorias</span>
+            </a>
+
+            <a href="carrinho.html" class="menu-item" id="nav-carrinho">
+                <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+                <span>Carrinho</span>
+                <span class="badge-carrinho" id="badge-carrinho">0</span>
+            </a>
+
+            <a href="favoritos.html" class="menu-item" id="nav-favoritos">
+                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                <span>Favoritos</span>
+            </a>
+
+            <a href="perfil.html" class="menu-item" id="nav-perfil">
+                <i class="fa-regular fa-user" aria-hidden="true"></i>
+                <span>Perfil</span>
+            </a>
+        </nav>
+
+    </main>
+
+    <script>
+        const listaDoces = [
+            {
+                id: 401,
+                nome: "Bandeja da Alegria com Fatia de Bolo",
+                medida: "Kit com Fatia e Brigadeiros",
+                preco: 22.90,
+                calorias: "~520 kcal/kit",
+                ingredientes: "Fatia de bolo recheado com creme de chocolate e trufa, cobertura com flocos de chocolate crocantes e três brigadeiros artesanais com granulado.",
+                preparo: "Montagem em embalagem com divisórias contendo uma fatia de bolo fofinha recheada e brigadeiros tradicionais frescos.",
+                imagem: "../assets2/bandeja alegria.jpg"
+            },
+            {
+                id: 402,
+                nome: "Bandeja da Felicidade Completa",
+                medida: "Bandeja Sortida Especial",
+                preco: 35.00,
+                calorias: "~680 kcal/bandeja",
+                ingredientes: "Morangos frescos, uvas verdes, biscoitos amanteigados recheados, brownies em cubos, creme de avelã e leite condensado cremoso.",
+                preparo: "Bandeja redonda dividida em seções contendo frutas frescas, docinhos e cremes centrais para fondue ou mergulho.",
+                imagem: "../assets2/bandeja da felicidade.jpg"
+            },
+            {
+                id: 403,
+                nome: "Kit Fatia Supreme e Trufas Especiais",
+                medida: "Caixa Presenteável",
+                preco: 24.50,
+                calorias: "~540 kcal/kit",
+                ingredientes: "Fatia de bolo estruturado de chocolate, bombons finos brancos e pretos recheados artesanalmente.",
+                preparo: "Kit embalado em caixa transparente contendo fatia generosa de bolo trufado e seleção de trufas decoradas com detalhes em chocolate branco.",
+                imagem: "../assets2/bandeja da fellicidade 2.jpg"
+            },
+            {
+                id: 404,
+                nome: "Chocolate Bis Branco Lacta",
+                medida: "Embalagem 126g",
+                preco: 6.50,
+                calorias: "~630 kcal/pct",
+                ingredientes: "Açúcar, farinha de trigo enriquecida, gordura vegetal, soro de leite em pó, manteiga de cacau e cobertura sabor chocolate branco.",
+                preparo: "Camadas crocantes de wafer recheadas com creme sabor chocolate e cobertas com chocolate branco cremoso.",
+                imagem: "../assets2/bis branco.jpg"
+            },
+            {
+                id: 405,
+                nome: "Chocolate Bis Original Lacta",
+                medida: "Embalagem 126g",
+                preco: 6.50,
+                calorias: "~630 kcal/pct",
+                ingredientes: "Açúcar, farinha de trigo, gordura vegetal, soro de leite, cacau em pó e massa de cacau.",
+                preparo: "Wafer crocante tradicional recheado e totalmente coberto com o clássico chocolate ao leite Lacta.",
+                imagem: "../assets2/bis de chocolate.jpg"
+            },
+            {
+                id: 406,
+                nome: "Mini Bolo com Calda Drip e Confeitos",
+                medida: "Fatia Especial 160g",
+                preco: 16.90,
+                calorias: "~410 kcal/un",
+                ingredientes: "Massa branca macia, cobertura branca com calda de chocolate escorrida, chantilly, trufa e raspas de chocolate.",
+                preparo: "Fatia com efeito drip cake, decorada com flor de chantilly, trufa de chocolate e folha de hortelã fresca.",
+                imagem: "../assets2/bolo branco.jpg"
+            },
+            {
+                id: 407,
+                nome: "Bolo de Cenoura com Recheio de Chocolate",
+                medida: "Inteiro (Aprox. 1.3kg)",
+                preco: 68.00,
+                calorias: "~340 kcal/fatia",
+                ingredientes: "Cenouras frescas, ovos, óleo, farinha, açúcar, recheio e cobertura cremosa de chocolate com brigadeiros no topo.",
+                preparo: "Massa fofinha de cenoura estruturada em camadas generosas recheadas e cobertas com brigadeiro cremoso.",
+                imagem: "../assets2/Bolo de Cenoura com Chocolate.jpg"
+            },
+            {
+                id: 408,
+                nome: "Fatia de Bolo de Cenoura com Trufa",
+                medida: "Fatia Individual 150g",
+                preco: 12.50,
+                calorias: "~330 kcal/fatia",
+                ingredientes: "Massa de cenoura fresca, recheio cremoso de chocolate e cobertura com granulado.",
+                preparo: "Fatia em formato triangular de bolo de cenoura intercalada com recheio cremoso de chocolate.",
+                imagem: "../assets2/bolo de cenoura.jpg"
+            },
+            {
+                id: 409,
+                nome: "Bolo Confeitado Choco-Morango Festivo",
+                medida: "Inteiro (Aprox. 1.5kg)",
+                preco: 75.00,
+                calorias: "~360 kcal/fatia",
+                ingredientes: "Massa de cacau, ganache de chocolate meio amargo, morangos frescos inteiros e granulado.",
+                preparo: "Bolo artesanal coberto com ganache brilhante e decorado com morangos frescos selecionados.",
+                imagem: "../assets2/bolo de chocolate e morango.jpg"
+            },
+            {
+                id: 410,
+                nome: "Bolo Recheado Tradicional de Morango",
+                medida: "Fatia 150g",
+                preco: 12.00,
+                calorias: "~340 kcal/fatia",
+                ingredientes: "Massa pão de ló, chantilly batido, morangos frescos picados e essência de baunilha.",
+                preparo: "Camadas leves de pão de ló intercaladas com chantilly cremoso e pedaços de morangos frescos.",
+                imagem: "../assets2/bolo de morango.jpg"
+            },
+            {
+                id: 411,
+                nome: "Bolo de Pote de Morango com Ganache",
+                medida: "Pote Individual 220ml",
+                preco: 11.50,
+                calorias: "~320 kcal/pote",
+                ingredientes: "Massa fofinha de chocolate, creme belga, ganache e morangos frescos picados.",
+                preparo: "Montagem em camadas intercaladas de massa, creme e morangos frescos em potes práticos.",
+                imagem: "../assets2/bolo de pote de morango.jpg"
+            },
+            {
+                id: 412,
+                nome: "Coleção Bolos de Pote Variados",
+                medida: "Pote Individual 220ml",
+                preco: 12.00,
+                calorias: "~330 kcal/pote",
+                ingredientes: "Variedade de massas e recheios artesanais, incluindo frutas vermelhas, chocolate e doce de leite.",
+                preparo: "Camadas estruturadas de bolos e cremes finos em potes transparentes.",
+                imagem: "../assets2/bolo de pote.jpg"
+            },
+            {
+                id: 413,
+                nome: "Bolo Gourmet Festivo com Morangos",
+                medida: "Inteiro (Aprox. 1.4kg)",
+                preco: 79.90,
+                calorias: "~360 kcal/fatia",
+                ingredientes: "Massa de chocolate, recheio cremoso e decoração com bicos de confeiteiro e morangos frescos.",
+                preparo: "Bolo confeitado artisticamente com cobertura bicolor e morangos selecionados.",
+                imagem: "../assets2/bolo gourmet1.jpg"
+            },
+            {
+                id: 414,
+                nome: "Bolo Gourmet Drip com Brigadeiros",
+                medida: "Inteiro (Aprox. 1.3kg)",
+                preco: 74.90,
+                calorias: "~350 kcal/fatia",
+                ingredientes: "Massa amanteigada, calda cremosa escorrida e brigadeiros gourmet no topo.",
+                preparo: "Bolo decorado com calda estilo drip e trufas frescas.",
+                imagem: "../assets2/bolo gourmet2.jpg"
+            },
+            {
+                id: 415,
+                nome: "Mini Bolos Decorados Individuais",
+                medida: "Unidade Individual",
+                preco: 18.00,
+                calorias: "~390 kcal/un",
+                ingredientes: "Massa de chocolate, recheios trufados e placas de chocolate branco personalizadas.",
+                preparo: "Mini bolos em embalagens individuais com acabamento sofisticado.",
+                imagem: "../assets2/bolo individual1.jpg"
+            },
+            {
+                id: 416,
+                nome: "Mini Bolo na Caixa Acrílica Presenteável",
+                medida: "Unidade com Caixa",
+                preco: 25.00,
+                calorias: "~410 kcal/un",
+                ingredientes: "Massa amanteigada, creme suave e frutas vermelhas frescas.",
+                preparo: "Mini bolo apresentado em caixa transparente com base elegante.",
+                imagem: "../assets2/bolo individual2.jpg"
+            },
+            {
+                id: 417,
+                nome: "Bolo Red Velvet Especial",
+                medida: "Retangular Decorado",
+                preco: 85.00,
+                calorias: "~340 kcal/fatia",
+                ingredientes: "Massa avermelhada aveludada, cream cheese cremoso e frutas vermelhas.",
+                preparo: "Camadas tradicionais de Red Velvet com recheio suave e cobertura de frutas.",
+                imagem: "../assets2/bolo red.jpg"
+            },
+            {
+                id: 418,
+                nome: "Fatia de Brownie Trufado",
+                medida: "Fatia Triangular 140g",
+                preco: 13.50,
+                calorias: "~400 kcal/fatia",
+                ingredientes: "Massa de brownie intenso, cobertura cremosa e trufas.",
+                preparo: "Fatia cortada em formato triangular com acabamento em brigadeiro.",
+                imagem: "../assets2/bolo triangulo.jpg"
+            },
+            {
+                id: 419,
+                nome: "Bolo Festivo com Confeitos Coloridos",
+                medida: "Inteiro (Aprox. 1.4kg)",
+                preco: 72.00,
+                calorias: "~350 kcal/fatia",
+                ingredientes: "Massa branca, cobertura de chocolate branco e confeitos coloridos.",
+                preparo: "Bolo decorado com calda escorrida e docinhos com confeitos granulados coloridos.",
+                imagem: "../assets2/bolo00.jpg"
+            },
+            {
+                id: 420,
+                nome: "Kit Fatia com Mix de Brigadeiros",
+                medida: "Kit com Fatia e 3 Docinhos",
+                preco: 21.90,
+                calorias: "~490 kcal/kit",
+                ingredientes: "Fatia de bolo recheado e três brigadeiros artesanais variados.",
+                preparo: "Embalagem dividida com fatia de bolo e docinhos tradicionais.",
+                imagem: "../assets2/bolo5.jpg"
+            },
+            {
+                id: 421,
+                nome: "Fatia Trufada com Morangos Frescos",
+                medida: "Fatia Individual 150g",
+                preco: 13.90,
+                calorias: "~370 kcal/fatia",
+                ingredientes: "Massa de chocolate, recheio de trufa cremosa, creme branco e rodelas de morango.",
+                preparo: "Fatia montada em camadas bem definidas de massa fofinha, creme branco e trufa.",
+                imagem: "../assets2/bolo11.jpg"
+            },
+            {
+                id: 422,
+                nome: "Fatia Supremo com Recheio de Calda e Morango",
+                medida: "Fatia Individual 160g",
+                preco: 15.00,
+                calorias: "~410 kcal/fatia",
+                ingredientes: "Massa de chocolate, recheio cremoso e camada interna de calda com morangos.",
+                preparo: "Fatia especial com recheio esmaltado de frutas e chocolate, coberta com ganache.",
+                imagem: "../assets2/bolo22.jpg"
+            },
+            {
+                id: 423,
+                nome: "Bolo Drip Festivo com Confeitos Coloridos",
+                medida: "Inteiro Decorado (Aprox. 1.4kg)",
+                preco: 76.00,
+                calorias: "~360 kcal/fatia",
+                ingredientes: "Massa de chocolate, cobertura cremosa, brigadeiros e confeitos coloridos.",
+                preparo: "Bolo confeitado com calda escorrida artística e rosetas de brigadeiro.",
+                imagem: "../assets2/bolo77.jpg"
+            },
+            {
+                id: 424,
+                nome: "Caixa Presente com 4 Brigadeiros Gourmet",
+                medida: "Caixa com 4 Unidades",
+                preco: 18.00,
+                calorias: "~450 kcal/caixa",
+                ingredientes: "Leite condensado, manteiga extra, chocolate nobre e confeitos variados.",
+                preparo: "Seleção de quatro brigadeiros artesanais gourmet em caixinha presenteável.",
+                imagem: "../assets2/Brigadeiro Gourmet (Cx com 4).jpg"
+            },
+            {
+                id: 425,
+                nome: "Brigadeiro Tradicional Branco com Cravo",
+                medida: "Unidade 30g",
+                preco: 3.50,
+                calorias: "~110 kcal/un",
+                ingredientes: "Leite condensado, manteiga, açúcar cristal e cravo da índia.",
+                preparo: "Doce tradicional enrolado à mão, passado no açúcar cristal e finalizado com cravo.",
+                imagem: "../assets2/brigadeiro.jpg"
+            },
+            {
+                id: 426,
+                nome: "Caixa Clássicos Drinks Cacau Show",
+                medida: "Caixa com 4 Unidades (88g)",
+                preco: 32.90,
+                calorias: "~420 kcal/caixa",
+                ingredientes: "Chocolate ao leite, licor sabor marula, cereja e conhaque.",
+                preparo: "Garrafinhas de chocolate ao leite recheadas com licores finos.",
+                imagem: "../assets2/cacau-show.jpg"
+            },
+            {
+                id: 427,
+                nome: "Cesta Presenteável Vinho e Chocolates",
+                medida: "Cesta Completa com Vinho e Caixa",
+                preco: 145.00,
+                calorias: "Variado",
+                ingredientes: "Vinho tinto Cabernet Sauvignon, seleção de trufas recheadas e embalagem decorada com laço.",
+                preparo: "Montagem de cesta presente em embalagem de celofane com laço exclusivo.",
+                imagem: "../assets2/cacau-show.webp"
+            },
+            {
+                id: 428,
+                nome: "Caixa Sortida com 50 Brigadeiros Gourmet",
+                medida: "Caixa Grande com 50 Unidades",
+                preco: 110.00,
+                calorias: "~5500 kcal/caixa",
+                ingredientes: "Leite condensado, manteiga, chocolate nobre, confeitos variados, castanhas e granulados.",
+                preparo: "Seleção artesanal de cinquenta docinhos variados dispostos em caixa estruturada.",
+                imagem: "../assets2/caixa com 50 brigadeiros.webp"
+            },
+            {
+                id: 429,
+                nome: "Chocolate Bis Branco Lacta (Caixa)",
+                medida: "Embalagem 126g",
+                preco: 6.50,
+                calorias: "~630 kcal/pct",
+                ingredientes: "Açúcar, farinha de trigo, gordura vegetal, soro de leite e cobertura sabor chocolate branco.",
+                preparo: "Wafer crocante com recheio sabor chocolate e cobertura de chocolate branco.",
+                imagem: "../assets2/caixa de bis branco.avif"
+            },
+            {
+                id: 430,
+                nome: "Chocolate Bis Original Lacta (Caixa)",
+                medida: "Embalagem 126g",
+                preco: 6.50,
+                calorias: "~630 kcal/pct",
+                ingredientes: "Açúcar, farinha de trigo, gordura vegetal, soro de leite e cacau em pó.",
+                preparo: "Wafer crocante tradicional recheado e coberto com chocolate ao leite.",
+                imagem: "../assets2/caixa de bis branco.webp"
+            },
+            {
+                id: 431,
+                nome: "Caixa de Bombons Sortidos Cacau Show",
+                medida: "Caixa 240g com Sacola",
+                preco: 49.90,
+                calorias: "~1250 kcal/caixa",
+                ingredientes: "Chocolate ao leite, chocolate branco, recheios cremosos de avelã, trufa e caramelo.",
+                preparo: "Seleção refinada de bombons finos sortidos acompanhados de sacola presenteável da marca.",
+                imagem: "../assets2/caixa-bombons-cacau-show-240g-chocolates-sortidos.webp"
+            },
+            {
+                id: 432,
+                nome: "Cesta de Presente Guloseimas & Pelúcia",
+                medida: "Cesta Decorada Grande",
+                preco: 130.00,
+                calorias: "Variado",
+                ingredientes: "Urso de pelúcia, bombons Ferrero Rocher, Nutella, achocolatados e biscoitos variados.",
+                preparo: "Montagem artesanal em cesta de vime decorada com laço festivo.",
+                imagem: "../assets2/cesta 2.jpg"
+            },
+            {
+                id: 433,
+                nome: "Cesta de Chocolate Supreme",
+                medida: "Cesta Rústica Completa",
+                preco: 155.00,
+                calorias: "Variado",
+                ingredientes: "Caixa Ferrero Rocher, barras de chocolate Lacta e Nestlé, mini bolo, bebida láctea e confeitos.",
+                preparo: "Arranjo completo em caixa rústica com mix de chocolates nobres e guloseimas.",
+                imagem: "../assets2/cesta de chocolate.webp"
+            },
+            {
+                id: 434,
+                nome: "Chocolate ao Leite Artesanal Cremoso",
+                medida: "Porção Individual com Morangos",
+                preco: 16.50,
+                calorias: "~380 kcal/porção",
+                ingredientes: "Cacau nobre, leite condensado, creme de leite fresco e morangos selecionados.",
+                preparo: "Preparo artesanal de creme de chocolate cremoso servido com morangos frescos.",
+                imagem: "../assets2/Chocolate ao Leite Artesanal.webp"
+            },
+            {
+                id: 435,
+                nome: "Bolo de Pote Trufado de Chocolate",
+                medida: "Pote Individual 220ml",
+                preco: 11.50,
+                calorias: "~340 kcal/pote",
+                ingredientes: "Massa de chocolate molhadinha, recheio trufado cremoso e granulado.",
+                preparo: "Camadas alternadas de massa e trufa de chocolate em pote transparente com granulado crocante.",
+                imagem: "../assets2/chocolate bolo.jpg"
+            },
+            {
+                id: 436,
+                nome: "Chocolate Milka Strawberry",
+                medida: "Barra 100g",
+                preco: 14.90,
+                calorias: "~530 kcal/barra",
+                ingredientes: "Chocolate ao leite alpino, recheio cremoso sabor iogurte e morango.",
+                preparo: "Barra de chocolate ao leite com recheio cremoso e pedaços de morango.",
+                imagem: "../assets2/chocolate milka.jpg"
+            },
+            {
+                id: 437,
+                nome: "Dindin Gourmet Nutella com Leite Ninho",
+                medida: "Unidade 150ml",
+                preco: 6.00,
+                calorias: "~280 kcal/un",
+                ingredientes: "Leite Ninho integral, Nutella artesanal, leite condensado e liga neutra.",
+                preparo: "Geladinho gourmet cremoso com casquinha e recheio interno de Nutella e Ninho.",
+                imagem: "../assets2/dindin gourmet nutella com leite ninho.jpg"
+            },
+            {
+                id: 438,
+                nome: "Dindin Gourmet Nutella com Maracujá",
+                medida: "Unidade 150ml",
+                preco: 6.00,
+                calorias: "~260 kcal/un",
+                ingredientes: "Polpa de maracujá fresco, leite condensado, creme de leite e Nutella.",
+                preparo: "Geladinho gourmet combinando a acidez do maracujá com a doçura da Nutella.",
+                imagem: "../assets2/dindin gourmet nutella com maracujá.jpg"
+            },
+            {
+                id: 439,
+                nome: "Dindin Gourmet Nutella com Morango",
+                medida: "Unidade 150ml",
+                preco: 6.00,
+                calorias: "~270 kcal/un",
+                ingredientes: "Morangos frescos batidos, creme base gourmet, leite condensado e Nutella.",
+                preparo: "Geladinho gourmet cremoso com recheio de morango natural e casquinha de Nutella.",
+                imagem: "../assets2/dindin gourmet nutella com morango.jpg"
+            },
+            {
+                id: 440,
+                nome: "Doce de Morango Gourmet na Copinho",
+                medida: "Bandeja com 12 Unidades",
+                preco: 42.00,
+                calorias: "~950 kcal/bandeja",
+                ingredientes: "Copinhos de chocolate nobre, creme branco gourmet e morangos frescos fatiados.",
+                preparo: "Montagem de docinhos finos em copinhos de chocolate decorados com fatias de morango.",
+                imagem: "../assets2/doce de morango.jpg"
+            },
+            {
+                id: 441,
+                nome: "Alfajor Artesanal Recheado com Doce de Leite",
+                medida: "Unidade Especial Decorada",
+                preco: 8.50,
+                calorias: "~280 kcal/un",
+                ingredientes: "Massas amanteigadas fofinhas, recheio generoso de doce de leite e cobertura de chocolate branco e preto com riscos decorativos.",
+                preparo: "Biscoitos artesanais unidos por recheio cremoso, banhados em chocolate nobre e decorados à mão com fios de chocolate.",
+                imagem: "../assets2/doce.webp"
+            },
+            {
+                id: 442,
+                nome: "Sobremesa na Taça Dois Amores",
+                medida: "Taça Individual 200ml",
+                preco: 12.90,
+                calorias: "~330 kcal/taça",
+                ingredientes: "Creme branco cremoso à base de leite condensado, ganache de chocolate meio amargo e raspas de chocolate no topo.",
+                preparo: "Camadas contrastantes de creme branco e ganache de chocolate em recipiente transparente, finalizadas com raspas finas.",
+                imagem: "../assets2/docinhos-gourmet.webp"
+            },
+            {
+                id: 443,
+                nome: "Mousse Cremoso de Chocolate Tradicional",
+                medida: "Taça Individual 180ml",
+                preco: 11.00,
+                calorias: "~310 kcal/taça",
+                ingredientes: "Chocolate meio amargo nobre, creme de leite fresco, claras em neve e raspas de chocolate.",
+                preparo: "Batido aerado de chocolate cremoso servido em taça com lascas de chocolate puro por cima.",
+                imagem: "../assets2/images (2).jpg"
+            },
+            {
+                id: 444,
+                nome: "Chocolate Kinder Bueno",
+                medida: "Embalagem com 2 Barrinhas (43g)",
+                preco: 7.50,
+                calorias: "~244 kcal/pct",
+                ingredientes: "Chocolate ao leite, açúcar, gordura vegetal, farinha de trigo, avelãs moídas e recheio cremoso de leite e cacau.",
+                preparo: "Barrinhas crocantes de wafer cobertas com chocolate ao leite e recheio cremoso de avelã.",
+                imagem: "../assets2/kinder bueno.jpg"
+            },
+            {
+                id: 445,
+                nome: "Donuts Sortidos Recheados e Cobertos",
+                medida: "Caixa com 6 Unidades Variadas",
+                preco: 36.00,
+                calorias: "~290 kcal/un",
+                ingredientes: "Massa frita fofinha, coberturas de fondant colorido, chocolate ao leite, confeitos granulados e açúcar de confeiteiro.",
+                preparo: "Rosquinhas doces tradicionais fritas, cobertas com glacês coloridos e confeitos festivos.",
+                imagem: "../assets2/rosquinhas.jpg"
+            },
+            {
+                id: 446,
+                nome: "Leite Condensado Integral Moça Nestlé",
+                medida: "Lata 395g",
+                preco: 8.90,
+                calorias: "~315 kcal (100g)",
+                ingredientes: "Leite integral e açúcar.",
+                preparo: "Concentração de leite fresco com açúcar sob rigoroso padrão de qualidade Nestlé.",
+                imagem: "../assets2/leite condesado.jpg"
+            },
+            {
+                id: 447,
+                nome: "Leite em Pó Integral Nestlé Ninho",
+                medida: "Lata 380g",
+                preco: 24.90,
+                calorias: "~490 kcal (100g)",
+                ingredientes: "Leite integral, minerais (cálcio, ferro e zinco) e vitaminas (A, C, D e E).",
+                preparo: "Desidratação de leite integral enriquecido com vitaminas e minerais essenciais.",
+                imagem: "../assets2/leite em po ninho.jpg"
+            },
+            {
+                id: 448,
+                nome: "Mini Pudim de Leite Condensado",
+                medida: "Bandeja com 3 Unidades",
+                preco: 14.50,
+                calorias: "~220 kcal/un",
+                ingredientes: "Leite condensado Moça, ovos frescos, leite integral e calda de caramelo dourada.",
+                preparo: "Assado em banho-maria em forminhas individuais com calda de açúcar caramelizado.",
+                imagem: "../assets2/pudim pequeno.jpg"
+            },
+            {
+                id: 449,
+                nome: "Pudim Tradicional de Leite Condensado",
+                medida: "Inteiro (Aprox. 1.2kg)",
+                preco: 45.00,
+                calorias: "~260 kcal/fatia",
+                ingredientes: "Leite condensado, ovos, leite integral e calda artesanal de caramelo.",
+                preparo: "Cozimento lento em banho-maria com calda caramelizada tradicional.",
+                imagem: "../assets2/pudim.jpg"
+            },
+            {
+                id: 450,
+                nome: "Torta Gelada Cremosa de Frutas Vermelhas",
+                medida: "Fatia / Inteira",
+                preco: 65.00,
+                calorias: "~320 kcal/fatia",
+                ingredientes: "Base de biscoito amanteigado, creme leve gelado e cobertura de geleia com morangos e amoras frescas.",
+                preparo: "Montagem em aro com base triturada, recheio cremoso gelado e calda de frutas vermelhas com frutas inteiras.",
+                imagem: "../assets2/torta gelada.jpg"
+            },
+            {
+                id: 451,
+                nome: "Caixa de Bombons Veganos Finos",
+                medida: "Caixa com 16 Unidades",
+                preco: 78.00,
+                calorias: "~450 kcal/caixa",
+                ingredientes: "Ingredientes do bem, vegano, sem glúten, sem laticínios, chocolates nobres e recheios naturais.",
+                preparo: "Seleção especial de bombons artesanais veganos decorados com frutas físicas e detalhes dourados.",
+                imagem: "../assets2/22.jpg"
+            },
+            {
+                id: 452,
+                nome: "Macarons Franceses Coloridos Sortidos",
+                medida: "Caixa com Variedade",
+                preco: 32.00,
+                calorias: "~180 kcal/porção",
+                ingredientes: "Farinha de amêndoas, claras de ovos, açúcar e recheios cremosos variados.",
+                preparo: "Biscoitos delicados à base de amêndoas unidos por recheio cremoso e macio.",
+                imagem: "../assets2/11111.jpg"
+            },
+            {
+                id: 453,
+                nome: "Casquinhas Crocantes Recheadas de Brigadeiro",
+                medida: "Bandeja com 5 Unidades",
+                preco: 22.00,
+                calorias: "~350 kcal/un",
+                ingredientes: "Casquinhas de sorvete de waffel, brigadeiro cremoso e confeitos coloridos variados.",
+                preparo: "Preenchimento de casquinhas crocantes com brigadeiro fresco e finalização com granulados coloridos.",
+                imagem: "../assets2/casquinha.jpg"
+            },
+            {
+                id: 454,
+                nome: "Bandeja Festiva de Brigadeiros Gourmet",
+                medida: "Bandeja com 30 Unidades",
+                preco: 65.00,
+                calorias: "~3100 kcal/bandeja",
+                ingredientes: "Leite condensado, chocolate nobre, confeitos variados, morango, Oreo e doce de leite.",
+                preparo: "Variedade de brigadeiros modelados à mão com coberturas diversas e decorações finas.",
+                imagem: "../assets2/bandeja de brigadeiros 30.jpg"
+            },
+            {
+                id: 455,
+                nome: "Caixa Presenteável com 4 Brigadeiros Finos",
+                medida: "Caixa com Fita Verde (4 unidades)",
+                preco: 24.00,
+                calorias: "~480 kcal/caixa",
+                ingredientes: "Brigadeiros gourmet decorados com amêndoas, morango com formato de coração e detalhes dourados.",
+                preparo: "Embalagem sofisticada com visor transparente e laço de fita verde.",
+                imagem: "../assets2/brigadeiro 4unidades.jpg"
+            },
+            
+             
+            {
+                id: 458,
+                nome: "Prato Rosa de Brigadeiros e Doces Especiais",
+                medida: "Prato Decorado com Variedade",
+                preco: 52.00,
+                calorias: "~1800 kcal/prato",
+                ingredientes: "Brigadeiros com morangos frescos inteiros, confeitos coloridos tipo confete e docinhos brancos.",
+                preparo: "Arranjo delicado em prato decorativo com docinhos artesanais e flores ao redor.",
+                imagem: "../assets2/brigadeiros 2.jpg"
+            },
+            {
+                id: 459,
+                nome: "Cesta Premium Surpresa de Chocolates",
+                medida: "Cesta Decorada com Laço Laranja",
+                preco: 120.00,
+                calorias: "Variado",
+                ingredientes: "Nutella, KitKat, Bis, Mini Oreo, Snickers, M&M's e bombons sortidos.",
+                preparo: "Montagem em caixa decorada com laço festivo e mix de marcas famosas de chocolates.",
+                imagem: "../assets2/cesta.jpg"
+            }
+        ];
+
+        function renderizarDoces() {
+            const container = document.getElementById('container-doces');
+            container.innerHTML = '';
+
+            listaDoces.forEach(doce => {
+                const cartao = document.createElement('div');
+                cartao.className = 'cartao-produto';
+                cartao.innerHTML = `
+                    <div class="produto-imagem-box" onclick="abrirModal(${doce.id})">
+                        <img src="${doce.imagem}" alt="${doce.nome}">
+                        <div class="indicador-clique"><i class="fa-solid fa-circle-info"></i> Toque para receita</div>
+                    </div>
+                    <div class="produto-info">
+                        <div>
+                            <h3>${doce.nome}</h3>
+                            <span class="produto-medida">${doce.medida}</span>
+                        </div>
+                        <div class="rodape-produto">
+                            <span class="preco-atual">R$ ${doce.preco.toFixed(2).replace('.', ',')}</span>
+                            <button class="btn-adicionar" onclick="adicionarCarrinho('${doce.nome}')" aria-label="Adicionar ${doce.nome}">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(cartao);
+            });
+        }
+
+        function abrirModal(id) {
+            const doce = listaDoces.find(d => d.id === id);
+            if (!doce) return;
+
+            document.getElementById('modal-titulo').innerText = doce.nome;
+            document.getElementById('modal-calorias').innerText = doce.calorias;
+            document.getElementById('modal-ingredientes').innerText = doce.ingredientes;
+            document.getElementById('modal-preparo').innerText = doce.preparo;
+
+            document.getElementById('modal-detalhes').classList.add('ativo');
+        }
+
+        function fecharModal() {
+            document.getElementById('modal-detalhes').classList.remove('ativo');
+        }
+
+        function fecharModalFora(event) {
+            if (event.target.id === 'modal-detalhes') {
+                fecharModal();
+            }
+        }
+
+        function adicionarCarrinho(nome) {
+            const toast = document.getElementById('toast-notificacao');
+            toast.innerText = `"${nome}" adicionado ao carrinho!`;
+            toast.classList.add('ativo');
+
+            const badge = document.getElementById('badge-carrinho');
+            badge.style.display = 'block';
+            let qtd = parseInt(badge.innerText) || 0;
+            badge.innerText = qtd + 1;
+
+            setTimeout(() => {
+                toast.classList.remove('ativo');
+            }, 2500);
+        }
+
+        window.onload = renderizarDoces;
+    </script>
+</body>
+
+</html>

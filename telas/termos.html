@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termos & Privacidade - Hortifruti</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- Google Fonts Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-light: #e8f5e9;
+            --primary-dark: #1b5e20;
+            --accent: #ff9800;
+            --bg-color: #f6f8f6;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border-color: #f0f0f0;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+            --radius-sm: 12px;
+            --radius-md: 20px;
+            --radius-lg: 28px;
+        }
+
+        /* Modo Escuro */
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --primary-light: #1e3a29;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #cbd5e1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-main);
+            transition: background-color 0.3s ease;
+        }
+
+        /* Container do App */
+        .app {
+            width: 100%;
+            max-width: 430px;
+            height: 100vh;
+            max-height: 932px;
+            background-color: var(--bg-color);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border-radius: 0;
+            overflow: hidden;
+            transition: background-color 0.3s ease;
+        }
+
+        @media (min-width: 480px) {
+            .app {
+                border-radius: 36px;
+                height: 90vh;
+            }
+        }
+
+        /* Conteúdo Rolável */
+        .app-content {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 110px;
+        }
+
+        .app-content::-webkit-scrollbar {
+            width: 4px;
+        }
+        .app-content::-webkit-scrollbar-thumb {
+            background-color: #94a3b8;
+            border-radius: 4px;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px 12px;
+            background-color: var(--bg-color);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .btn-voltar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .btn-voltar:active {
+            transform: scale(0.92);
+            background-color: var(--primary-light);
+        }
+
+        .header h1 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .btn-icon-top {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        /* Conteúdo dos Termos */
+        .termos-container {
+            margin: 16px 20px 0;
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            padding: 22px 20px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .termos-container h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+            margin-top: 16px;
+        }
+
+        .termos-container h3:first-child {
+            margin-top: 0;
+        }
+
+        .termos-container p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .atualizacao {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-style: italic;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        /* BARRA DE NAVEGAÇÃO FLUTUANTE */
+        .menu {
+            position: absolute;
+            bottom: 12px;
+            left: 16px;
+            right: 16px;
+            height: 72px;
+            background-color: var(--card-bg);
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            border-radius: 28px;
+            border: 1px solid var(--border-color);
+            padding: 0 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+            z-index: 20;
+        }
+
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.72rem;
+            font-weight: 500;
+            gap: 4px;
+            cursor: pointer;
+            width: 20%;
+            position: relative;
+            transition: color 0.2s;
+        }
+
+        .menu-item i {
+            font-size: 1.25rem;
+        }
+
+        .menu-item.ativo {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .menu-item.ativo::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            width: 5px;
+            height: 5px;
+            background-color: var(--primary);
+            border-radius: 50%;
+        }
+
+        /* Toast Component */
+        .toast {
+            position: absolute;
+            bottom: 95px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #1e293b;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: var(--shadow-md);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 100;
+            pointer-events: none;
+            width: max-content;
+            max-width: 90%;
+        }
+
+        .toast.visible {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="app">
+        <!-- ÁREA DE CONTEÚDO ROLÁVEL -->
+        <div class="app-content">
+            <!-- HEADER -->
+            <header class="header">
+                <a href="perfil.html" class="btn-voltar" aria-label="Voltar para o perfil" onclick="irVoltar(event)">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+
+                <h1>Termos & Privacidade</h1>
+
+                <button class="btn-icon-top" aria-label="Modo escuro" onclick="alternarModoEscuro()">
+                    <i class="fa-solid fa-moon" id="icone-tema"></i>
+                </button>
+            </header>
+
+            <!-- CAIXA DE TEXTO DE TERMOS -->
+            <div class="termos-container">
+                <span class="atualizacao">Última atualização: Outubro de 2026</span>
+
+                <h3>1. Aceitação dos Termos</h3>
+                <p>Ao utilizar o aplicativo Hortifruti, você concorda expressamente com estes Termos de Uso e com a nossa Política de Privacidade. Caso não concorde com alguma das diretrizes, recomendamos que interrompa o uso do aplicativo.</p>
+
+                <h3>2. Uso do Serviço</h3>
+                <p>O nosso aplicativo tem como objetivo facilitar a compra e entrega de produtos frescos, hortaliças e mercearia. Você compromete-se a fornecer informações verdadeiras, atualizadas e completas no momento do cadastro e finalização de pedidos.</p>
+
+                <h3>3. Política de Privacidade e Dados</h3>
+                <p>Os seus dados pessoais (como nome, e-mail, telefone e endereços) são coletados e armazenados com total segurança, estritamente para o processamento de entregas, suporte e melhorias na experiência de compra, em conformidade com as leis de proteção de dados.</p>
+
+                <h3>4. Política de Reembolso e Trocas</h3>
+                <p>Como trabalhamos com produtos perecíveis e frescos, eventuais problemas de qualidade devem ser reportados à nossa central de atendimento no prazo máximo de 24 horas após o recebimento, acompanhados de registro fotográfico.</p>
+
+                <h3>5. Modificações dos Termos</h3>
+                <p>Reservamo-nos o direito de alterar estes termos a qualquer momento. Alterações significativas serão notificadas diretamente através do aplicativo ou por e-mail cadastrado.</p>
+            </div>
+        </div>
+
+        <!-- BARRA DE NAVEGAÇÃO FLUTUANTE -->
+        <nav class="menu">
+            <a href="inicial.html" class="menu-item">
+                <i class="fa-solid fa-house"></i>
+                <span>Início</span>
+            </a>
+            <a href="categorias.html" class="menu-item">
+                <i class="fa-solid fa-list"></i>
+                <span>Categorias</span>
+            </a>
+            <a href="carrinho.html" class="menu-item">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Carrinho</span>
+            </a>
+            <a href="favoritos.html" class="menu-item">
+                <i class="fa-regular fa-heart"></i>
+                <span>Favoritos</span>
+            </a>
+            <a href="perfil.html" class="menu-item ativo">
+                <i class="fa-solid fa-user"></i>
+                <span>Perfil</span>
+            </a>
+        </nav>
+
+        <!-- TOAST DE NOTIFICAÇÃO -->
+        <div id="toast" class="toast">
+            <i class="fa-solid fa-circle-info"></i>
+            <span id="toast-msg">Mensagem rápida</span>
+        </div>
+
+    </main>
+
+    <script>
+        // Carrega tema salvo
+        document.addEventListener('DOMContentLoaded', () => {
+            const temaSalvo = localStorage.getItem('tema');
+            if (temaSalvo === 'dark') {
+                document.body.classList.add('dark-mode');
+                document.getElementById('icone-tema').className = 'fa-solid fa-sun';
+            }
+        });
+
+        // Função para voltar
+        function irVoltar(event) {
+            if (window.history.length > 1 && document.referrer.includes(window.location.host)) {
+                event.preventDefault();
+                window.history.back();
+            } else {
+                window.location.href = 'perfil.html';
+            }
+        }
+
+        // Mostrar Toast
+        function mostrarToast(mensagem) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            
+            toastMsg.textContent = mensagem;
+            toast.classList.add('visible');
+
+            setTimeout(() => {
+                toast.classList.remove('visible');
+            }, 2500);
+        }
+
+        // Alternar Modo Escuro
+        function alternarModoEscuro() {
+            document.body.classList.toggle('dark-mode');
+            const icone = document.getElementById('icone-tema');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                icone.className = 'fa-solid fa-sun';
+                localStorage.setItem('tema', 'dark');
+                mostrarToast('Modo escuro ativado 🌙');
+            } else {
+                icone.className = 'fa-solid fa-moon';
+                localStorage.setItem('tema', 'light');
+                mostrarToast('Modo claro ativado ☀️');
+            }
+        }
+    </script>
+</body>
+</html>

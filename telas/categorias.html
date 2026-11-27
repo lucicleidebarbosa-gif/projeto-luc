@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Hortifruti - Categorias</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --verde-950: #0d2b10;
+            --verde-900: #143d18;
+            --verde-800: #1b5e20;
+            --verde-700: #2e7d32;
+            --verde-600: #388e3c;
+            --verde-100: #e8f5e9;
+            --verde-50: #f3faf3;
+            --vermelho: #e53935;
+            --texto-titulo: #162017;
+            --texto-corpo: #3c483d;
+            --texto-suave: #6c757d;
+            --borda-sutil: #e6ece6;
+            --fundo-card: #ffffff;
+            --fundo-app: #f7faf7;
+            --fundo-pagina: #e4ebe4;
+            --sombra-card: 0 6px 18px rgba(20, 40, 22, 0.045);
+            --largura-app: 480px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #edf4ed 0%, var(--fundo-pagina) 100%);
+            display: flex;
+            justify-content: center;
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            color: var(--texto-titulo);
+        }
+
+        .app {
+            width: 100%;
+            max-width: var(--largura-app);
+            min-height: 100vh;
+            background-color: var(--fundo-app);
+            padding-bottom: calc(105px + env(safe-area-inset-bottom));
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: 0 0 45px rgba(20, 61, 24, 0.08);
+        }
+
+        /* CABEÇALHO INTERNO */
+        .header-interna {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 18px;
+            border-bottom: 1px solid var(--borda-sutil);
+            background: rgba(247, 250, 247, 0.92);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .btn-voltar {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--borda-sutil);
+            border-radius: 13px;
+            background: var(--fundo-card);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--texto-titulo);
+            text-decoration: none;
+            font-size: 0.95rem;
+            box-shadow: var(--sombra-card);
+            transition: transform 0.15s;
+        }
+
+        .btn-voltar:active {
+            transform: scale(0.95);
+        }
+
+        .header-interna h1 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        /* BARRA DE BUSCA */
+        .busca-wrap {
+            padding: 14px 18px 2px;
+        }
+
+        .busca-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--fundo-card);
+            border: 1.5px solid var(--borda-sutil);
+            border-radius: 15px;
+            padding: 11px 14px;
+            box-shadow: var(--sombra-card);
+            transition: border-color 0.2s;
+        }
+
+        .busca-box:focus-within {
+            border-color: var(--verde-700);
+        }
+
+        .busca-box i {
+            color: var(--verde-700);
+            font-size: 0.95rem;
+        }
+
+        .busca-box input {
+            flex: 1;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--texto-titulo);
+        }
+
+        /* CONTAINER PRINCIPAL */
+        .secao-categorias {
+            padding: 16px 18px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .subtitulo-secao {
+            font-size: 0.76rem;
+            font-weight: 800;
+            color: var(--texto-suave);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: -8px;
+        }
+
+        .lista-categorias-deitadas {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* BOTÃO DEITADO (HORIZONTAL) */
+        .btn-categoria-deitado {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            min-height: 68px;
+            padding: 10px 16px;
+            border-radius: 18px;
+            background: var(--fundo-card);
+            color: var(--texto-titulo);
+            text-decoration: none;
+            border: 1px solid var(--borda-sutil);
+            box-shadow: var(--sombra-card);
+            transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-categoria-deitado:active {
+            transform: scale(0.985);
+        }
+
+        .btn-categoria-deitado .info-btn {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .btn-categoria-deitado .icon-box {
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
+            background: var(--verde-50);
+            color: var(--verde-700);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            transition: background 0.2s, color 0.2s;
+            flex-shrink: 0;
+        }
+
+        .texto-categoria {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .texto-categoria span {
+            font-size: 0.94rem;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .texto-categoria small {
+            font-size: 0.74rem;
+            font-weight: 500;
+            color: var(--texto-suave);
+            margin-top: 2px;
+        }
+
+        .btn-categoria-deitado .seta-indicadora {
+            font-size: 0.85rem;
+            color: #9eb09f;
+            transition: transform 0.2s, color 0.2s;
+            flex-shrink: 0;
+        }
+
+        /* HOVER */
+        .btn-categoria-deitado:hover {
+            border-color: var(--verde-700);
+            box-shadow: 0 8px 20px rgba(20, 61, 24, 0.09);
+        }
+
+        .btn-categoria-deitado:hover .seta-indicadora {
+            color: var(--verde-700);
+            transform: translateX(3px);
+        }
+
+        /* DESTAQUES & ESPECIAIS */
+        .btn-categoria-deitado.destaque {
+            background: linear-gradient(135deg, #ffffff 0%, var(--verde-50) 100%);
+            border: 1px solid #d5e8d6;
+        }
+
+        .btn-categoria-deitado.destaque .icon-box {
+            background: var(--verde-100);
+            color: var(--verde-800);
+        }
+
+        .estado-vazio-busca {
+            display: none;
+            text-align: center;
+            padding: 36px 18px;
+            background: var(--fundo-card);
+            border: 1px dashed var(--borda-sutil);
+            border-radius: 18px;
+            color: var(--texto-suave);
+            font-size: 0.88rem;
+        }
+
+        /* MENU INFERIOR FLUTUANTE PADRONIZADO */
+        .menu {
+            position: fixed;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 24px);
+            max-width: calc(var(--largura-app) - 24px);
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 10px 8px 14px;
+            border-radius: 26px;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+            border: 1px solid #f0f2f0;
+            z-index: 1000;
+        }
+
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            color: var(--texto-suave);
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 500;
+            position: relative;
+            padding: 4px 10px;
+        }
+
+        .menu-item i {
+            font-size: 1.25rem;
+        }
+
+        .menu-item.ativo {
+            color: var(--verde-700);
+            font-weight: 700;
+        }
+
+        .menu-item.ativo::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background-color: var(--verde-700);
+        }
+
+        .badge-carrinho {
+            position: absolute;
+            top: 0;
+            right: 6px;
+            background: var(--vermelho);
+            color: #ffffff;
+            font-size: 0.65rem;
+            font-weight: 800;
+            min-width: 17px;
+            height: 17px;
+            padding: 0 4px;
+            border-radius: 999px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="app">
+
+        <!-- CABEÇALHO -->
+        <header class="header-interna">
+            <a href="inicial.html" class="btn-voltar" aria-label="Voltar para a página inicial">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            </a>
+            <h1>Categorias</h1>
+            <div style="width: 40px;" aria-hidden="true"></div>
+        </header>
+
+        <!-- BUSCA RÁPIDA -->
+        <div class="busca-wrap">
+            <div class="busca-box">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input type="search" id="busca-categoria" placeholder="Buscar categoria ou especial..." aria-label="Buscar categoria">
+            </div>
+        </div>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <div class="secao-categorias">
+
+            <span class="subtitulo-secao" id="titulo-especiais">Destaques &amp; Especiais</span>
+            <div class="lista-categorias-deitadas" id="lista-especiais">
+                <a href="ofertas.html" class="btn-categoria-deitado destaque" data-nome="ofertas imperdiveis promocoes descontos">
+                    <div class="info-btn">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-fire" style="color: #e65100;"></i>
+                        </div>
+                        <div class="texto-categoria">
+                            <span>Ofertas Imperdíveis</span>
+                            <small>Descontos frescos selecionados hoje</small>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right seta-indicadora"></i>
+                </a>
+
+                <a href="cupons.html" class="btn-categoria-deitado destaque" data-nome="cupons de desconto codigo promocional">
+                    <div class="info-btn">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-ticket"></i>
+                        </div>
+                        <div class="texto-categoria">
+                            <span>Cupons de Desconto</span>
+                            <small>Economize ainda mais no seu carrinho</small>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right seta-indicadora"></i>
+                </a>
+
+                <a href="sacolas-surpresas.html" class="btn-categoria-deitado destaque" data-nome="sacolas surpresas combo">
+                    <div class="info-btn">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-bag-shopping" style="color: #ff9800;"></i>
+                        </div>
+                        <div class="texto-categoria">
+                            <span>Sacolas Surpresas</span>
+                            <small>Combos colhidos do dia com preço especial</small>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right seta-indicadora"></i>
+                </a>
+
+                <a href="avaliacao.html" class="btn-categoria-deitado destaque" data-nome="avaliacoes de pedidos notas">
+                    <div class="info-btn">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-star" style="color: #ffb300;"></i>
+                        </div>
+                        <div class="texto-categoria">
+                            <span>Avaliações de Pedidos</span>
+                            <small>Veja opiniões e avalie suas compras</small>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right seta-indicadora"></i>
+                </a>
+
+                <a href="fidelidade.html" class="btn-categoria-deitado destaque" data-nome="cartao fidelidade pontos 100 off">
+                    <div class="info-btn">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-crown" style="color: #ffb300;"></i>
+                        </div>
+                        <div class="texto-categoria">
+                            <span>Cartão Fidelidade (R$ 100 OFF)</span>
+                            <small>Junte selos a cada pedido e ganhe prêmios</small>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right seta-indicadora"></i>
+                </a>
+
+                <a href="docuras.html" class="btn-categoria-deitado destaque" data-nome="docuras guloseimas doces geleias">
+                    <div class="info-btn">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-cookie-bite" style="color: #e91e63;"></i>
+                        </div>
+                        <div class="texto-categoria">
+                            <span>Doçuras &amp; Guloseimas</span>
+                            <small>Geleias artesanais, mel e doces naturais</small>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right seta-indicadora"></i>
+                </a>
+
+                <a href="receitas.html" class="btn-categoria-deitado destaque" data-nome="receitas praticas culinaria">
+                    <div class="info-btn">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-utensils"></i>
+                        </div>
+                        <div class="texto-categoria">
+                            <span>Receitas Práticas</span>
+                            <small>Ideias saudáveis com ingredientes frescos</small>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right seta-indicadora"></i>
+                </a>
+
+                <a href="cestaspersonalizadas.html" class="btn-categoria-deitado destaque" data-nome="montar propria cesta personalizada">
+                    <div class="info-btn">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-basket-shopping"></i>
+                        </div>
+                        <div class="texto-categoria">
+                            <span>Montar Própria Cesta</span>
+                            <small>Escolha seus itens favoritos sob medida</small>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right seta-indicadora"></i>
+                </a>
+            </div>
+
+            <span class="subtitulo-secao" id="titulo-secoes">Produtos por Seção</span>
+            <div class="lista-categorias-deitadas" id="lista-secoes">
+                <a href="inicial.html?categoria=frutas" class="btn-categoria-deitado" data-nome="frutas frescas banana maca morango">
+                    <div class="info-btn">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-apple-whole"></i>
+                        </div>
+                        <div class="texto-categoria">
+                            <span>Frutas Frescas</span>
+                            <small>Selecionadas no ponto ideal de maturação</small>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right seta-indicadora"></i>
+                </a>
+
+                <a href="inicial.html?categoria=verduras" class="btn-categoria-deitado" data-nome="hortalicas e verduras alface couve">
+                    <div class="info-btn">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+                        <div class="texto-categoria">
+                            <span>Hortaliças e Verduras</span>
+                            <small>Folhas crocante e orgânicas da horta</small>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right seta-indicadora"></i>
+                </a>
+
+                <a href="inicial.html?categoria=legumes" class="btn-categoria-deitado" data-nome="vegetais e legumes cenoura batata tomate">
+                    <div class="info-btn">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-carrot"></i>
+                        </div>
+                        <div class="texto-categoria">
+                            <span>Vegetais e Legumes</span>
+                            <small>Colheita diária direto do produtor</small>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right seta-indicadora"></i>
+                </a>
+
+                <a href="temperos.html" class="btn-categoria-deitado" data-nome="temperos naturais ervas especiarias">
+                    <div class="info-btn">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-pepper-hot" style="color: #e65100;"></i>
+                        </div>
+                        <div class="texto-categoria">
+                            <span>Temperos Naturais</span>
+                            <small>Ervas frescas, alho, pimentas e especiarias</small>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right seta-indicadora"></i>
+                </a>
+
+                <a href="bebidas.html" class="btn-categoria-deitado" data-nome="bebidas e sucos naturais agua de coco">
+                    <div class="info-btn">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-glass-water"></i>
+                        </div>
+                        <div class="texto-categoria">
+                            <span>Bebidas e Sucos Naturais</span>
+                            <small>Sucos prensados a frio e água de coco</small>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right seta-indicadora"></i>
+                </a>
+            </div>
+
+            <div class="estado-vazio-busca" id="estado-vazio-busca">
+                Nenhuma categoria encontrada para a sua busca.
+            </div>
+
+        </div>
+
+        <!-- MENU INFERIOR PADRONIZADO -->
+        <nav class="menu" aria-label="Navegação principal">
+            <a href="inicial.html" class="menu-item" id="nav-inicio">
+                <i class="fa-solid fa-house" aria-hidden="true"></i>
+                <span>Início</span>
+            </a>
+
+            <a href="categorias.html" class="menu-item ativo" id="nav-categorias" aria-current="page">
+                <i class="fa-solid fa-list" aria-hidden="true"></i>
+                <span>Categorias</span>
+            </a>
+
+            <a href="carrinho.html" class="menu-item" id="nav-carrinho">
+                <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+                <span>Carrinho</span>
+                <span class="badge-carrinho" id="badge-carrinho">0</span>
+            </a>
+
+            <a href="favoritos.html" class="menu-item" id="nav-favoritos">
+                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                <span>Favoritos</span>
+            </a>
+
+            <a href="perfil.html" class="menu-item" id="nav-perfil">
+                <i class="fa-regular fa-user" aria-hidden="true"></i>
+                <span>Perfil</span>
+            </a>
+        </nav>
+
+    </main>
+
+    <script>
+        function atualizarContadorCarrinho() {
+            const carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+            const totalItens = carrinho.reduce((acc, item) => acc + (Number(item.quantidade) || 1), 0);
+
+            const badge = document.getElementById("badge-carrinho");
+            if (badge) {
+                if (totalItens > 0) {
+                    badge.textContent = totalItens;
+                    badge.style.display = "flex";
+                } else {
+                    badge.style.display = "none";
+                }
+            }
+        }
+
+        // Filtro rápido de categorias
+        const inputBusca = document.getElementById("busca-categoria");
+        inputBusca.addEventListener("input", () => {
+            const termo = inputBusca.value
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .trim();
+
+            const cards = document.querySelectorAll(".btn-categoria-deitado");
+            let visiveisEspeciais = 0;
+            let visiveisSecoes = 0;
+
+            cards.forEach((card) => {
+                const texto = (card.dataset.nome + " " + card.textContent)
+                    .toLowerCase()
+                    .normalize("NFD")
+                    .replace(/[\u0300-\u036f]/g, "");
+
+                const corresponde = termo === "" || texto.includes(termo);
+                card.style.display = corresponde ? "flex" : "none";
+
+                if (corresponde) {
+                    if (card.closest("#lista-especiais")) visiveisEspeciais++;
+                    if (card.closest("#lista-secoes")) visiveisSecoes++;
+                }
+            });
+
+            document.getElementById("titulo-especiais").style.display = visiveisEspeciais > 0 ? "block" : "none";
+            document.getElementById("titulo-secoes").style.display = visiveisSecoes > 0 ? "block" : "none";
+            document.getElementById("estado-vazio-busca").style.display =
+                visiveisEspeciais + visiveisSecoes === 0 ? "block" : "none";
+        });
+
+        window.addEventListener("DOMContentLoaded", atualizarContadorCarrinho);
+        window.addEventListener("pageshow", atualizarContadorCarrinho);
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rastreio ao Vivo - Hortifruti</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- Google Fonts Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-light: #e8f5e9;
+            --primary-dark: #1b5e20;
+            --accent: #ff9800;
+            --bg-color: #f6f8f6;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border-color: #f0f0f0;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+            --radius-md: 20px;
+            --radius-sm: 12px;
+        }
+
+        /* Modo Escuro */
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --primary-light: #1e3a29;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #cbd5e1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-main);
+            transition: background-color 0.3s ease;
+        }
+
+        .app {
+            width: 100%;
+            max-width: 430px;
+            height: 100vh;
+            max-height: 932px;
+            background-color: var(--bg-color);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            transition: background-color 0.3s ease;
+        }
+
+        @media (min-width: 480px) {
+            .app {
+                border-radius: 36px;
+                height: 90vh;
+            }
+        }
+
+        .app-content {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 110px;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px 12px;
+            background-color: var(--bg-color);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .btn-voltar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .btn-voltar:active {
+            transform: scale(0.92);
+            background-color: var(--primary-light);
+        }
+
+        .header h1 {
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .btn-icon-top {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        /* Simulador de Mapa Falso Animado */
+        .mapa-container {
+            margin: 12px 20px;
+            height: 220px;
+            background: #e2e8f0;
+            border-radius: var(--radius-md);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mapa-fundo {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px),
+                linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+            background-color: #e6ede8;
+        }
+
+        body.dark-mode .mapa-fundo {
+            background-color: #111827;
+            background-image: 
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px);
+        }
+
+        /* Rota simulada (linha) */
+        .rota-linha {
+            position: absolute;
+            width: 60%;
+            height: 4px;
+            background-color: var(--primary);
+            top: 50%;
+            left: 20%;
+            border-radius: 2px;
+        }
+
+        /* Marcadores no mapa */
+        .ponto-mapa {
+            position: absolute;
+            width: 36px;
+            height: 36px;
+            background: var(--card-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-md);
+            color: var(--primary);
+            font-size: 1rem;
+            z-index: 2;
+        }
+
+        .ponto-loja { top: 35%; left: 20%; transform: translate(-50%, -50%); }
+        .ponto-casa { top: 35%; right: 20%; transform: translate(50%, -50%); color: var(--accent); }
+
+        /* Entregador em movimento */
+        .entregador-movivel {
+            position: absolute;
+            top: 32%;
+            left: 55%;
+            transform: translate(-50%, -50%);
+            background: var(--primary);
+            color: white;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            box-shadow: 0 0 0 6px rgba(46, 125, 50, 0.2);
+            animation: pulse-moto 2s infinite;
+            z-index: 3;
+        }
+
+        @keyframes pulse-moto {
+            0% { box-shadow: 0 0 0 0 rgba(46, 125, 50, 0.4); }
+            70% { box-shadow: 0 0 0 12px rgba(46, 125, 50, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(46, 125, 50, 0); }
+        }
+
+        .tempo-estimado-badge {
+            position: absolute;
+            bottom: 12px;
+            background: var(--card-bg);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        /* Detalhes da Entrega e Entregador */
+        .secao {
+            margin: 16px 20px 0;
+        }
+
+        .titulo-secao {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            margin-left: 6px;
+        }
+
+        .card-info {
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            padding: 18px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Perfil do Entregador */
+        .entregador-perfil {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .entregador-detalhes {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .entregador-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .entregador-texto h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .entregador-texto p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .btn-whatsapp {
+            background-color: #25d366;
+            color: white;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+            transition: transform 0.2s;
+        }
+
+        .btn-whatsapp:active {
+            transform: scale(0.92);
+        }
+
+        /* Timeline de Status */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            position: relative;
+            padding-left: 12px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 19px;
+            top: 6px;
+            bottom: 6px;
+            width: 2px;
+            background-color: var(--border-color);
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            position: relative;
+        }
+
+        .timeline-icon {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: var(--border-color);
+            border: 3px solid var(--card-bg);
+            z-index: 1;
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+
+        .timeline-item.concluido .timeline-icon {
+            background-color: var(--primary);
+        }
+
+        .timeline-item.ativo .timeline-icon {
+            background-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(255, 152, 0, 0.2);
+        }
+
+        .timeline-texto h5 {
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        .timeline-texto p {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* Barra de Navegação Inferior */
+        .menu {
+            position: absolute;
+            bottom: 12px;
+            left: 16px;
+            right: 16px;
+            height: 72px;
+            background-color: var(--card-bg);
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            border-radius: 28px;
+            border: 1px solid var(--border-color);
+            padding: 0 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+            z-index: 20;
+        }
+
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.72rem;
+            font-weight: 500;
+            gap: 4px;
+            cursor: pointer;
+            width: 20%;
+            position: relative;
+        }
+
+        .menu-item i {
+            font-size: 1.25rem;
+        }
+
+        .menu-item.ativo {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .menu-item.ativo::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            width: 5px;
+            height: 5px;
+            background-color: var(--primary);
+            border-radius: 50%;
+        }
+
+        .toast {
+            position: absolute;
+            bottom: 95px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #1e293b;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: var(--shadow-md);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        .toast.visible {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="app">
+        <div class="app-content">
+            <!-- HEADER -->
+            <header class="header">
+                <a href="inicial.html" class="btn-voltar" aria-label="Voltar para a página inicial">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+                <h1>Rastreio ao Vivo 🛵</h1>
+                <button class="btn-icon-top" aria-label="Modo escuro" onclick="alternarModoEscuro()">
+                    <i class="fa-solid fa-moon" id="icone-tema"></i>
+                </button>
+            </header>
+
+            <!-- MAPA SIMULADO ANIMADO -->
+            <div class="mapa-container">
+                <div class="mapa-fundo"></div>
+                <div class="rota-linha"></div>
+                
+                <div class="ponto-mapa ponto-loja" title="Loja Hortifruti">
+                    <i class="fa-solid fa-store"></i>
+                </div>
+                
+                <div class="entregador-movivel" title="Entregador a caminho">
+                    <i class="fa-solid fa-bicycle"></i>
+                </div>
+
+                <div class="ponto-mapa ponto-casa" title="Sua Casa">
+                    <i class="fa-solid fa-house"></i>
+                </div>
+
+                <div class="tempo-estimado-badge">
+                    <i class="fa-regular fa-clock" style="color: var(--primary);"></i> Chega em aprox. <strong>12 min</strong>
+                </div>
+            </div>
+
+            <!-- DADOS DO ENTREGADOR -->
+            <section class="secao">
+                <h3 class="titulo-secao">Entregador Responsável</h3>
+                <div class="card-info">
+                    <div class="entregador-perfil">
+                        <div class="entregador-detalhes">
+                            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=150" alt="Carlos M." class="entregador-avatar">
+                            <div class="entregador-texto">
+                                <h4>Carlos Mendes</h4>
+                                <p>🚴‍♂️ Bicicleta elétrica • 4.9 ★ (320 entregas)</p>
+                            </div>
+                        </div>
+                        <a href="#" class="btn-whatsapp" onclick="mostrarToast('Abrindo chat com o entregador...')">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STATUS DO PEDIDO (TIMELINE) -->
+            <section class="secao">
+                <h3 class="titulo-secao">Status da Entrega</h3>
+                <div class="card-info">
+                    <div class="timeline">
+                        <div class="timeline-item concluido">
+                            <div class="timeline-icon"></div>
+                            <div class="timeline-texto">
+                                <h5>Pedido Confirmado & Separado</h5>
+                                <p>Hortaliças e frutas frescas selecionadas com carinho.</p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item ativo">
+                            <div class="timeline-icon"></div>
+                            <div class="timeline-texto">
+                                <h5>Saiu para Entrega</h5>
+                                <p>Carlos está a caminho do seu endereço.</p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-icon"></div>
+                            <div class="timeline-texto">
+                                <h5>Pedido Entregue</h5>
+                                <p>Aguardando a chegada no local.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- BARRA DE NAVEGAÇÃO FLUTUANTE -->
+        <nav class="menu">
+            <a href="inicial.html" class="menu-item">
+                <i class="fa-solid fa-house"></i>
+                <span>Início</span>
+            </a>
+            <a href="categorias.html" class="menu-item">
+                <i class="fa-solid fa-list"></i>
+                <span>Categorias</span>
+            </a>
+            <a href="carrinho.html" class="menu-item">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Carrinho</span>
+            </a>
+            <a href="favoritos.html" class="menu-item">
+                <i class="fa-regular fa-heart"></i>
+                <span>Favoritos</span>
+            </a>
+            <a href="perfil.html" class="menu-item">
+                <i class="fa-solid fa-user"></i>
+                <span>Perfil</span>
+            </a>
+        </nav>
+
+        <div id="toast" class="toast">
+            <i class="fa-solid fa-circle-info"></i>
+            <span id="toast-msg">Mensagem rápida</span>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const temaSalvo = localStorage.getItem('tema');
+            if (temaSalvo === 'dark') {
+                document.body.classList.add('dark-mode');
+                document.getElementById('icone-tema').className = 'fa-solid fa-sun';
+            }
+        });
+
+        function mostrarToast(mensagem) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = mensagem;
+            toast.classList.add('visible');
+            setTimeout(() => toast.classList.remove('visible'), 2500);
+        }
+
+        function alternarModoEscuro() {
+            document.body.classList.toggle('dark-mode');
+            const icone = document.getElementById('icone-tema');
+            if (document.body.classList.contains('dark-mode')) {
+                icone.className = 'fa-solid fa-sun';
+                localStorage.setItem('tema', 'dark');
+                mostrarToast('Modo escuro ativado 🌙');
+            } else {
+                icone.className = 'fa-solid fa-moon';
+                localStorage.setItem('tema', 'light');
+                mostrarToast('Modo claro ativado ☀️');
+            }
+        }
+    </script>
+</body>
+</html>

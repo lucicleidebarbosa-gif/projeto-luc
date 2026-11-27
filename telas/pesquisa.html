@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesquisar Produtos - Hortifruti</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- Google Fonts Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-light: #e8f5e9;
+            --primary-dark: #1b5e20;
+            --accent: #ff9800;
+            --bg-color: #f6f8f6;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border-color: #f0f0f0;
+            --danger: #ef4444;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+            --radius-sm: 12px;
+            --radius-md: 20px;
+        }
+
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --primary-light: #1e3a29;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #cbd5e1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-main);
+            transition: background-color 0.3s ease;
+        }
+
+        .app {
+            width: 100%;
+            max-width: 430px;
+            height: 100vh;
+            max-height: 932px;
+            background-color: var(--bg-color);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        @media (min-width: 480px) {
+            .app {
+                border-radius: 36px;
+                height: 90vh;
+            }
+        }
+
+        .app-content {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 110px;
+        }
+
+        .app-content::-webkit-scrollbar {
+            width: 4px;
+        }
+        .app-content::-webkit-scrollbar-thumb {
+            background-color: #94a3b8;
+            border-radius: 4px;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px 12px;
+            background-color: var(--bg-color);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .btn-voltar, .btn-icon-top {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.1rem;
+            text-decoration: none;
+        }
+
+        .header h1 {
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        /* Barra de Pesquisa */
+        .search-container {
+            padding: 0 20px;
+            margin-bottom: 16px;
+            position: sticky;
+            top: 74px;
+            z-index: 9;
+            background-color: var(--bg-color);
+            padding-bottom: 8px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 12px 16px;
+            gap: 12px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .search-box i {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .search-box input {
+            border: none;
+            background: transparent;
+            width: 100%;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            outline: none;
+        }
+
+        .search-box input::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* Filtros rápidos (Chips) */
+        .filtros-chips {
+            display: flex;
+            gap: 8px;
+            padding: 0 20px;
+            overflow-x: auto;
+            margin-bottom: 16px;
+            scrollbar-width: none;
+        }
+
+        .filtros-chips::-webkit-scrollbar {
+            display: none;
+        }
+
+        .chip {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .chip.ativo {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Grade de Produtos */
+        .secao-produtos {
+            padding: 0 20px;
+        }
+
+        .grid-produtos {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .produto-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s;
+        }
+
+        .produto-card:active {
+            transform: scale(0.98);
+        }
+
+        .produto-img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            background-color: #f1f5f9;
+        }
+
+        .produto-info {
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            justify-content: space-between;
+        }
+
+        .produto-info h4 {
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--text-main);
+        }
+
+        .produto-info p {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .produto-rodape {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .preco {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .btn-add {
+            width: 32px;
+            height: 32px;
+            background-color: var(--primary-light);
+            color: var(--primary);
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+
+        .btn-add:active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .sem-resultados {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+            display: none;
+            grid-column: span 2;
+        }
+
+        .sem-resultados i {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+
+        /* Menu Flutuante */
+        .menu {
+            position: absolute;
+            bottom: 12px;
+            left: 16px;
+            right: 16px;
+            height: 72px;
+            background-color: var(--card-bg);
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            border-radius: 28px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+            z-index: 20;
+        }
+
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.72rem;
+            font-weight: 500;
+            gap: 4px;
+            position: relative;
+        }
+
+        .menu-item i { font-size: 1.25rem; }
+        .menu-item.ativo { color: var(--primary); font-weight: 700; }
+
+        .badge-carrinho {
+            position: absolute;
+            top: -2px;
+            right: 18%;
+            background-color: var(--danger);
+            color: white;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 1px 5px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        /* Toast */
+        .toast {
+            position: absolute;
+            bottom: 95px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #1e293b;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 100;
+        }
+
+        .toast.visible {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="app">
+        <div class="app-content">
+            <header class="header">
+                <a href="index.html" class="btn-voltar" aria-label="Voltar">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+                <h1>Pesquisar Produtos 🔍</h1>
+                <button class="btn-icon-top" onclick="alternarModoEscuro()" aria-label="Modo Escuro">
+                    <i class="fa-solid fa-moon" id="icone-tema"></i>
+                </button>
+            </header>
+
+            <!-- BARRA DE BUSCA -->
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="input-busca" placeholder="O que você procura hoje?" oninput="filtrarProdutos()">
+                </div>
+            </div>
+
+            <!-- CHIPS DE FILTRO RÁPIDO -->
+            <div class="filtros-chips">
+                <button class="chip ativo" onclick="filtrarPorCategoria('todos', this)">Todos</button>
+                <button class="chip" onclick="filtrarPorCategoria('sacola', this)">Sacolas Surpresas</button>
+                <button class="chip" onclick="filtrarPorCategoria('fruta', this)">Frutas</button>
+                <button class="chip" onclick="filtrarPorCategoria('legume', this)">Legumes</button>
+                <button class="chip" onclick="filtrarPorCategoria('verde', this)">Folhas & Verdes</button>
+            </div>
+
+            <!-- LISTAGEM DE PRODUTOS -->
+            <section class="secao-produtos">
+                <div class="grid-produtos" id="grid-produtos">
+                    <!-- Os produtos serão injetados dinamicamente via JS -->
+                </div>
+
+                <div class="sem-resultados" id="sem-resultados">
+                    <i class="fa-solid fa-seedling"></i>
+                    <h3>Nenhum produto encontrado</h3>
+                    <p>Tente pesquisar por outro termo ou categoria.</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- BARRA INFERIOR -->
+        <nav class="menu">
+            <a href="index.html" class="menu-item">
+                <i class="fa-solid fa-house"></i>
+                <span>Início</span>
+            </a>
+            <a href="categorias.html" class="menu-item">
+                <i class="fa-solid fa-list"></i>
+                <span>Categorias</span>
+            </a>
+            <a href="carrinho.html" class="menu-item">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Carrinho</span>
+                <span class="badge-carrinho" id="badge-carrinho">0</span>
+            </a>
+            <a href="favoritos.html" class="menu-item">
+                <i class="fa-regular fa-heart"></i>
+                <span>Favoritos</span>
+            </a>
+            <a href="perfil.html" class="menu-item">
+                <i class="fa-solid fa-user"></i>
+                <span>Perfil</span>
+            </a>
+        </nav>
+
+        <div id="toast" class="toast">
+            <i class="fa-solid fa-circle-info"></i>
+            <span id="toast-msg">Notificação</span>
+        </div>
+    </main>
+
+    <script>
+        // Banco de dados simulado para a pesquisa
+        const produtosHortifruti = [
+            {
+                id: 1,
+                nome: "Sacola Verde & Folhas",
+                categoria: "sacola",
+                desc: "Alface, rúcula, couve e temperos.",
+                preco: 14.90,
+                img: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&q=80&w=500"
+            },
+            {
+                id: 2,
+                nome: "Sacola Fruttata",
+                categoria: "sacola",
+                desc: "Mamão, banana, maçã e uvas.",
+                preco: 15.90,
+                img: "https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&q=80&w=500"
+            },
+            {
+                id: 3,
+                nome: "Banana Prata (1kg)",
+                categoria: "fruta",
+                desc: "Doce e fresca da estação.",
+                preco: 6.99,
+                img: "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&q=80&w=500"
+            },
+            {
+                id: 4,
+                nome: "Maçã Gala (1kg)",
+                categoria: "fruta",
+                desc: "Fresquinha e crocante.",
+                preco: 8.50,
+                img: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&q=80&w=500"
+            },
+            {
+                id: 5,
+                nome: "Tomate Italiano (1kg)",
+                categoria: "legume",
+                desc: "Ideal para molhos e saladas.",
+                preco: 7.90,
+                img: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&q=80&w=500"
+            },
+            {
+                id: 6,
+                nome: "Batata Monalisa (1kg)",
+                categoria: "legume",
+                desc: "Perfeita para fritar ou cozinhar.",
+                preco: 6.50,
+                img: "https://images.unsplash.com/photo-1518977676601-b5ff321036b9?auto=format&fit=crop&q=80&w=500"
+            },
+            {
+                id: 7,
+                nome: "Alface Crespa Orgânica",
+                categoria: "verde",
+                desc: "Hortaliça livre de agrotóxicos.",
+                preco: 3.99,
+                img: "https://images.unsplash.com/photo-1622206151226-18ca2c9ab4a1?auto=format&fit=crop&q=80&w=500"
+            },
+            {
+                id: 8,
+                nome: "Couve Manteiga (Maço)",
+                categoria: "verde",
+                desc: "Folhas verdes escuras e frescas.",
+                preco: 4.20,
+                img: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&q=80&w=500"
+            }
+        ];
+
+        let categoriaAtiva = 'todos';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const temaSalvo = localStorage.getItem('tema');
+            if (temaSalvo === 'dark') {
+                document.body.classList.add('dark-mode');
+                document.getElementById('icone-tema').className = 'fa-solid fa-sun';
+            }
+            renderizarProdutos(produtosHortifruti);
+            atualizarContadorCarrinho();
+        });
+
+        function renderizarProdutos(lista) {
+            const grid = document.getElementById('grid-produtos');
+            const semResultados = document.getElementById('sem-resultados');
+            grid.innerHTML = '';
+
+            if (lista.length === 0) {
+                semResultados.style.display = 'block';
+                return;
+            } else {
+                semResultados.style.display = 'none';
+            }
+
+            lista.forEach(produto => {
+                const card = document.createElement('div');
+                card.className = 'produto-card';
+                card.innerHTML = `
+                    <img src="${produto.img}" alt="${produto.nome}" class="produto-img">
+                    <div class="produto-info">
+                        <div>
+                            <h4>${produto.nome}</h4>
+                            <p>${produto.desc}</p>
+                        </div>
+                        <div class="produto-rodape">
+                            <span class="preco">R$ ${produto.preco.toFixed(2).replace('.', ',')}</span>
+                            <button class="btn-add" onclick="adicionarAoCarrinho('${produto.nome}', ${produto.preco})" aria-label="Adicionar">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filtrarProdutos() {
+            const termo = document.getElementById('input-busca').value.toLowerCase().trim();
+            
+            const filtrados = produtosHortifruti.filter(produto => {
+                const correspondeCategoria = (categoriaAtiva === 'todos' || produto.categoria === categoriaAtiva);
+                const correspondeTermo = produto.nome.toLowerCase().includes(termo) || produto.desc.toLowerCase().includes(termo);
+                return correspondeCategoria && correspondeTermo;
+            });
+
+            renderizarProdutos(filtrados);
+        }
+
+        function filtrarPorCategoria(categoria, elemento) {
+            categoriaAtiva = categoria;
+            
+            // Atualiza o estilo visual dos chips
+            document.querySelectorAll('.chip').forEach(chip => chip.classList.remove('ativo'));
+            elemento.classList.add('ativo');
+
+            filtrarProdutos();
+        }
+
+        function adicionarAoCarrinho(nome, preco) {
+            let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+            let itemExistente = carrinho.find(item => item.nome === nome);
+
+            if (itemExistente) {
+                itemExistente.quantidade = (itemExistente.quantidade || 1) + 1;
+            } else {
+                carrinho.push({ nome: nome, preco: preco, quantidade: 1 });
+            }
+
+            localStorage.setItem("carrinho", JSON.stringify(carrinho));
+            atualizarContadorCarrinho();
+            mostrarToast(`${nome} adicionado ao carrinho! 🛒`);
+        }
+
+        function atualizarContadorCarrinho() {
+            let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+            let totalItens = carrinho.reduce((acc, item) => acc + (item.quantidade || 1), 0);
+            
+            const badge = document.getElementById("badge-carrinho");
+            if (badge) {
+                badge.textContent = totalItens;
+                badge.style.display = totalItens > 0 ? "block" : "none";
+            }
+        }
+
+        function alternarModoEscuro() {
+            document.body.classList.toggle('dark-mode');
+            const icone = document.getElementById('icone-tema');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                icone.className = 'fa-solid fa-sun';
+                localStorage.setItem('tema', 'dark');
+            } else {
+                icone.className = 'fa-solid fa-moon';
+                localStorage.setItem('tema', 'light');
+            }
+        }
+
+        function mostrarToast(mensagem) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = mensagem;
+            toast.classList.add('visible');
+
+            setTimeout(() => {
+                toast.classList.remove('visible');
+            }, 2500);
+        }
+    </script>
+</body>
+
+</html>

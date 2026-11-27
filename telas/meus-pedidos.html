@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hortifruti - Meus Pedidos</title>
+
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-dark: #1b5e20;
+            --primary-light: #e8f5e9;
+            --danger: #e53935;
+            --danger-light: #ffebee;
+            --bg: #f8f9fa;
+            --text: #2b2b2b;
+            --sub: #777;
+            --border: #eeeeee;
+            --radius: 14px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg);
+            font-family: system-ui, -apple-system, sans-serif;
+            color: var(--text);
+        }
+
+        .app {
+            max-width: 480px;
+            min-height: 100vh;
+            margin: auto;
+            background: white;
+            padding-bottom: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        /* CABEÇALHO */
+        .header-interna {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .btn-voltar {
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 50%;
+            background: #f5f5f5;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 1rem;
+        }
+
+        .header-interna h1 {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* ABAS (TABS) */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border);
+            background: #fff;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            background: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--sub);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        /* LISTA DE PEDIDOS */
+        .conteudo-pedidos {
+            padding: 20px 24px;
+        }
+
+        .card-pedido {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        .topo-pedido {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .numero-pedido {
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .data-pedido {
+            font-size: 0.78rem;
+            color: var(--sub);
+        }
+
+        /* BARRA DE PROGRESSO DO PEDIDO (STEPPER) */
+        .status-container {
+            margin: 20px 0;
+        }
+
+        .stepper {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .stepper::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            right: 20px;
+            height: 3px;
+            background: var(--border);
+            z-index: 1;
+        }
+
+        .step-progress {
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            height: 3px;
+            background: var(--primary);
+            z-index: 1;
+            transition: width 0.3s ease;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #fff;
+            border: 2px solid var(--border);
+            color: var(--sub);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            margin-bottom: 6px;
+        }
+
+        .step.completed .step-icon {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+        }
+
+        .step.active .step-icon {
+            background: #fff;
+            border-color: var(--primary);
+            color: var(--primary);
+            box-shadow: 0 0 0 4px var(--primary-light);
+        }
+
+        .step-label {
+            font-size: 0.7rem;
+            color: var(--sub);
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .step.active .step-label,
+        .step.completed .step-label {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        /* ITENS E DETALHES DO PEDIDO */
+        .itens-resumo {
+            background: #fdfdfd;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 14px;
+        }
+
+        .item-linha {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+        }
+
+        .item-linha:last-child {
+            margin-bottom: 0;
+        }
+
+        .item-nome {
+            color: var(--text);
+        }
+
+        .item-qtd {
+            color: var(--sub);
+        }
+
+        .rodape-pedido {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 10px;
+            border-top: 1px solid var(--border);
+        }
+
+        .total-info span {
+            font-size: 0.78rem;
+            color: var(--sub);
+            display: block;
+        }
+
+        .total-info strong {
+            font-size: 1.05rem;
+            color: var(--primary);
+        }
+
+        .badge-pagamento {
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            background: #f0f0f0;
+            border-radius: 20px;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* BOTÃO APAGAR / EXCLUIR PEDIDO */
+        .btn-apagar {
+            background: var(--danger-light);
+            color: var(--danger);
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s;
+        }
+
+        .btn-apagar:hover {
+            background: #fde0e0;
+        }
+
+        /* SEM PEDIDOS */
+        .sem-pedidos {
+            display: none;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .sem-pedidos i {
+            font-size: 3rem;
+            color: var(--sub);
+            margin-bottom: 12px;
+        }
+
+        .sem-pedidos p {
+            color: var(--sub);
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+        }
+
+        .btn-comprar {
+            display: inline-block;
+            padding: 12px 24px;
+            background: var(--primary);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="app">
+
+        <!-- CABEÇALHO DA TELA -->
+        <header class="header-interna">
+            <a href="index.html" class="btn-voltar" aria-label="Voltar para a página inicial">
+                <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+            </a>
+            <h1>Meus Pedidos</h1>
+            <div style="width: 24px;"></div>
+        </header>
+
+        <!-- ABAS -->
+        <nav class="tabs">
+            <button class="tab-btn active" id="tab-andamento" onclick="alternarAba('andamento')">Em andamento</button>
+            <button class="tab-btn" id="tab-concluidos" onclick="alternarAba('concluidos')">Concluídos</button>
+        </nav>
+
+        <!-- CONTEÚDO PEDIDOS -->
+        <section class="conteudo-pedidos">
+            
+            <!-- LISTA DE PEDIDOS EM ANDAMENTO -->
+            <div id="lista-andamento"></div>
+
+            <!-- LISTA DE PEDIDOS CONCLUÍDOS -->
+            <div id="lista-concluidos" style="display: none;"></div>
+
+            <!-- MENSAGEM SE NÃO HOUVER PEDIDOS -->
+            <div class="sem-pedidos" id="sem-pedidos">
+                <i class="fa-solid fa-receipt"></i>
+                <p>Você ainda não tem nenhum pedido nesta categoria.</p>
+                <a href="index.html" class="btn-comprar">Fazer Compras</a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- SCRIPT DE INTERATIVIDADE E DINÂMICA DE PEDIDOS -->
+    <script>
+        // Alternar entre abas
+        function alternarAba(aba) {
+            const btnAndamento = document.getElementById("tab-andamento");
+            const btnConcluidos = document.getElementById("tab-concluidos");
+            const listaAndamento = document.getElementById("lista-andamento");
+            const listaConcluidos = document.getElementById("lista-concluidos");
+
+            if (aba === 'andamento') {
+                btnAndamento.classList.add("active");
+                btnConcluidos.classList.remove("active");
+                listaAndamento.style.display = "block";
+                listaConcluidos.style.display = "none";
+            } else {
+                btnConcluidos.classList.add("active");
+                btnAndamento.classList.remove("active");
+                listaAndamento.style.display = "none";
+                listaConcluidos.style.display = "block";
+            }
+            verificarListaVazia(aba);
+        }
+
+        // Função para carregar e renderizar os pedidos do localStorage
+        function carregarPedidos() {
+            let pedidos = JSON.parse(localStorage.getItem("meusPedidos")) || [];
+
+            // RETROCOMPATIBILIDADE: Se houver um pedido antigo salvo individualmente no formato antigo, converte para a lista
+            const numPedidoAntigo = localStorage.getItem("numeroPedido");
+            const carrinhoAntigo = JSON.parse(localStorage.getItem("carrinhoPagamento"));
+            const valorAntigo = localStorage.getItem("valorPagamento");
+
+            if (numPedidoAntigo && (!pedidos.some(p => p.numero === numPedidoAntigo))) {
+                const novoPedido = {
+                    numero: numPedidoAntigo,
+                    data: "Hoje às " + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                    status: "andamento", // 'andamento' ou 'concluido'
+                    pagamento: "Pix",
+                    itens: carrinhoAntigo || [{ nome: "Produtos do Hortifruti", quantidade: 1, preco: Number(valorAntigo) || 20 }],
+                    total: Number(valorAntigo) || 20
+                };
+                pedidos.unshift(novoPedido);
+                localStorage.setItem("meusPedidos", JSON.stringify(pedidos));
+                localStorage.removeItem("numeroPedido"); // limpa o antigo
+            }
+
+            const containerAndamento = document.getElementById("lista-andamento");
+            const containerConcluidos = document.getElementById("lista-concluidos");
+
+            containerAndamento.innerHTML = "";
+            containerConcluidos.innerHTML = "";
+
+            let temAndamento = false;
+            let temConcluidos = false;
+
+            pedidos.forEach((pedido, index) => {
+                const card = document.createElement("article");
+                card.className = "card-pedido";
+
+                // Monta a lista de itens do pedido
+                let itensHtml = "";
+                if (pedido.itens && pedido.itens.length > 0) {
+                    pedido.itens.forEach(item => {
+                        const qtd = Number(item.quantidade) || 1;
+                        const prc = Number(item.preco) || 0;
+                        const sub = qtd * prc;
+                        itensHtml += `
+                            <div class="item-linha">
+                                <span class="item-nome">${item.nome}</span>
+                                <span class="item-qtd">${qtd}x R$ ${sub.toFixed(2).replace('.', ',')}</span>
+                            </div>
+                        `;
+                    });
+                }
+
+                if (pedido.status === "andamento") {
+                    temAndamento = true;
+                    card.innerHTML = `
+                        <div class="topo-pedido">
+                            <div>
+                                <span class="numero-pedido">Pedido #${pedido.numero}</span>
+                                <div class="data-pedido">${pedido.data}</div>
+                            </div>
+                            <span class="badge-pagamento">
+                                <i class="fa-solid fa-wallet"></i> ${pedido.pagamento || 'Pix'}
+                            </span>
+                        </div>
+
+                        <div class="status-container">
+                            <div class="stepper">
+                                <div class="step-progress" style="width: 66%;"></div>
+                                <div class="step completed"><div class="step-icon"><i class="fa-solid fa-check"></i></div><span class="step-label">Recebido</span></div>
+                                <div class="step completed"><div class="step-icon"><i class="fa-solid fa-basket-shopping"></i></div><span class="step-label">Preparando</span></div>
+                                <div class="step active"><div class="step-icon"><i class="fa-solid fa-motorcycle"></i></div><span class="step-label">A caminho</span></div>
+                                <div class="step"><div class="step-icon"><i class="fa-solid fa-house"></i></div><span class="step-label">Entregue</span></div>
+                            </div>
+                        </div>
+
+                        <div class="itens-resumo">${itensHtml}</div>
+
+                        <div class="rodape-pedido">
+                            <div class="total-info">
+                                <span>Total do pedido</span>
+                                <strong>R$ ${(Number(pedido.total) || 0).toFixed(2).replace('.', ',')}</strong>
+                            </div>
+                            <button type="button" class="btn-apagar" onclick="apagarPedido(${index})">
+                                <i class="fa-solid fa-trash-can"></i> Apagar
+                            </button>
+                        </div>
+                    `;
+                    containerAndamento.appendChild(card);
+                } else {
+                    temConcluidos = true;
+                    card.innerHTML = `
+                        <div class="topo-pedido">
+                            <div>
+                                <span class="numero-pedido">Pedido #${pedido.numero}</span>
+                                <div class="data-pedido">${pedido.data}</div>
+                            </div>
+                            <span class="badge-pagamento">
+                                <i class="fa-solid fa-wallet"></i> ${pedido.pagamento || 'Pix'}
+                            </span>
+                        </div>
+
+                        <div class="itens-resumo">${itensHtml}</div>
+
+                        <div class="rodape-pedido">
+                            <div class="total-info">
+                                <span>Total pago</span>
+                                <strong>R$ ${(Number(pedido.total) || 0).toFixed(2).replace('.', ',')}</strong>
+                            </div>
+                            <div style="display: flex; gap: 10px; align-items: center;">
+                                <span style="color: var(--primary); font-size: 0.85rem; font-weight: 600;">
+                                    <i class="fa-solid fa-circle-check"></i> Entregue
+                                </span>
+                                <button type="button" class="btn-apagar" onclick="apagarPedido(${index})">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    containerConcluidos.appendChild(card);
+                }
+            });
+
+            verificarListaVazia(document.getElementById("tab-andamento").classList.contains("active") ? 'andamento' : 'concluidos');
+        }
+
+        // Função para apagar um pedido específico da lista
+        function apagarPedido(index) {
+            if (confirm("Deseja realmente remover este pedido do seu histórico?")) {
+                let pedidos = JSON.parse(localStorage.getItem("meusPedidos")) || [];
+                pedidos.splice(index, 1);
+                localStorage.setItem("meusPedidos", JSON.stringify(pedidos));
+                carregarPedidos();
+            }
+        }
+
+        // Controla a exibição da mensagem de "nenhum pedido"
+        function verificarListaVazia(aba) {
+            let pedidos = JSON.parse(localStorage.getItem("meusPedidos")) || [];
+            const semPedidosDiv = document.getElementById("sem-pedidos");
+            
+            const filtrados = pedidos.filter(p => aba === 'andamento' ? p.status === 'andamento' : p.status === 'concluido');
+
+            if (filtrados.length === 0) {
+                semPedidosDiv.style.display = "block";
+            } else {
+                semPedidosDiv.style.display = "none";
+            }
+        }
+
+        // Inicializa ao carregar a página
+        window.addEventListener("DOMContentLoaded", () => {
+            carregarPedidos();
+        });
+    </script>
+
+</body>
+
+</html>

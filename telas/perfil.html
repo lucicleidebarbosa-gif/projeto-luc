@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Meu Perfil - BioHorta</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --verde-950: #0d2b10;
+            --verde-900: #143d18;
+            --verde-800: #1b5e20;
+            --verde-700: #2e7d32;
+            --verde-600: #388e3c;
+            --verde-100: #e8f5e9;
+            --verde-50: #f3faf3;
+            --accent: #ff9800;
+            --danger: #e53935;
+            --danger-bg: #fef2f2;
+            --texto-titulo: #162017;
+            --texto-corpo: #3c483d;
+            --texto-suave: #6c757d;
+            --borda-sutil: #e6ece6;
+            --fundo-card: #ffffff;
+            --fundo-app: #f7faf7;
+            --fundo-pagina: #e4ebe4;
+            --sombra-card: 0 6px 18px rgba(20, 40, 22, 0.045);
+            --largura-app: 480px;
+        }
+
+        body.dark-mode {
+            --texto-titulo: #f1f5f9;
+            --texto-corpo: #cbd5e1;
+            --texto-suave: #94a3b8;
+            --borda-sutil: #263329;
+            --fundo-card: #162119;
+            --fundo-app: #0e1610;
+            --fundo-pagina: #090e0a;
+            --verde-100: #1d3522;
+            --verde-50: #142618;
+            --danger-bg: #2f1618;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #edf4ed 0%, var(--fundo-pagina) 100%);
+            color: var(--texto-titulo);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            transition: background 0.25s ease, color 0.25s ease;
+        }
+
+        body.dark-mode {
+            background: #090e0a;
+        }
+
+        .app {
+            width: 100%;
+            max-width: var(--largura-app);
+            min-height: 100vh;
+            background-color: var(--fundo-app);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 45px rgba(20, 61, 24, 0.08);
+            padding-bottom: calc(105px + env(safe-area-inset-bottom));
+            overflow-x: hidden;
+            transition: background-color 0.25s ease;
+        }
+
+        /* CABEÇALHO FIXO */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            background: rgba(247, 250, 247, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--borda-sutil);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 18px;
+        }
+
+        body.dark-mode .header {
+            background: rgba(14, 22, 16, 0.92);
+        }
+
+        .btn-voltar,
+        .btn-icon-top {
+            width: 40px;
+            height: 40px;
+            border-radius: 13px;
+            border: 1px solid var(--borda-sutil);
+            background: var(--fundo-card);
+            color: var(--texto-titulo);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.95rem;
+            text-decoration: none;
+            box-shadow: var(--sombra-card);
+            transition: transform 0.15s ease;
+            position: relative;
+        }
+
+        .btn-voltar:active,
+        .btn-icon-top:active {
+            transform: scale(0.95);
+        }
+
+        .header h1 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--texto-titulo);
+            letter-spacing: -0.02em;
+        }
+
+        .header-acoes {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-icon-top .ponto-notif {
+            position: absolute;
+            top: 9px;
+            right: 9px;
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            border: 2px solid var(--fundo-card);
+        }
+
+        /* CARTÃO DE PERFIL */
+        .perfil-card {
+            margin: 18px 18px 0;
+            background: var(--fundo-card);
+            border-radius: 24px;
+            padding: 24px 20px 20px;
+            box-shadow: var(--sombra-card);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            border: 1px solid var(--borda-sutil);
+        }
+
+        .avatar-wrapper {
+            position: relative;
+            margin-bottom: 12px;
+        }
+
+        .avatar-img {
+            width: 92px;
+            height: 92px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--verde-100);
+            box-shadow: var(--sombra-card);
+        }
+
+        .btn-edit-photo {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 32px;
+            height: 32px;
+            background: var(--verde-700);
+            color: #ffffff;
+            border-radius: 50%;
+            border: 2.5px solid var(--fundo-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.78rem;
+            cursor: pointer;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+            transition: transform 0.15s ease;
+        }
+
+        .btn-edit-photo:active {
+            transform: scale(0.9);
+        }
+
+        .usuario-nome {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--texto-titulo);
+            letter-spacing: -0.02em;
+            margin-bottom: 4px;
+        }
+
+        .usuario-contato {
+            font-size: 0.82rem;
+            color: var(--texto-suave);
+            margin-bottom: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .usuario-contato span {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .badge-vip {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: linear-gradient(135deg, var(--verde-950) 0%, var(--verde-700) 100%);
+            color: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 7px 16px;
+            border-radius: 999px;
+            box-shadow: 0 6px 16px rgba(20, 61, 24, 0.22);
+            text-decoration: none;
+            transition: transform 0.15s ease;
+        }
+
+        .badge-vip:active {
+            transform: scale(0.96);
+        }
+
+        .estatisticas {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            width: 100%;
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px dashed var(--borda-sutil);
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            padding: 8px 4px;
+            border-radius: 14px;
+            transition: background-color 0.2s;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .stat-item:hover {
+            background-color: var(--verde-50);
+        }
+
+        .stat-valor {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--verde-700);
+        }
+
+        .stat-rotulo {
+            font-size: 0.74rem;
+            color: var(--texto-suave);
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        /* SEÇÕES DO MENU */
+        .secao-menu {
+            margin: 18px 18px 0;
+        }
+
+        .titulo-secao-menu {
+            font-size: 0.76rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--texto-suave);
+            margin-bottom: 10px;
+            margin-left: 6px;
+        }
+
+        .menu-grupo {
+            background: var(--fundo-card);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--sombra-card);
+            border: 1px solid var(--borda-sutil);
+        }
+
+        .opcao-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 16px;
+            text-decoration: none;
+            color: var(--texto-titulo);
+            border-bottom: 1px solid var(--borda-sutil);
+            transition: background-color 0.18s;
+            cursor: pointer;
+            width: 100%;
+            background: transparent;
+            border-left: none;
+            border-right: none;
+            border-top: none;
+            text-align: left;
+        }
+
+        .opcao-item:last-child {
+            border-bottom: none;
+        }
+
+        .opcao-item:active {
+            background-color: var(--verde-50);
+        }
+
+        .opcao-info {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .opcao-icone {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background-color: var(--verde-100);
+            color: var(--verde-700);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .opcao-texto h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--texto-titulo);
+        }
+
+        .opcao-texto p {
+            font-size: 0.76rem;
+            color: var(--texto-suave);
+            margin-top: 2px;
+        }
+
+        .opcao-direita {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .opcao-arrow {
+            color: var(--texto-suave);
+            font-size: 0.82rem;
+        }
+
+        .badge-contador {
+            background-color: var(--accent);
+            color: #ffffff;
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 999px;
+        }
+
+        .badge-contador.verde {
+            background-color: var(--verde-700);
+        }
+
+        /* BOTÃO DE SAIR */
+        .btn-sair-container {
+            margin: 22px 18px 16px;
+        }
+
+        .btn-sair {
+            width: 100%;
+            padding: 15px;
+            border-radius: 16px;
+            border: 1px solid #fecaca;
+            background-color: var(--danger-bg);
+            color: var(--danger);
+            font-size: 0.92rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            cursor: pointer;
+            transition: transform 0.15s ease, background-color 0.2s;
+        }
+
+        .btn-sair:active {
+            transform: scale(0.98);
+        }
+
+        /* MENU INFERIOR FLUTUANTE PADRONIZADO */
+        .menu {
+            position: fixed;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 24px);
+            max-width: calc(var(--largura-app) - 24px);
+            background-color: var(--fundo-card);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 10px 8px 14px;
+            border-radius: 26px;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--borda-sutil);
+            z-index: 1500;
+        }
+
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            color: var(--texto-suave);
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 500;
+            position: relative;
+            padding: 4px 10px;
+        }
+
+        .menu-item i {
+            font-size: 1.25rem;
+        }
+
+        .menu-item.ativo {
+            color: var(--verde-700);
+            font-weight: 700;
+        }
+
+        .badge-carrinho {
+            position: absolute;
+            top: 0;
+            right: 6px;
+            background: var(--danger);
+            color: #ffffff;
+            font-size: 0.65rem;
+            font-weight: 800;
+            min-width: 17px;
+            height: 17px;
+            padding: 0 4px;
+            border-radius: 999px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* MODAIS */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(13, 43, 16, 0.55);
+            backdrop-filter: blur(4px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 4000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.25s ease;
+        }
+
+        .modal-overlay.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-box {
+            background: var(--fundo-card);
+            width: 100%;
+            max-width: 390px;
+            max-height: 85vh;
+            overflow-y: auto;
+            border-radius: 24px;
+            padding: 24px 20px;
+            text-align: center;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+            border: 1px solid var(--borda-sutil);
+            transform: scale(0.92);
+            transition: transform 0.25s ease;
+        }
+
+        .modal-overlay.visible .modal-box {
+            transform: scale(1);
+        }
+
+        .modal-box h3 {
+            font-size: 1.08rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: var(--texto-titulo);
+        }
+
+        .modal-box p {
+            font-size: 0.84rem;
+            color: var(--texto-suave);
+            margin-bottom: 16px;
+            line-height: 1.45;
+        }
+
+        .campo-modal {
+            text-align: left;
+            margin-bottom: 12px;
+        }
+
+        .campo-modal label {
+            display: block;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--texto-suave);
+            margin-bottom: 5px;
+        }
+
+        .campo-modal input {
+            width: 100%;
+            padding: 11px 13px;
+            border-radius: 12px;
+            border: 1.5px solid var(--borda-sutil);
+            background: var(--fundo-app);
+            color: var(--texto-titulo);
+            font-size: 0.88rem;
+            font-weight: 600;
+            outline: none;
+        }
+
+        .campo-modal input:focus {
+            border-color: var(--verde-700);
+        }
+
+        /* LISTA DE PEDIDOS NO MODAL */
+        .lista-pedidos-modal {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            text-align: left;
+            margin-bottom: 16px;
+        }
+
+        .pedido-card-item {
+            background: var(--fundo-app);
+            border: 1px solid var(--borda-sutil);
+            border-radius: 16px;
+            padding: 13px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .pedido-topo-linha {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .pedido-numero {
+            font-size: 0.86rem;
+            font-weight: 800;
+            color: var(--texto-titulo);
+        }
+
+        .pedido-status {
+            font-size: 0.7rem;
+            font-weight: 800;
+            background: var(--verde-100);
+            color: var(--verde-800);
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+
+        .pedido-detalhes {
+            font-size: 0.78rem;
+            color: var(--texto-suave);
+            line-height: 1.4;
+        }
+
+        .pedido-rodape-linha {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 4px;
+            padding-top: 8px;
+            border-top: 1px dashed var(--borda-sutil);
+        }
+
+        .pedido-total {
+            font-size: 0.86rem;
+            font-weight: 800;
+            color: var(--verde-700);
+        }
+
+        .btn-repetir-pedido {
+            background: var(--verde-700);
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            padding: 6px 11px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-simular-pedido {
+            width: 100%;
+            padding: 11px;
+            border-radius: 13px;
+            border: 1.5px dashed var(--verde-700);
+            background: var(--verde-50);
+            color: var(--verde-800);
+            font-size: 0.8rem;
+            font-weight: 800;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+
+        .modal-acoes {
+            display: flex;
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 13px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid var(--borda-sutil);
+        }
+
+        .modal-btn.cancelar {
+            background: var(--fundo-app);
+            color: var(--texto-titulo);
+        }
+
+        .modal-btn.confirmar {
+            background: var(--danger);
+            color: #ffffff;
+            border: none;
+        }
+
+        .modal-btn.salvar {
+            background: var(--verde-700);
+            color: #ffffff;
+            border: none;
+        }
+
+        /* TOAST */
+        .toast {
+            position: fixed;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-16px);
+            background: #162017;
+            color: #ffffff;
+            padding: 11px 18px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.25s ease;
+            z-index: 5000;
+            white-space: nowrap;
+        }
+
+        .toast.visible {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="app">
+
+        <!-- CABEÇALHO -->
+        <header class="header">
+            <a href="inicial.html" class="btn-voltar" aria-label="Voltar para a página inicial">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+
+            <h1>Meu Perfil</h1>
+
+            <div class="header-acoes">
+                <button type="button" class="btn-icon-top" aria-label="Alternar tema" onclick="alternarModoEscuro()">
+                    <i class="fa-solid fa-moon" id="icone-tema"></i>
+                </button>
+                <button type="button" class="btn-icon-top" aria-label="Notificações" onclick="mostrarToast('Nenhuma nova notificação no momento')">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="ponto-notif"></span>
+                </button>
+            </div>
+        </header>
+
+        <!-- CARTÃO DE PERFIL -->
+        <section class="perfil-card">
+            <div class="avatar-wrapper">
+                <img id="avatar-usuario"
+                     src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=250"
+                     alt="Foto de Júlia"
+                     class="avatar-img"
+                     onerror="this.src='https://placehold.co/150x150/2e7d32/ffffff?text=J'">
+                <button type="button" class="btn-edit-photo" onclick="document.getElementById('input-foto').click()" aria-label="Alterar foto">
+                    <i class="fa-solid fa-camera"></i>
+                </button>
+                <input type="file" id="input-foto" accept="image/*" style="display:none" onchange="alterarFotoPerfil(event)">
+            </div>
+
+            <h2 class="usuario-nome" id="perfil-nome">Júlia</h2>
+
+            <div class="usuario-contato">
+                <span><i class="fa-regular fa-envelope"></i> <span id="perfil-email">julia@email.com</span></span>
+                <span><i class="fa-brands fa-whatsapp"></i> <span id="perfil-telefone">(86) 98765-4321</span></span>
+            </div>
+
+            <a href="fidelidade.html" class="badge-vip">
+                <i class="fa-solid fa-crown" style="color: #ffd54f;"></i>
+                Cartão Fidelidade VIP 🌿
+            </a>
+
+            <!-- ESTATÍSTICAS SINCRONIZADAS -->
+            <div class="estatisticas">
+                <button type="button" class="stat-item" onclick="abrirModalPedidos()">
+                    <span class="stat-valor" id="stat-pedidos">0</span>
+                    <span class="stat-rotulo">Pedidos</span>
+                </button>
+                <a href="favoritos.html" class="stat-item">
+                    <span class="stat-valor" id="stat-favoritos">0</span>
+                    <span class="stat-rotulo">Favoritos</span>
+                </a>
+                <a href="fidelidade.html" class="stat-item">
+                    <span class="stat-valor" id="stat-selos">0/12</span>
+                    <span class="stat-rotulo">Selos VIP</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- MENU CONTA -->
+        <section class="secao-menu">
+            <h3 class="titulo-secao-menu">Minha Conta</h3>
+            <div class="menu-grupo">
+                <button type="button" class="opcao-item" onclick="abrirModalDados()">
+                    <div class="opcao-info">
+                        <div class="opcao-icone">
+                            <i class="fa-regular fa-id-card"></i>
+                        </div>
+                        <div class="opcao-texto">
+                            <h4>Meus Dados</h4>
+                            <p>Editar nome, e-mail e telefone</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right opcao-arrow"></i>
+                </button>
+
+                <button type="button" class="opcao-item" onclick="abrirModalPedidos()">
+                    <div class="opcao-info">
+                        <div class="opcao-icone">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </div>
+                        <div class="opcao-texto">
+                            <h4>Meus Pedidos</h4>
+                            <p id="subtexto-pedidos">Ver histórico e número dos pedidos</p>
+                        </div>
+                    </div>
+                    <div class="opcao-direita">
+                        <span class="badge-contador verde" id="badge-pedidos-menu">0</span>
+                        <i class="fa-solid fa-chevron-right opcao-arrow"></i>
+                    </div>
+                </button>
+
+                <a href="checkout.html" class="opcao-item">
+                    <div class="opcao-info">
+                        <div class="opcao-icone">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div class="opcao-texto">
+                            <h4>Endereço & Entrega</h4>
+                            <p>Definir endereço no checkout</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right opcao-arrow"></i>
+                </a>
+
+                <a href="cestaspersonalizadas.html" class="opcao-item">
+                    <div class="opcao-info">
+                        <div class="opcao-icone">
+                            <i class="fa-solid fa-basket-shopping"></i>
+                        </div>
+                        <div class="opcao-texto">
+                            <h4>Cestas Personalizadas</h4>
+                            <p>Monte sua cesta semanal da horta</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right opcao-arrow"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- COMPRAS & BENEFÍCIOS -->
+        <section class="secao-menu">
+            <h3 class="titulo-secao-menu">Compras & Benefícios</h3>
+            <div class="menu-grupo">
+                <a href="fidelidade.html" class="opcao-item">
+                    <div class="opcao-info">
+                        <div class="opcao-icone">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <div class="opcao-texto">
+                            <h4>Cartão Fidelidade</h4>
+                            <p>Junte 12 selos e ganhe R$ 100,00</p>
+                        </div>
+                    </div>
+                    <div class="opcao-direita">
+                        <span class="badge-contador" id="badge-selos-menu">0/12</span>
+                        <i class="fa-solid fa-chevron-right opcao-arrow"></i>
+                    </div>
+                </a>
+
+                <a href="cupons.html" class="opcao-item">
+                    <div class="opcao-info">
+                        <div class="opcao-icone">
+                            <i class="fa-solid fa-ticket"></i>
+                        </div>
+                        <div class="opcao-texto">
+                            <h4>Cupons de Desconto</h4>
+                            <p>Resgate ofertas exclusivas</p>
+                        </div>
+                    </div>
+                    <div class="opcao-direita">
+                        <span class="badge-contador">Ativos</span>
+                        <i class="fa-solid fa-chevron-right opcao-arrow"></i>
+                    </div>
+                </a>
+
+                <a href="receitas.html" class="opcao-item">
+                    <div class="opcao-info">
+                        <div class="opcao-icone">
+                            <i class="fa-solid fa-utensils"></i>
+                        </div>
+                        <div class="opcao-texto">
+                            <h4>Receitas Saudáveis</h4>
+                            <p>Ideias frescas com ingredientes da feira</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right opcao-arrow"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- PREFERÊNCIAS & SUPORTE -->
+        <section class="secao-menu">
+            <h3 class="titulo-secao-menu">Preferências & Suporte</h3>
+            <div class="menu-grupo">
+                <button type="button" class="opcao-item" onclick="alternarModoEscuro()">
+                    <div class="opcao-info">
+                        <div class="opcao-icone">
+                            <i class="fa-solid fa-circle-half-stroke"></i>
+                        </div>
+                        <div class="opcao-texto">
+                            <h4>Aparência do Aplicativo</h4>
+                            <p id="texto-tema-atual">Tema Claro ativado</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right opcao-arrow"></i>
+                </button>
+
+                <button type="button" class="opcao-item" onclick="mostrarToast('Atendimento WhatsApp: (86) 99999-0000')">
+                    <div class="opcao-info">
+                        <div class="opcao-icone">
+                            <i class="fa-regular fa-circle-question"></i>
+                        </div>
+                        <div class="opcao-texto">
+                            <h4>Ajuda & Suporte</h4>
+                            <p>Fale com a equipe BioHorta</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right opcao-arrow"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- BOTÃO DE SAIR -->
+        <div class="btn-sair-container">
+            <button type="button" class="btn-sair" onclick="abrirModalSair()">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Sair da conta
+            </button>
+        </div>
+
+        <!-- MENU INFERIOR FLUTUANTE -->
+        <nav class="menu" aria-label="Navegação principal">
+            <a href="inicial.html" class="menu-item">
+                <i class="fa-solid fa-house" aria-hidden="true"></i>
+                <span>Início</span>
+            </a>
+            <a href="categorias.html" class="menu-item">
+                <i class="fa-solid fa-list" aria-hidden="true"></i>
+                <span>Categorias</span>
+            </a>
+            <a href="carrinho.html" class="menu-item">
+                <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+                <span>Carrinho</span>
+                <span class="badge-carrinho" id="badge-carrinho">0</span>
+            </a>
+            <a href="favoritos.html" class="menu-item">
+                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                <span>Favoritos</span>
+            </a>
+            <a href="perfil.html" class="menu-item ativo">
+                <i class="fa-solid fa-user" aria-hidden="true"></i>
+                <span>Perfil</span>
+            </a>
+        </nav>
+
+        <!-- MODAL HISTÓRICO DE PEDIDOS -->
+        <div id="modal-pedidos" class="modal-overlay" onclick="fecharModalFora(event, 'modal-pedidos')">
+            <div class="modal-box">
+                <h3>Meus Pedidos (<span id="titulo-qtd-pedidos">0</span>)</h3>
+                <p>Acompanhe os pedidos realizados na sua conta.</p>
+
+                <div class="lista-pedidos-modal" id="lista-pedidos-modal"></div>
+
+                <button type="button" class="btn-simular-pedido" onclick="registrarPedidoExemplo()">
+                    <i class="fa-solid fa-plus"></i> Simular novo pedido concluído (+1)
+                </button>
+
+                <div class="modal-acoes">
+                    <button type="button" class="modal-btn salvar" onclick="fecharModalPedidos()">Fechar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL EDITAR DADOS -->
+        <div id="modal-dados" class="modal-overlay" onclick="fecharModalFora(event, 'modal-dados')">
+            <div class="modal-box">
+                <h3>Editar Meus Dados</h3>
+                <p>Atualize suas informações de contato no BioHorta.</p>
+                <div class="campo-modal">
+                    <label for="edit-nome">Nome</label>
+                    <input type="text" id="edit-nome" placeholder="Júlia">
+                </div>
+                <div class="campo-modal">
+                    <label for="edit-email">E-mail</label>
+                    <input type="email" id="edit-email" placeholder="julia@email.com">
+                </div>
+                <div class="campo-modal">
+                    <label for="edit-telefone">WhatsApp</label>
+                    <input type="tel" id="edit-telefone" placeholder="(86) 98765-4321">
+                </div>
+                <div class="modal-acoes">
+                    <button type="button" class="modal-btn cancelar" onclick="fecharModalDados()">Cancelar</button>
+                    <button type="button" class="modal-btn salvar" onclick="salvarDadosUsuario()">Salvar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL DE SAIR -->
+        <div id="modal-sair" class="modal-overlay" onclick="fecharModalFora(event, 'modal-sair')">
+            <div class="modal-box">
+                <h3>Deseja sair da conta?</h3>
+                <p>Você precisará entrar novamente para acessar seus pedidos e selos acumulados.</p>
+                <div class="modal-acoes">
+                    <button type="button" class="modal-btn cancelar" onclick="fecharModalSair()">Cancelar</button>
+                    <button type="button" class="modal-btn confirmar" onclick="executarLogout()">Sair</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TOAST -->
+        <div id="toast" class="toast" role="alert" aria-live="polite">
+            <i class="fa-solid fa-circle-info"></i>
+            <span id="toast-msg">Mensagem rápida</span>
+        </div>
+
+    </main>
+
+    <script>
+        function obterListaPedidos() {
+            const listaPrincipal = JSON.parse(localStorage.getItem('pedidos_biohorta'));
+            if (Array.isArray(listaPrincipal)) return listaPrincipal;
+
+            const listaAlternativa = JSON.parse(localStorage.getItem('pedidos'))
+                || JSON.parse(localStorage.getItem('historico_pedidos'));
+            if (Array.isArray(listaAlternativa)) {
+                localStorage.setItem('pedidos_biohorta', JSON.stringify(listaAlternativa));
+                return listaAlternativa;
+            }
+
+            // Sincroniza caso existam selos acumulados de compras anteriores
+            const selos = parseInt(localStorage.getItem('fidelidade_pontos'), 10) || 0;
+            if (selos > 0) {
+                const gerados = Array.from({ length: selos }, (_, i) => ({
+                    numero: `#BH-${1001 + i}`,
+                    data: 'Compra concluída',
+                    total: 42.90,
+                    status: 'Entregue',
+                    itens: [
+                        { nome: 'Cesta Saudável', preco: 24.90, quantidade: 1, unidade: 'unidade', imagem: '../assets/frutas01-5p0z1ekzsa.webp' },
+                        { nome: 'Banana Prata', preco: 9.99, quantidade: 1, unidade: 'kg', imagem: '../assets/banana.jpg' }
+                    ]
+                }));
+                localStorage.setItem('pedidos_biohorta', JSON.stringify(gerados));
+                return gerados;
+            }
+
+            return [];
+        }
+
+        function carregarDadosPerfil() {
+            const usuarioSalvo = JSON.parse(localStorage.getItem('usuario_biohorta')) || {};
+            const nome = usuarioSalvo.nomeEditado ? usuarioSalvo.nome : 'Júlia';
+            const email = usuarioSalvo.email || 'julia@email.com';
+            const telefone = usuarioSalvo.telefone || '(86) 98765-4321';
+            const foto = localStorage.getItem('foto_perfil_biohorta');
+
+            localStorage.setItem('usuario_biohorta', JSON.stringify({
+                ...usuarioSalvo,
+                nome,
+                email,
+                telefone
+            }));
+
+            document.getElementById('perfil-nome').textContent = nome;
+            document.getElementById('perfil-email').textContent = email;
+            document.getElementById('perfil-telefone').textContent = telefone;
+            if (foto) {
+                document.getElementById('avatar-usuario').src = foto;
+            }
+
+            const pedidos = obterListaPedidos();
+            const favoritos = JSON.parse(localStorage.getItem('favoritos_biohorta')) || [];
+            const selos = parseInt(localStorage.getItem('fidelidade_pontos'), 10) || pedidos.length;
+
+            document.getElementById('stat-pedidos').textContent = pedidos.length;
+            document.getElementById('badge-pedidos-menu').textContent = pedidos.length;
+            document.getElementById('subtexto-pedidos').textContent = pedidos.length > 0
+                ? `${pedidos.length} pedido(s) realizado(s) • Último: ${pedidos[pedidos.length - 1].numero || '#BH-' + (1000 + pedidos.length)}`
+                : 'Nenhum pedido realizado ainda';
+
+            document.getElementById('stat-favoritos').textContent = favoritos.length;
+            document.getElementById('stat-selos').textContent = `${Math.min(selos, 12)}/12`;
+            document.getElementById('badge-selos-menu').textContent = `${Math.min(selos, 12)}/12`;
+        }
+
+        function abrirModalPedidos() {
+            renderizarListaPedidos();
+            document.getElementById('modal-pedidos').classList.add('visible');
+        }
+
+        function fecharModalPedidos() {
+            document.getElementById('modal-pedidos').classList.remove('visible');
+        }
+
+        function renderizarListaPedidos() {
+            const pedidos = obterListaPedidos();
+            const container = document.getElementById('lista-pedidos-modal');
+            document.getElementById('titulo-qtd-pedidos').textContent = pedidos.length;
+
+            if (pedidos.length === 0) {
+                container.innerHTML = `
+                    <div class="pedido-card-item" style="text-align: center; padding: 18px;">
+                        <span style="font-size: 0.84rem; color: var(--texto-suave);">
+                            Você ainda não finalizou nenhum pedido.
+                        </span>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = pedidos.slice().reverse().map((ped, indexReverso) => {
+                const indexOriginal = pedidos.length - 1 - indexReverso;
+                const numero = ped.numero || `#BH-${1001 + indexOriginal}`;
+                const totalFormatado = Number(ped.total || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+                const resumoItens = Array.isArray(ped.itens) && ped.itens.length > 0
+                    ? ped.itens.map(it => `${it.quantidade || 1}x ${it.nome}`).join(', ')
+                    : 'Produtos frescos selecionados da horta';
+
+                return `
+                    <div class="pedido-card-item">
+                        <div class="pedido-topo-linha">
+                            <span class="pedido-numero">${numero}</span>
+                            <span class="pedido-status">${ped.status || 'Concluído'}</span>
+                        </div>
+                        <div class="pedido-detalhes">${ped.data || 'Pedido recente'} • ${resumoItens}</div>
+                        <div class="pedido-rodape-linha">
+                            <span class="pedido-total">${totalFormatado}</span>
+                            <button type="button" class="btn-repetir-pedido" onclick="repetirPedido(${indexOriginal})">
+                                <i class="fa-solid fa-rotate-right"></i> Pedir de novo
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function registrarPedidoExemplo() {
+            const pedidos = obterListaPedidos();
+            const novoNumero = `#BH-${1001 + pedidos.length}`;
+            const agora = new Date();
+            const dataFormatada = agora.toLocaleDateString('pt-BR') + ' às ' + agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+
+            const novoPedido = {
+                numero: novoNumero,
+                data: dataFormatada,
+                total: 38.40,
+                status: 'Entregue',
+                itens: [
+                    { id: 'cesta-saudavel', nome: 'Cesta Saudável', preco: 24.90, quantidade: 1, unidade: 'unidade', imagem: '../assets/frutas01-5p0z1ekzsa.webp' },
+                    { id: 'queijo-coalho', nome: 'Queijo Coalho', preco: 13.50, quantidade: 1, unidade: '500g', imagem: '../assets/Queijo Coalho.jpg' }
+                ]
+            };
+
+            pedidos.push(novoPedido);
+            localStorage.setItem('pedidos_biohorta', JSON.stringify(pedidos));
+
+            const selosAtuais = parseInt(localStorage.getItem('fidelidade_pontos'), 10) || 0;
+            localStorage.setItem('fidelidade_pontos', Math.min(selosAtuais + 1, 12));
+
+            carregarDadosPerfil();
+            renderizarListaPedidos();
+            mostrarToast(`Pedido ${novoNumero} registrado! 🎉`);
+        }
+
+        function repetirPedido(indice) {
+            const pedidos = obterListaPedidos();
+            const pedido = pedidos[indice];
+            if (!pedido || !Array.isArray(pedido.itens)) return;
+
+            const carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+            pedido.itens.forEach(item => {
+                const existente = carrinho.find(c => c.nome === item.nome);
+                if (existente) {
+                    existente.quantidade = (Number(existente.quantidade) || 1) + (Number(item.quantidade) || 1);
+                } else {
+                    carrinho.push({ ...item });
+                }
+            });
+
+            localStorage.setItem('carrinho', JSON.stringify(carrinho));
+            atualizarContadorCarrinho();
+            fecharModalPedidos();
+            mostrarToast('Itens adicionados ao carrinho! 🛒');
+        }
+
+        function atualizarContadorCarrinho() {
+            const carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+            const totalItens = carrinho.reduce((acc, item) => acc + (Number(item.quantidade) || 1), 0);
+            const badge = document.getElementById('badge-carrinho');
+            if (badge) {
+                if (totalItens > 0) {
+                    badge.textContent = totalItens;
+                    badge.style.display = 'flex';
+                } else {
+                    badge.style.display = 'none';
+                }
+            }
+        }
+
+        function alterarFotoPerfil(event) {
+            const arquivo = event.target.files[0];
+            if (!arquivo) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                document.getElementById('avatar-usuario').src = e.target.result;
+                localStorage.setItem('foto_perfil_biohorta', e.target.result);
+                mostrarToast('Foto de perfil atualizada! 📸');
+            };
+            reader.readAsDataURL(arquivo);
+        }
+
+        function abrirModalDados() {
+            document.getElementById('edit-nome').value = document.getElementById('perfil-nome').textContent;
+            document.getElementById('edit-email').value = document.getElementById('perfil-email').textContent;
+            document.getElementById('edit-telefone').value = document.getElementById('perfil-telefone').textContent;
+            document.getElementById('modal-dados').classList.add('visible');
+        }
+
+        function fecharModalDados() {
+            document.getElementById('modal-dados').classList.remove('visible');
+        }
+
+        function salvarDadosUsuario() {
+            const nome = document.getElementById('edit-nome').value.trim() || 'Júlia';
+            const email = document.getElementById('edit-email').value.trim();
+            const telefone = document.getElementById('edit-telefone').value.trim();
+
+            if (!email) {
+                mostrarToast('Preencha o e-mail.');
+                return;
+            }
+
+            const atual = JSON.parse(localStorage.getItem('usuario_biohorta')) || {};
+            localStorage.setItem('usuario_biohorta', JSON.stringify({
+                ...atual,
+                nome,
+                email,
+                telefone,
+                nomeEditado: true
+            }));
+            carregarDadosPerfil();
+            fecharModalDados();
+            mostrarToast('Dados atualizados com sucesso! ✅');
+        }
+
+        function alternarModoEscuro() {
+            document.body.classList.toggle('dark-mode');
+            const escuro = document.body.classList.contains('dark-mode');
+            document.getElementById('icone-tema').className = escuro ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+            document.getElementById('texto-tema-atual').textContent = escuro ? 'Tema Escuro ativado' : 'Tema Claro ativado';
+            localStorage.setItem('tema', escuro ? 'dark' : 'light');
+            mostrarToast(escuro ? 'Modo escuro ativado 🌙' : 'Modo claro ativado ☀️');
+        }
+
+        function abrirModalSair() {
+            document.getElementById('modal-sair').classList.add('visible');
+        }
+
+        function fecharModalSair() {
+            document.getElementById('modal-sair').classList.remove('visible');
+        }
+
+        function fecharModalFora(event, idModal) {
+            if (event.target.id === idModal) {
+                document.getElementById(idModal).classList.remove('visible');
+            }
+        }
+
+        function executarLogout() {
+            fecharModalSair();
+            localStorage.removeItem('sessao_ativa');
+            mostrarToast('Até logo, Júlia! Encerrando sessão... 👋');
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 1100);
+        }
+
+        let toastTimeout;
+        function mostrarToast(mensagem) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = mensagem;
+            toast.classList.add('visible');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('visible');
+            }, 2500);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('tema') === 'dark') {
+                document.body.classList.add('dark-mode');
+                document.getElementById('icone-tema').className = 'fa-solid fa-sun';
+                document.getElementById('texto-tema-atual').textContent = 'Tema Escuro ativado';
+            }
+            carregarDadosPerfil();
+            atualizarContadorCarrinho();
+        });
+
+        window.addEventListener('pageshow', () => {
+            carregarDadosPerfil();
+            atualizarContadorCarrinho();
+        });
+    </script>
+</body>
+
+</html>

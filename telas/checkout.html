@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Finalizar Pedido - Hortifruti</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --verde-950: #0d2b10;
+            --verde-900: #143d18;
+            --verde-800: #1b5e20;
+            --verde-700: #2e7d32;
+            --verde-600: #388e3c;
+            --verde-100: #e8f5e9;
+            --verde-50: #f3faf3;
+            --vermelho: #e53935;
+            --texto-titulo: #162017;
+            --texto-corpo: #3c483d;
+            --texto-suave: #6c757d;
+            --borda-sutil: #e6ece6;
+            --fundo-card: #ffffff;
+            --fundo-app: #f7faf7;
+            --fundo-pagina: #e4ebe4;
+            --sombra-card: 0 6px 18px rgba(20, 40, 22, 0.045);
+            --largura-app: 480px;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at top, #edf4ed 0%, var(--fundo-pagina) 100%);
+            display: flex;
+            justify-content: center;
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            color: var(--texto-titulo);
+        }
+
+        .app {
+            width: 100%;
+            max-width: var(--largura-app);
+            min-height: 100vh;
+            background-color: var(--fundo-app);
+            padding-bottom: calc(105px + env(safe-area-inset-bottom));
+            position: relative;
+            box-shadow: 0 0 45px rgba(20, 61, 24, 0.08);
+        }
+
+        /* HEADER */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 18px;
+            border-bottom: 1px solid var(--borda-sutil);
+            position: sticky;
+            top: 0;
+            background: rgba(247, 250, 247, 0.92);
+            backdrop-filter: blur(12px);
+            z-index: 10;
+        }
+
+        .voltar {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--borda-sutil);
+            border-radius: 13px;
+            background: var(--fundo-card);
+            color: var(--texto-titulo);
+            cursor: pointer;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--sombra-card);
+            transition: transform 0.15s;
+        }
+
+        .voltar:active {
+            transform: scale(0.95);
+        }
+
+        .header h1 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin: 0;
+            letter-spacing: -0.02em;
+        }
+
+        .badge-seguro {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--verde-700);
+            background: var(--verde-100);
+            padding: 6px 10px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* SEÇÕES */
+        .secao {
+            margin: 18px 18px 0;
+        }
+
+        .secao h2 {
+            font-size: 0.95rem;
+            font-weight: 800;
+            margin: 0 0 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--texto-titulo);
+        }
+
+        .secao h2 i {
+            color: var(--verde-700);
+        }
+
+        /* ENDEREÇO */
+        .endereco {
+            padding: 14px;
+            border-radius: 18px;
+            background: var(--fundo-card);
+            border: 1px solid var(--borda-sutil);
+            box-shadow: var(--sombra-card);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .endereco-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--verde-100);
+            color: var(--verde-700);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            flex-shrink: 0;
+        }
+
+        .endereco-dados {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .endereco-dados strong {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .endereco-dados span {
+            font-size: 0.76rem;
+            color: var(--texto-suave);
+        }
+
+        /* PRODUTOS */
+        .card-produtos {
+            background: var(--fundo-card);
+            border: 1px solid var(--borda-sutil);
+            border-radius: 18px;
+            padding: 4px 14px;
+            box-shadow: var(--sombra-card);
+        }
+
+        .produto {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--borda-sutil);
+        }
+
+        .produto:last-child {
+            border-bottom: none;
+        }
+
+        .produto img {
+            width: 56px;
+            height: 56px;
+            object-fit: cover;
+            border-radius: 12px;
+            background: #f1f5f1;
+            flex-shrink: 0;
+        }
+
+        .produto-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .produto-info strong {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .produto-info span {
+            font-size: 0.76rem;
+            color: var(--texto-suave);
+            display: block;
+        }
+
+        .tag-maturacao {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: var(--verde-800);
+            background: var(--verde-100);
+            padding: 2px 7px;
+            border-radius: 6px;
+            margin-top: 3px;
+        }
+
+        .produto-preco {
+            font-weight: 800;
+            font-size: 0.9rem;
+            color: var(--verde-800);
+        }
+
+        /* PAGAMENTO */
+        .pagamento {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .opcao-pagamento {
+            background: var(--fundo-card);
+            border: 1.5px solid var(--borda-sutil);
+            padding: 13px 14px;
+            border-radius: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: var(--sombra-card);
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .opcao-pagamento:has(input:checked) {
+            border-color: var(--verde-700);
+            background: var(--verde-50);
+            font-weight: 700;
+        }
+
+        .opcao-pagamento input {
+            accent-color: var(--verde-700);
+            width: 17px;
+            height: 17px;
+            margin: 0;
+        }
+
+        .opcao-pagamento i {
+            color: var(--verde-700);
+            width: 22px;
+            text-align: center;
+            font-size: 1.05rem;
+        }
+
+        .opcao-badge {
+            margin-left: auto;
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: var(--verde-800);
+            background: var(--verde-100);
+            padding: 3px 8px;
+            border-radius: 8px;
+        }
+
+        /* CONTAINER DE PARCELAMENTO E TROCO */
+        .detalhe-pagamento {
+            display: none;
+            padding: 14px;
+            background: var(--fundo-card);
+            border: 1px solid var(--borda-sutil);
+            border-radius: 16px;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .detalhe-pagamento label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--texto-suave);
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .detalhe-pagamento select,
+        .detalhe-pagamento input {
+            width: 100%;
+            padding: 11px 12px;
+            border-radius: 12px;
+            border: 1.5px solid var(--borda-sutil);
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 600;
+            outline: none;
+            background: var(--fundo-app);
+            color: var(--texto-titulo);
+        }
+
+        .detalhe-pagamento select:focus,
+        .detalhe-pagamento input:focus {
+            border-color: var(--verde-700);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* RESUMO */
+        .resumo {
+            background: var(--fundo-card);
+            border: 1px solid var(--borda-sutil);
+            border-radius: 20px;
+            padding: 18px;
+            box-shadow: var(--sombra-card);
+        }
+
+        .linha {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            color: var(--texto-corpo);
+            font-size: 0.88rem;
+        }
+
+        .linha.desconto {
+            color: var(--verde-700);
+            font-weight: 700;
+        }
+
+        .linha.total {
+            border-top: 1px dashed #d5dfd5;
+            padding-top: 12px;
+            margin-top: 12px;
+            margin-bottom: 0;
+            color: var(--texto-titulo);
+            font-size: 1.1rem;
+            font-weight: 800;
+        }
+
+        /* BARRA FIXA DO BOTÃO */
+        .barra-confirmar {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: var(--largura-app);
+            padding: 12px 18px calc(14px + env(safe-area-inset-bottom));
+            background: rgba(247, 250, 247, 0.92);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid var(--borda-sutil);
+            z-index: 90;
+        }
+
+        .btn-confirmar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            width: 100%;
+            padding: 15px 18px;
+            border: none;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--verde-900), var(--verde-700));
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 0.96rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(20, 61, 24, 0.28);
+            transition: transform 0.15s;
+        }
+
+        .btn-confirmar:active {
+            transform: scale(0.98);
+        }
+
+        /* PEDIDO CONFIRMADO */
+        .pedido-confirmado {
+            display: none;
+            text-align: center;
+            padding: 48px 22px;
+        }
+
+        .pedido-confirmado .icone {
+            width: 82px;
+            height: 82px;
+            margin: auto;
+            border-radius: 50%;
+            background: var(--verde-100);
+            color: var(--verde-700);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.4rem;
+            box-shadow: 0 10px 25px rgba(46, 125, 50, 0.18);
+        }
+
+        .pedido-confirmado h2 {
+            margin: 20px 0 8px;
+            font-size: 1.4rem;
+            font-weight: 800;
+        }
+
+        .pedido-confirmado p {
+            color: var(--texto-suave);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin: 0 0 12px;
+        }
+
+        .badge-pedido {
+            display: inline-block;
+            background: var(--fundo-card);
+            border: 1px solid var(--borda-sutil);
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--verde-900);
+            margin-bottom: 10px;
+        }
+
+        .acoes-confirmacao {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            margin-top: 20px;
+        }
+
+        .btn-rastreio {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 15px;
+            background: #ff9800;
+            color: #ffffff;
+            border-radius: 16px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.92rem;
+            box-shadow: 0 6px 16px rgba(255, 152, 0, 0.28);
+        }
+
+        .btn-avaliar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 15px;
+            background: #f59e0b;
+            color: #ffffff;
+            border-radius: 16px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.92rem;
+            box-shadow: 0 6px 16px rgba(245, 158, 11, 0.28);
+        }
+
+        .voltar-inicio {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--verde-900), var(--verde-700));
+            color: #ffffff;
+            border-radius: 16px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.92rem;
+        }
+
+        /* MODAL ENDEREÇO */
+        .overlay-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(13, 43, 16, 0.45);
+            backdrop-filter: blur(4px);
+            z-index: 1100;
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .overlay-modal.aberto {
+            display: flex;
+        }
+
+        .bottom-sheet {
+            width: 100%;
+            max-width: var(--largura-app);
+            background: #ffffff;
+            border-top-left-radius: 28px;
+            border-top-right-radius: 28px;
+            padding: 14px 20px calc(24px + env(safe-area-inset-bottom));
+        }
+
+        .sheet-alca {
+            width: 40px;
+            height: 4px;
+            background: #dce3dc;
+            border-radius: 999px;
+            margin: 0 auto 16px;
+        }
+
+        .opcao-endereco {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border: 1.5px solid var(--borda-sutil);
+            border-radius: 14px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .opcao-endereco.ativo {
+            border-color: var(--verde-700);
+            background: var(--verde-50);
+        }
+
+        /* TOAST */
+        .toast-feedback {
+            position: fixed;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-16px);
+            background-color: var(--texto-titulo);
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 999px;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            z-index: 9999;
+            opacity: 0;
+            transition: all 0.25s ease;
+        }
+
+        .toast-feedback.visivel {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+<main class="app">
+
+    <!-- HEADER -->
+    <header class="header">
+        <button class="voltar" type="button" onclick="window.location.href='carrinho.html'" aria-label="Voltar para o carrinho">
+            <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <h1>Finalizar Pedido</h1>
+        <span class="badge-seguro"><i class="fa-solid fa-shield-halved"></i> Seguro</span>
+    </header>
+
+    <!-- CONTEÚDO -->
+    <div id="checkout-conteudo">
+
+        <!-- ENDEREÇO -->
+        <section class="secao">
+            <h2><i class="fa-solid fa-location-dot"></i> Endereço de entrega</h2>
+            <div class="endereco" id="btn-endereco" role="button" tabindex="0">
+                <div class="endereco-icon">
+                    <i class="fa-solid fa-house"></i>
+                </div>
+                <div class="endereco-dados">
+                    <strong id="texto-endereco">Rua das Flores, 123 - Centro</strong>
+                    <span>Teresina - PI • Entrega em 25–35 min</span>
+                </div>
+                <i class="fa-solid fa-chevron-right" style="color: #8fa090; font-size: 0.8rem;"></i>
+            </div>
+        </section>
+
+        <!-- PRODUTOS -->
+        <section class="secao">
+            <h2><i class="fa-solid fa-basket-shopping"></i> Seus produtos</h2>
+            <div class="card-produtos" id="lista-checkout"></div>
+        </section>
+
+        <!-- PAGAMENTO -->
+        <section class="secao">
+            <h2><i class="fa-solid fa-wallet"></i> Forma de pagamento</h2>
+            <div class="pagamento">
+                <label class="opcao-pagamento">
+                    <input type="radio" name="pagamento" value="Pix" checked onchange="verificarFormaPagamento()">
+                    <i class="fa-brands fa-pix"></i>
+                    <span>Pix</span>
+                    <span class="opcao-badge">Aprovação imediata</span>
+                </label>
+
+                <label class="opcao-pagamento">
+                    <input type="radio" name="pagamento" value="Cartão" onchange="verificarFormaPagamento()">
+                    <i class="fa-solid fa-credit-card"></i>
+                    <span>Cartão de crédito</span>
+                </label>
+
+                <!-- Opções de parcelamento do cartão -->
+                <div class="detalhe-pagamento" id="bloco-parcelamento">
+                    <label for="select-parcelas">Escolha as parcelas:</label>
+                    <select id="select-parcelas"></select>
+                </div>
+
+                <label class="opcao-pagamento">
+                    <input type="radio" name="pagamento" value="Boleto" onchange="verificarFormaPagamento()">
+                    <i class="fa-solid fa-barcode"></i>
+                    <span>Boleto Bancário</span>
+                </label>
+
+                <label class="opcao-pagamento">
+                    <input type="radio" name="pagamento" value="Dinheiro" onchange="verificarFormaPagamento()">
+                    <i class="fa-solid fa-money-bill-wave"></i>
+                    <span>Dinheiro na entrega</span>
+                </label>
+
+                <!-- Campo opcional de troco -->
+                <div class="detalhe-pagamento" id="bloco-troco">
+                    <label for="input-troco">Precisa de troco para quanto? (Opcional)</label>
+                    <input type="text" id="input-troco" placeholder="Ex: R$ 50,00 ou Não precisa">
+                </div>
+            </div>
+        </section>
+
+        <!-- RESUMO -->
+        <section class="secao">
+            <h2><i class="fa-solid fa-receipt"></i> Resumo do pedido</h2>
+            <div class="resumo">
+                <div class="linha">
+                    <span>Subtotal</span>
+                    <span id="subtotal">R$ 0,00</span>
+                </div>
+                <div class="linha">
+                    <span>Entrega</span>
+                    <span id="entrega">R$ 5,00</span>
+                </div>
+                <div class="linha desconto" id="linha-desconto" style="display: none;">
+                    <span id="label-desconto">Desconto</span>
+                    <span id="desconto">-R$ 0,00</span>
+                </div>
+                <div class="linha total">
+                    <span>Total</span>
+                    <span id="total">R$ 0,00</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- BOTÃO FIXO -->
+        <div class="barra-confirmar" id="barra-confirmar">
+            <button class="btn-confirmar" type="button" onclick="continuarPagamento()">
+                <i class="fa-solid fa-lock"></i>
+                <span id="texto-btn-confirmar">Continuar para pagamento</span>
+            </button>
+        </div>
+
+    </div>
+
+    <!-- PEDIDO CONFIRMADO -->
+    <section class="pedido-confirmado" id="pedido-confirmado">
+        <div class="icone">
+            <i class="fa-solid fa-check"></i>
+        </div>
+        <h2>Pedido realizado! 🎉</h2>
+        <p>Seu pedido foi recebido com sucesso. Estamos preparando suas frutas e verduras com todo carinho.</p>
+        <div class="badge-pedido">
+            Pedido #<span id="numero-pedido"></span>
+        </div>
+
+        <div class="acoes-confirmacao">
+            <a href="rastreio-ao-vivo.html" class="btn-rastreio">
+                <i class="fa-solid fa-bicycle"></i> Acompanhar Rastreio ao Vivo
+            </a>
+
+            <a href="avaliacao_pedido.html" class="btn-avaliar">
+                <i class="fa-solid fa-star"></i> Avaliar Pedido
+            </a>
+
+            <a href="inicial.html" class="voltar-inicio">
+                <i class="fa-solid fa-house"></i> Voltar para o início
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<!-- MODAL DE ENDEREÇO -->
+<div class="overlay-modal" id="modal-endereco" aria-hidden="true">
+    <div class="bottom-sheet" role="dialog" aria-labelledby="titulo-modal-endereco">
+        <div class="sheet-alca"></div>
+        <h3 id="titulo-modal-endereco" style="margin: 0 0 14px; font-size: 1.15rem; font-weight: 800;">Onde entregar?</h3>
+        <div class="opcao-endereco ativo" data-endereco="Rua das Flores, 123 - Centro">
+            <i class="fa-solid fa-house" style="color: var(--verde-700);"></i>
+            <div>
+                <strong style="display: block; font-size: 0.88rem;">Casa</strong>
+                <small style="color: var(--texto-suave);">Rua das Flores, 123 - Centro</small>
+            </div>
+        </div>
+        <div class="opcao-endereco" data-endereco="Av. Frei Serafim, 1500">
+            <i class="fa-solid fa-briefcase" style="color: var(--verde-700);"></i>
+            <div>
+                <strong style="display: block; font-size: 0.88rem;">Trabalho</strong>
+                <small style="color: var(--texto-suave);">Av. Frei Serafim, 1500</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const META_FRETE_GRATIS = 60.00;
+    const TAXA_FRETE_PADRAO = 5.00;
+    let valorTotal = 0;
+
+    function lerCarrinho() {
+        try {
+            const dados = JSON.parse(localStorage.getItem("carrinho"));
+            if (!Array.isArray(dados)) return [];
+            return dados
+                .filter((item) => item && item.nome)
+                .map((item) => ({
+                    id: item.id || item.nome.toLowerCase().replace(/\s+/g, "-"),
+                    nome: String(item.nome),
+                    preco: Number(item.preco) || 0,
+                    quantidade: Math.max(1, Number(item.quantidade) || 1),
+                    imagem: item.imagem || "../assets/images (5).jpg",
+                    unidade: item.unidade || "unidade",
+                    maturacao: item.maturacao || null
+                }));
+        } catch {
+            return [];
+        }
+    }
+
+    let carrinho = lerCarrinho();
+
+    function formatarPreco(valor) {
+        return Number(valor).toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        });
+    }
+
+    let toastTimer = null;
+    function mostrarToast(mensagem) {
+        document.getElementById("toast-feedback")?.remove();
+        clearTimeout(toastTimer);
+
+        const toast = document.createElement("div");
+        toast.id = "toast-feedback";
+        toast.className = "toast-feedback";
+        toast.innerHTML = `<i class="fa-solid fa-check-circle" style="color: #4caf50;"></i><span>${mensagem}</span>`;
+        document.body.appendChild(toast);
+
+        requestAnimationFrame(() => toast.classList.add("visivel"));
+        toastTimer = setTimeout(() => {
+            toast.classList.remove("visivel");
+            setTimeout(() => toast.remove(), 250);
+        }, 2000);
+    }
+
+    function carregarCheckout() {
+        carrinho = lerCarrinho();
+        const lista = document.getElementById("lista-checkout");
+        lista.innerHTML = "";
+
+        if (carrinho.length === 0) {
+            lista.innerHTML = `<p style="color: var(--texto-suave); padding: 14px 0; text-align: center; font-size: 0.88rem;">Seu carrinho está vazio.</p>`;
+            document.getElementById("barra-confirmar").style.display = "none";
+            return;
+        }
+
+        document.getElementById("barra-confirmar").style.display = "block";
+        let subtotal = 0;
+
+        carrinho.forEach((produto) => {
+            const valor = produto.preco * produto.quantidade;
+            subtotal += valor;
+
+            const item = document.createElement("div");
+            item.className = "produto";
+            item.innerHTML = `
+                <img src="${produto.imagem}" alt="${produto.nome}">
+                <div class="produto-info">
+                    <strong>${produto.nome}</strong>
+                    <span>${produto.quantidade}x • Por ${produto.unidade}</span>
+                    ${produto.maturacao ? `<span class="tag-maturacao">${produto.maturacao}</span>` : ""}
+                </div>
+                <div class="produto-preco">
+                    ${formatarPreco(valor)}
+                </div>
+            `;
+            lista.appendChild(item);
+        });
+
+        // Frete grátis acima de R$ 60,00 (mesma regra do carrinho)
+        const freteAtual = subtotal >= META_FRETE_GRATIS ? 0 : TAXA_FRETE_PADRAO;
+
+        // Cupom ativo (FRESCO15 ou HORTI10)
+        const cupomSalvo = (localStorage.getItem("cupom_ativo") || "").toUpperCase();
+        let percentualDesconto = 0;
+        if (cupomSalvo === "FRESCO15") percentualDesconto = 0.15;
+        if (cupomSalvo === "HORTI10") percentualDesconto = 0.10;
+
+        const valorDesconto = subtotal * percentualDesconto;
+        if (percentualDesconto > 0) {
+            document.getElementById("linha-desconto").style.display = "flex";
+            document.getElementById("label-desconto").textContent = `Desconto (${cupomSalvo})`;
+            document.getElementById("desconto").textContent = "-" + formatarPreco(valorDesconto);
+        } else {
+            document.getElementById("linha-desconto").style.display = "none";
+        }
+
+        valorTotal = Math.max(0, subtotal + freteAtual - valorDesconto);
+
+        document.getElementById("subtotal").textContent = formatarPreco(subtotal);
+        document.getElementById("entrega").textContent = freteAtual === 0 ? "GRÁTIS" : formatarPreco(freteAtual);
+        document.getElementById("entrega").style.color = freteAtual === 0 ? "var(--verde-700)" : "inherit";
+        document.getElementById("entrega").style.fontWeight = freteAtual === 0 ? "800" : "400";
+        document.getElementById("total").textContent = formatarPreco(valorTotal);
+
+        atualizarOpcoesParcelas(valorTotal);
+        verificarFormaPagamento();
+    }
+
+    function atualizarOpcoesParcelas(total) {
+        const select = document.getElementById("select-parcelas");
+        select.innerHTML = "";
+
+        for (let i = 1; i <= 6; i++) {
+            const valorParcela = total / i;
+            const option = document.createElement("option");
+            option.value = `${i}x de ${formatarPreco(valorParcela)}`;
+            option.textContent = `${i}x de ${formatarPreco(valorParcela)} sem juros`;
+            select.appendChild(option);
+        }
+    }
+
+    function verificarFormaPagamento() {
+        const pagamentoSelecionado = document.querySelector('input[name="pagamento"]:checked').value;
+        const blocoParcelas = document.getElementById("bloco-parcelamento");
+        const blocoTroco = document.getElementById("bloco-troco");
+        const textoBtn = document.getElementById("texto-btn-confirmar");
+
+        blocoParcelas.style.display = pagamentoSelecionado === "Cartão" ? "block" : "none";
+        blocoTroco.style.display = pagamentoSelecionado === "Dinheiro" ? "block" : "none";
+
+        textoBtn.textContent = pagamentoSelecionado === "Dinheiro"
+            ? `Finalizar Pedido • ${formatarPreco(valorTotal)}`
+            : `Continuar para pagamento • ${formatarPreco(valorTotal)}`;
+    }
+
+    function continuarPagamento() {
+        carrinho = lerCarrinho();
+        if (carrinho.length === 0) {
+            mostrarToast("Seu carrinho está vazio.");
+            return;
+        }
+
+        const pagamento = document.querySelector('input[name="pagamento"]:checked');
+        if (!pagamento) {
+            mostrarToast("Escolha uma forma de pagamento.");
+            return;
+        }
+
+        // Sistema de Fidelidade: adiciona selo ao avançar para pagamento
+        let pontosAtuais = parseInt(localStorage.getItem("fidelidade_pontos"), 10) || 0;
+        if (pontosAtuais < 12) {
+            pontosAtuais += 1;
+            localStorage.setItem("fidelidade_pontos", pontosAtuais);
+        }
+        localStorage.setItem("notificacao_ponto_ganho", "true");
+
+        localStorage.setItem("valorPagamento", valorTotal.toFixed(2));
+        localStorage.setItem("carrinhoPagamento", JSON.stringify(carrinho));
+        localStorage.setItem("produtosParaAvaliar", JSON.stringify(carrinho));
+
+        if (pagamento.value === "Cartão") {
+            const parcelasEscolhidas = document.getElementById("select-parcelas").value;
+            localStorage.setItem("parcelasCartao", parcelasEscolhidas);
+            window.location.href = "cartao.html";
+            return;
+        }
+
+        if (pagamento.value === "Dinheiro") {
+            confirmarPedido();
+            return;
+        }
+
+        if (pagamento.value === "Pix") {
+            window.location.href = "pix.html";
+            return;
+        }
+
+        if (pagamento.value === "Boleto") {
+            window.location.href = "boleto.html";
+            return;
+        }
+    }
+
+    function confirmarPedido() {
+        const numeroPedido = Math.floor(100000 + Math.random() * 900000);
+        document.getElementById("numero-pedido").textContent = numeroPedido;
+
+        const trocoInformado = document.getElementById("input-troco").value.trim();
+        const dadosPedido = {
+            id: String(numeroPedido),
+            date: "Hoje, recém-entregue",
+            store: "HortiFrescor Unidade Jardins",
+            endereco: document.getElementById("texto-endereco").textContent,
+            total: formatarPreco(valorTotal),
+            items: carrinho,
+            pagamento: "Dinheiro na entrega",
+            troco: trocoInformado || "Não precisa",
+            parcelas: "À vista"
+        };
+
+        localStorage.setItem("ultimo_pedido", JSON.stringify(dadosPedido));
+        localStorage.setItem("numeroPedido", numeroPedido);
+        localStorage.removeItem("carrinho");
+        localStorage.removeItem("carrinhoPagamento");
+        localStorage.removeItem("valorPagamento");
+
+        document.getElementById("checkout-conteudo").style.display = "none";
+        document.getElementById("pedido-confirmado").style.display = "block";
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+        const endSalvo = localStorage.getItem("endereco_entrega");
+        if (endSalvo) {
+            document.getElementById("texto-endereco").textContent = endSalvo;
+        }
+
+        const modalEndereco = document.getElementById("modal-endereco");
+        document.getElementById("btn-endereco").addEventListener("click", () => modalEndereco.classList.add("aberto"));
+        modalEndereco.addEventListener("click", (e) => {
+            if (e.target === modalEndereco) return modalEndereco.classList.remove("aberto");
+            const op = e.target.closest(".opcao-endereco");
+            if (op) {
+                document.querySelectorAll(".opcao-endereco").forEach((el) => el.classList.remove("ativo"));
+                op.classList.add("ativo");
+                document.getElementById("texto-endereco").textContent = op.dataset.endereco;
+                localStorage.setItem("endereco_entrega", op.dataset.endereco);
+                modalEndereco.classList.remove("aberto");
+                mostrarToast("Endereço atualizado!");
+            }
+        });
+
+        carregarCheckout();
+    });
+
+    window.addEventListener("pageshow", carregarCheckout);
+</script>
+
+</body>
+</html>
